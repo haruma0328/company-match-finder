@@ -17,15 +17,21 @@
 //   ネストしたオブジェクトで追加すると既存表示を壊さない。表示追加は js/app.js のカード描画に1ブロック足す。
 // - 更新のたびに COMPANY_DATA_META.dataVersion を上げ、changelog に {date, version, change, source} を追記する（UIフッターに表示）。
 window.COMPANY_DATA_META = {
- "source": "既存28社は企業リスト検証と再編（確認日2026-12-20）を基礎に、出典URL・本社・上場区分・公式URLを公式情報で整備（確認日2026-12-21）。パイロット追加分は各社公式情報（第1〜第11バッチ確認日2026-12-21、第12〜第15バッチ確認日2026-12-22）",
+ "source": "既存28社は企業リスト検証と再編（確認日2026-12-20）を基礎に、出典URL・本社・上場区分・公式URLを公式情報で整備（確認日2026-12-21）。パイロット追加分は各社公式情報（第1〜第11バッチ確認日2026-12-21、第12〜第15バッチ確認日2026-12-22、第16バッチ確認日2026-12-23）",
  "sourcePath": "~/workspace/goals/goal-3/files/02_企業リスト検証と再編.md",
  "confirmedAt": "2026-12-20",
  "notice29": "29卒（2029年4月入社）募集要項は2026年12月時点で大半が未公表。応募可否・英語要件・勤務地コースは原則未確認で、要項公表時に再確認が必要。",
- "tool": "company-match-finder v0.23.0",
- "dataUpdatedAt": "2026-12-22",
+ "tool": "company-match-finder v0.24.0",
+ "dataUpdatedAt": "2026-12-23",
  "updatePolicy": "ツール自体はインターネット取得しない。データ更新時は公開情報（公式採用ページ・有報・IR等）を調査し、このデータファイル（js/data.js）だけを更新する。出典URL・確認日を記録し、changelogに追記する。",
- "dataVersion": "0.23.0",
+ "dataVersion": "0.24.0",
  "changelog": [
+ {
+  "date": "2026-12-23",
+  "version": "0.24.0",
+  "change": "第16バッチとして上場企業20社を追加し、収録320社→340社にした（工程5データ拡充。監査の条件だったジョイフルの上場区分表記を公式出典で裏付けられる「福岡証券取引所」へ修正し、公開前走査を通して開発用privateへ保存・公開版へ反映）。追加分は平均年収450〜700万円帯10社（東和薬品、ビジネスコーチ、ランサーズ、メディカル一光グループ、エニグモ、六甲バター、スカイマーク、ジョイフル、JMS、ハチバン）と700万円超10社（四電工、沖縄電力、アインホールディングス、システムサポートホールディングス、シスメックス、西日本旅客鉄道（JR西日本）、ロート製薬、建設技術研究所、沖縄セルラー電話、Visional）。全社直近の有価証券報告書原文で平均年収を確認し、出典はEDINET原文PDF直リンクを全件開けて数値一致を確認した。持株会社単体の数値（ビジネスコーチ、メディカル一光グループ、アインホールディングス、システムサポートホールディングス、Visional）は最大人員会社の参考値または記載なしを併記し、平均年収の算出対象の特殊性（臨時雇用者の除外、受入出向運航乗務員の給与算出除外、通勤手当除外等）もsalaryNoteに明記した。二本社表記（JMS）、登記上本店と実務拠点の区別（ロート製薬）、将来・条件付き事実（ジョイフルの完全子会社吸収合併予定、シスメックスの本社機能移転予定）には対応する公式出典URLを併記した。追加分は推測ランク・スコア・資格リンクなしの未評価で、勤務地・配属／転勤・海外駐在／残業／英語要件／裁量・成長環境／29卒要項は未確認明示。帯域分布は450〜700万円帯156社・700万円以上181社・平均年収未確認3社、初期表示は174社→184社、450万円表示は340社、はるまプロフィールは82社→86社（コンサル・法人営業・ITコンサル軸の700万円超4社の追加分）。本社は40都道府県に広がり、東京都は166社（48.8%）。既存320社のデータ・B→A書き出し形式は変更なし。",
+  "source": "はるまの依頼（2026-12-23、工程5データ拡充として第16バッチ追加）。企業データの出典は各社 sourceUrls（有価証券報告書原文ほか公式情報、確認日2026-12-23）"
+ },
   {
    "date": "2026-12-22",
    "version": "0.23.0",
@@ -17823,5 +17829,1092 @@ window.COMPANIES = [
   "https://www.okinawafg.co.jp/_files/00055680/shoken_2026.pdf"
  ],
  "checkedAt": "2026-12-22"
+},
+{
+ "id": "towa-pharmaceutical",
+ "name": "東和薬品",
+ "industry": "製薬メーカー",
+ "rank": null,
+ "salary": 694.8,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体2,899人（外数615人、平均年齢35.5歳、平均勤続9.7年、原文6,948千円＝694.8万円）。上限700万円に近く、次期有報で帯域が変わる可能性がある",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本店：大阪府門真市（勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "後発医薬品（ジェネリック医薬品）を中心に医療用医薬品の製造販売を行う製薬メーカー。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "メーカー"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "大阪府門真市",
+ "listed": "東証プライム",
+ "officialUrl": "https://www.towayakuhin.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YFVM.pdf"
+ ],
+ "checkedAt": "2026-12-23"
+},
+{
+ "id": "business-coach",
+ "name": "ビジネスコーチ",
+ "industry": "経営者コーチング・コンサルティング",
+ "rank": null,
+ "salary": 667.4,
+ "salaryNote": "2025年9月期有価証券報告書・提出会社単体59名（平均年齢40.2歳、平均勤続3.5年、原文6,674千円＝667.4万円）。2025年1月に持株会社体制へ移行した持株会社単体の数値で、最大人員会社の平均年間給与の別掲はない。確認時点（2026-12-23）の直近有報は2025年9月期で、次期有報は未提出",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本店：東京都港区（勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "経営者・経営幹部向けのコーチングと組織開発コンサルティングを行う。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "コンサル"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "東京都港区",
+ "listed": "東証グロース",
+ "officialUrl": "https://www.businesscoach.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XCST.pdf"
+ ],
+ "checkedAt": "2026-12-23"
+},
+{
+ "id": "lancers",
+ "name": "ランサーズ",
+ "industry": "SaaS・法人営業",
+ "rank": null,
+ "salary": 541.4,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体126名（外数6名、平均年齢36歳、平均勤続4.2年、原文5,414千円＝541.4万円）",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本店：東京都渋谷区（勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "フリーランスと企業をつなぐプラットフォーム「ランサーズ」と法人向けの人材・業務支援サービスを展開する。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "SaaS",
+  "法人営業・ソリューション営業"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "東京都渋谷区",
+ "listed": "東証グロース",
+ "officialUrl": "https://www.lancers.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YFEP.pdf"
+ ],
+ "checkedAt": "2026-12-23"
+},
+{
+ "id": "medical-ikkou-group",
+ "name": "メディカル一光グループ",
+ "industry": "調剤薬局持株会社",
+ "rank": null,
+ "salary": 627.3,
+ "salaryNote": "2026年2月期有価証券報告書・持株会社単体30名（外数2名、平均年齢41.1歳、平均勤続9.1年、原文6,273千円＝627.3万円）。持株会社単体の数値で、最大人員会社（株式会社メディカル一光719名）の平均年間給与等の記載はない",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本店：三重県津市（勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "調剤薬局事業を中心とするグループの持株会社。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "小売・サービス"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "三重県津市",
+ "listed": "東証スタンダード",
+ "officialUrl": "https://www.m-ikkou.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100Y4Y9.pdf"
+ ],
+ "checkedAt": "2026-12-23"
+},
+{
+ "id": "enigmo",
+ "name": "エニグモ",
+ "industry": "越境EC・法人営業",
+ "rank": null,
+ "salary": 680.8,
+ "salaryNote": "2026年1月期有価証券報告書・提出会社単体119名（外数23名、平均年齢37.8歳、平均勤続6.1年、原文6,807,923円＝680.8万円）",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本店：東京都港区（勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "世界中のファッションアイテムを購入できる越境ECプラットフォーム「BUYMA」を運営する。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "法人営業・ソリューション営業",
+  "SaaS"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "東京都港区",
+ "listed": "東証プライム",
+ "officialUrl": "https://enigmo.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100Y0WP.pdf"
+ ],
+ "checkedAt": "2026-12-23"
+},
+{
+ "id": "rokko-butter",
+ "name": "六甲バター",
+ "industry": "食品メーカー",
+ "rank": null,
+ "salary": 637.8,
+ "salaryNote": "2025年12月期有価証券報告書・提出会社単体505人（外数272人、平均年齢40.0歳、平均勤続15.0年、原文6,378,250円＝637.8万円）。平均年齢・平均勤続年数・平均年間給与の計算に臨時雇用者は含まない",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本店：兵庫県神戸市（勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "「Q・B・B」ブランドのチーズ等を製造販売する食品メーカー。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "メーカー"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "兵庫県神戸市",
+ "listed": "東証プライム",
+ "officialUrl": "https://www.qbb.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XSYQ.pdf"
+ ],
+ "checkedAt": "2026-12-23"
+},
+{
+ "id": "skymark",
+ "name": "スカイマーク",
+ "industry": "航空・交通",
+ "rank": null,
+ "salary": 593.2,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体2,738名（平均年齢36.5歳、平均勤続9.0年、原文5,932千円＝593.2万円）。受入出向運航乗務員は従業員数に含まれるが、平均年間給与の算出からは除かれている",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本店：東京都大田区（勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "国内線を中心に航空運送事業を行う航空会社。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "インフラ・交通"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "東京都大田区",
+ "listed": "東証グロース",
+ "officialUrl": "https://www.skymark.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YJR8.pdf"
+ ],
+ "checkedAt": "2026-12-23"
+},
+{
+ "id": "joyfull",
+ "name": "ジョイフル",
+ "industry": "外食",
+ "rank": null,
+ "salary": 612.2,
+ "salaryNote": "2026年6月期有価証券報告書・提出会社単体259名（外数276名は平均臨時雇用者数（8時間換算）、平均年齢45.1歳、平均勤続16.1年、原文6,122千円＝612.2万円）。賞与・基準外賃金を含む旨の注記は記載がない。完全子会社フレンドリーは2026年10月1日効力発生で吸収合併予定と公式開示されており、有報の従業員数には合併前のフレンドリーを含まない",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本店：大分県大分市（勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "ファミリーレストラン「ジョイフル」を展開する外食チェーン。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "小売・サービス"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "大分県大分市",
+ "listed": "福岡証券取引所",
+ "officialUrl": "https://www.joyfull.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100Z1WR.pdf",
+  "https://corporate.joyfull.co.jp/info/69"
+ ],
+ "checkedAt": "2026-12-23"
+},
+{
+ "id": "jms",
+ "name": "JMS",
+ "industry": "医療機器メーカー",
+ "rank": null,
+ "salary": 488.0,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体1,477名（外数190名は期末日現在の臨時雇用者数、平均年齢40.7歳、平均勤続16.3年、原文4,880千円＝488.0万円）。従業員数は社外への出向者を除き社外からの出向者を含む就業人員で、臨時社員・嘱託社員・パートタイマー・派遣社員は含まない。平均年間給与は賞与及び基準外賃金を含む。登記上本店は広島市中区で、公式サイトでは広島本社と東京本社の二本社として記載されている（有報表紙では東京側は東日本支社）",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本店：広島県広島市中区（勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "輸液・栄養、透析、外科治療、血液・細胞領域を中心に、医療機器・医薬品の製造販売と関連サービスを行う。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "メーカー"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "広島県広島市中区",
+ "listed": "東証スタンダード",
+ "officialUrl": "https://www.jms.cc/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YF50.pdf",
+  "https://www.jms.cc/english/company/branches.html"
+ ],
+ "checkedAt": "2026-12-23"
+},
+{
+ "id": "hachiban",
+ "name": "ハチバン",
+ "industry": "外食・フランチャイズ",
+ "rank": null,
+ "salary": 594.2,
+ "salaryNote": "2026年3月期（決算日3月20日）有価証券報告書・提出会社単体163人（外数253人は臨時雇用者数（派遣社員を含む）の年間平均人員（1日8時間換算）、平均年齢44.0歳、平均勤続12.7年、原文5,942,316円＝594.2万円）。従業員数は契約社員・嘱託社員を含み、社外への出向者を除き社外からの出向者を含む就業人員数。平均年間給与は基準外賃金および賞与を含む",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本店：石川県金沢市（勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "「8番らーめん」のフランチャイズチェーン本部と飲食店経営を中心に、食品の製造・卸売・輸出入と海外事業を行う。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "小売・サービス"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "石川県金沢市",
+ "listed": "東証スタンダード",
+ "officialUrl": "https://www.hachiban.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YDJ0.pdf"
+ ],
+ "checkedAt": "2026-12-23"
+},
+{
+ "id": "yondenko",
+ "name": "四電工",
+ "industry": "建設・設備工事",
+ "rank": null,
+ "salary": 774.3,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体2,206人（平均年齢40.0歳、平均勤続16.2年、原文7,743,000円＝774.3万円）。従業員数は就業人員で、平均年間給与は賞与及び基準外賃金を含む",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本店：香川県高松市（勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "配電・送電・電気計装・空調管・情報通信などの設備工事を中心に、リース事業と太陽光発電事業も行う総合設備工事会社。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "建設・不動産"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "香川県高松市",
+ "listed": "東証プライム",
+ "officialUrl": "https://www.yondenko.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YCY4.pdf"
+ ],
+ "checkedAt": "2026-12-23"
+},
+{
+ "id": "okinawa-electric",
+ "name": "沖縄電力",
+ "industry": "エネルギー・電力",
+ "rank": null,
+ "salary": 808.0,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体1,511人（平均年齢43.9歳、平均勤続21.2年、原文8,079,519円＝808.0万円）",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本店：沖縄県浦添市（勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "沖縄県内で発電・送配電・小売電気事業を行う電力会社。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "インフラ・交通"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "沖縄県浦添市",
+ "listed": "東証プライム・福岡証券取引所",
+ "officialUrl": "https://www.okiden.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YGEA.pdf"
+ ],
+ "checkedAt": "2026-12-23"
+},
+{
+ "id": "ain-holdings",
+ "name": "アインホールディングス",
+ "industry": "調剤薬局持株会社",
+ "rank": null,
+ "salary": 761.0,
+ "salaryNote": "2026年4月期有価証券報告書・持株会社単体182人（外数56人、平均年齢43.6歳、平均勤続11.3年、原文7,610千円＝761.0万円）。平均年間給与は正社員の税込給与で、通勤手当を含まない。持株会社単体の数値で、最大人員会社のアインファーマシーズは12,282人（外数3,200人）・平均年齢33.4歳・平均勤続7.6年・平均年間給与4,610千円＝461.0万円",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本店：北海道札幌市（勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "調剤薬局「アイン薬局」を全国展開するグループの持株会社。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "小売・サービス"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "北海道札幌市",
+ "listed": "東証プライム・札幌証券取引所",
+ "officialUrl": "https://www.ainj.co.jp/corporate/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YSTQ.pdf"
+ ],
+ "checkedAt": "2026-12-23"
+},
+{
+ "id": "system-support-holdings",
+ "name": "システムサポートホールディングス",
+ "industry": "ITコンサル・上流SIer",
+ "rank": null,
+ "salary": 799.3,
+ "salaryNote": "2026年6月期有価証券報告書・持株会社単体59人（平均年齢43.5歳、平均勤続12.0年、原文7,992,996円＝799.3万円）。従業員数は社外への出向者を除き社外からの出向者を含む就業人数で、臨時従業員数は従業員数の10分の1未満のため記載がない。平均年間給与は賞与及び基準外賃金を含む。2025年1月1日に持株会社体制へ移行し商号変更した持株会社単体の数値で、最大人員会社のシステムサポートは1,511人・平均年齢33.9歳・平均勤続6.4年・平均年間給与5,631,036円＝563.1万円",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本店：石川県金沢市（勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "クラウドインテグレーション、システムインテグレーション、アウトソーシング等を行うITサービスグループの持株会社。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "ITコンサル・上流SIer"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "石川県金沢市",
+ "listed": "東証プライム",
+ "officialUrl": "https://www.sts-hd.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100Z429.pdf"
+ ],
+ "checkedAt": "2026-12-23"
+},
+{
+ "id": "sysmex",
+ "name": "シスメックス",
+ "industry": "医療機器メーカー",
+ "rank": null,
+ "salary": 883.5,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体3,011人（外数505人、平均年齢42.4歳、平均勤続12.8年、原文8,835千円＝883.5万円）。2028年春に本社機能を神戸市中央区雲井通へ移転予定と公式発表されている",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本店：兵庫県神戸市中央区（勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "血液・尿等の検体検査機器・試薬を中心に、診断薬・医療機器の開発・製造・販売を行う。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "メーカー"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "兵庫県神戸市中央区",
+ "listed": "東証プライム",
+ "officialUrl": "https://www.sysmex.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YFAW.pdf",
+  "https://www.sysmex.co.jp/newsroom/news/250401_01.html"
+ ],
+ "checkedAt": "2026-12-23"
+},
+{
+ "id": "jr-west",
+ "name": "西日本旅客鉄道（JR西日本）",
+ "industry": "交通・鉄道",
+ "rank": null,
+ "salary": 727.7,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体22,524人（外数3,552人、平均年齢37.4歳、平均勤続13.7年、原文7,276,931円＝727.7万円）。平均年齢・平均勤続年数・平均年間給与は受入出向者329名を除いた数値",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本店：大阪府大阪市北区（勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "近畿・中国・北陸地方を中心に鉄道事業を行う旅客鉄道会社。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "インフラ・交通"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "大阪府大阪市北区",
+ "listed": "東証プライム",
+ "officialUrl": "https://www.westjr.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YCFK.pdf"
+ ],
+ "checkedAt": "2026-12-23"
+},
+{
+ "id": "rohto",
+ "name": "ロート製薬",
+ "industry": "製薬メーカー",
+ "rank": null,
+ "salary": 850.5,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体1,786名（外数232名、平均年齢42.1歳、平均勤続13.8年、原文8,505千円＝850.5万円）。登記上本店・大阪本社は大阪市生野区で、グランフロント大阪オフィスも実務拠点として公式サイトに記載されている",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本店：大阪府大阪市生野区（勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "目薬やスキンケア製品等の一般用医薬品・化粧品を中心とする製薬メーカー。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "メーカー"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "大阪府大阪市生野区",
+ "listed": "東証プライム",
+ "officialUrl": "https://www.rohto.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YE5N.pdf",
+  "https://www.rohto.co.jp/company/location/domestic"
+ ],
+ "checkedAt": "2026-12-23"
+},
+{
+ "id": "ctie",
+ "name": "建設技術研究所",
+ "industry": "建設コンサルタント",
+ "rank": null,
+ "salary": 970.2,
+ "salaryNote": "2025年12月期有価証券報告書・提出会社単体2,263名（外数599名、平均年齢42.22歳、平均勤続12.31年、原文9,701,719円＝970.2万円）。有報には東京本社・大阪本社の表記があるが、正式な二本社制かどうかは未確認",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本店：東京都中央区（勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "河川・道路・上下水道等の社会インフラに関する調査・計画・設計を行う建設コンサルタント。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "コンサル"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "東京都中央区",
+ "listed": "東証プライム",
+ "officialUrl": "https://www.ctie.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XUDU.pdf"
+ ],
+ "checkedAt": "2026-12-23"
+},
+{
+ "id": "okinawa-cellular",
+ "name": "沖縄セルラー電話",
+ "industry": "通信・法人営業",
+ "rank": null,
+ "salary": 720.0,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体347人（外数70人、平均年齢39.2歳、平均勤続9.4年、原文7,200,451円＝720.0万円）。従業員数には社外からの出向者35名を含み、社外への出向者13名を除く",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本店：沖縄県那覇市（勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "沖縄県内でauブランドの携帯電話サービス等を提供する移動体通信事業者。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "法人営業・ソリューション営業"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "沖縄県那覇市",
+ "listed": "東証スタンダード",
+ "officialUrl": "https://okinawa-cellular.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100Y9T5.pdf"
+ ],
+ "checkedAt": "2026-12-23"
+},
+{
+ "id": "visional",
+ "name": "Visional",
+ "industry": "SaaS・法人営業",
+ "rank": null,
+ "salary": 895.1,
+ "salaryNote": "2026年7月期有価証券報告書・持株会社単体126名（外数22名、平均年齢38.5歳、平均勤続5.3年、原文8,951千円＝895.1万円）。持株会社単体の数値で、最大人員会社のビズリーチは2,236名（外数619名）・平均年齢32.2歳・平均勤続3.5年・平均年間給与7,230千円＝723.0万円",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本店：東京都渋谷区（勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "転職サイト「ビズリーチ」等を展開するHR Techグループの持株会社。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "SaaS",
+  "法人営業・ソリューション営業"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "東京都渋谷区",
+ "listed": "東証プライム",
+ "officialUrl": "https://www.visional.inc/ja/index.html",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100Z8ZJ.pdf"
+ ],
+ "checkedAt": "2026-12-23"
 }
 ];
