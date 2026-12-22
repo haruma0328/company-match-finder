@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>条件・資格マッチ企業検索｜広域カバー企業情報ツール v0.22.0</title>
+<meta name="description" content="平均年収450万円以上の企業300社を収録し、希望条件と保有資格・スキルから知らない企業を発掘できる検索ツール。平均年収は全社員平均で、出典・確認日・未確認項目を明示します。合否・適性は断定しません。">
+<meta name="theme-color" content="#0e7c86">
+<link rel="canonical" href="https://haruma0328.github.io/company-match-finder/">
+<meta property="og:url" content="https://haruma0328.github.io/company-match-finder/">
+<meta property="og:image" content="https://haruma0328.github.io/company-match-finder/ogp.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="条件・資格マッチ企業検索｜広域カバー企業情報ツール">
+<meta property="og:description" content="希望条件と保有資格・スキルから、知らない企業に出会うための発掘ツール。出典・確認日・未確認項目を明示し、合否・適性は断定しません。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://haruma0328.github.io/company-match-finder/ogp.png">
+<meta name="twitter:title" content="条件・資格マッチ企業検索｜広域カバー企業情報ツール">
+<meta name="twitter:description" content="希望条件と保有資格・スキルから、知らない企業に出会うための発掘ツール。">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-top">
+    <div class="header-title">
+      <h1>条件・資格マッチ企業検索</h1>
+      <p class="subtitle">浅い情報を広く持ち、希望条件と保有資格・スキルから「行けそうな企業」を発掘するツール（v0.22.0）</p>
+    </div>
+    <a class="profile-button" href="#view/profile" data-nav="profile" aria-label="プロフィールの切り替え・作成">
+      <span class="profile-avatar" id="activeProfileInitial" aria-hidden="true">標</span>
+      <span class="profile-button-text">
+        <span class="profile-button-label">プロフィール</span>
+        <strong id="activeProfileName">標準（大衆向け）</strong>
+      </span>
+    </a>
+  </div>
+  <nav class="main-nav" aria-label="画面移動">
+    <a href="#view/home" data-nav="home">トップ</a>
+    <a href="#view/filter" data-nav="filter">条件フィルター</a>
+    <a href="#view/results" data-nav="results">結果一覧</a>
+    <a href="#view/compare" data-nav="compare">比較 <span id="navCompareCount" class="nav-badge" hidden></span></a>
+    <a href="#view/favorites" data-nav="favorites">お気に入り <span id="navFavCount" class="nav-badge" hidden></span></a>
+  </nav>
+  <p class="notice" id="dataNotice"></p>
+</header>
+
+<!-- トップ -->
+<main class="page" id="view-home" data-view="home">
+  <section class="hero">
+    <h2>知らない企業に出会うための発掘ツール</h2>
+    <p id="homeStats" class="summary"></p>
+    <p>収録は平均年収450万円以上（全社員平均・新卒給与ではない）を下限とし、初期表示は700万円以上に絞っています。
+    条件や資格で絞り込み、気になった企業はお気に入りに入れたり、個人用ツールへ書き出したりできます。
+    マッチ度は確認できた条件の中での一致率であり、合否・適性を断定するものではありません。</p>
+    <div class="entry-grid">
+      <a class="entry-card" href="#view/filter" id="entryCondition">
+        <strong>条件で探す</strong>
+        <span>本社所在地・職種軸・業界・年収帯などの希望条件で絞り込む</span>
+      </a>
+      <a class="entry-card" href="#view/filter" id="entryQualification">
+        <strong>資格・スキルから探す</strong>
+        <span>保有資格・スキルが活きそうな企業を根拠付きでピックアップ</span>
+      </a>
+      <a class="entry-card" href="#view/compare">
+        <strong>企業を比べる</strong>
+        <span id="homeCompareSummary">気になった2〜3社を横並びで見比べる</span>
+      </a>
+      <a class="entry-card" href="#view/favorites">
+        <strong>お気に入り</strong>
+        <span id="homeFavSummary">気になった企業をプロフィールごとに保存</span>
+      </a>
+    </div>
+    <p class="hint">プロフィールとお気に入りはこのブラウザの中だけに保存され、外部へ送信されません。</p>
+  </section>
+</main>
+
+<!-- 条件フィルター -->
+<main class="page page-narrow" id="view-filter" data-view="filter" hidden>
+  <h2 class="page-title">条件フィルター</h2>
+  <p class="summary">条件を選んで「結果を見る」で結果一覧へ移動します。現在のプロフィール「<strong class="active-profile-name">標準（大衆向け）</strong>」に自動保存されます。</p>
+  <aside class="panel" aria-label="検索条件">
+    <section class="saved-conditions" aria-label="保存した条件">
+      <h3>保存した条件</h3>
+      <p class="hint">現在の条件一式（キーワード・年収下限・職種軸・業種・本社所在地・ランク・資格の状態・並び替えなど）に名前を付けて保存できます。保存先は現在のプロフィールごとにこのブラウザの中だけで、外部へ送信されません。同名で保存するとその条件を上書きします。保存できる条件はプロフィールごとに50件までです。</p>
+      <div class="saved-condition-save">
+        <label class="field saved-condition-name">条件の名前
+          <input type="text" id="savedConditionName" maxlength="40" placeholder="例: 関西の金融、年収800万以上">
+        </label>
+        <button type="button" id="saveConditionBtn" class="export-main-btn">現在の条件を保存</button>
+      </div>
+      <div id="savedConditionList" class="saved-condition-list"></div>
+      <p id="savedConditionMsg" class="hint" aria-live="polite"></p>
+    </section>
+
+    <div class="mode-tabs" role="tablist">
+      <button type="button" id="tabCondition" class="tab active">条件で探す</button>
+      <button type="button" id="tabQualification" class="tab">資格・スキルから探す</button>
+    </div>
+
+    <section id="conditionPanel">
+      <div id="presetBox" hidden>
+        <button type="button" id="presetBtn" class="preset-btn">はるまプロフィールの条件を適用</button>
+        <p class="hint">はるま専用の希望条件（本命職種軸／転勤・海外駐在は控えめ／英語基準なし確認済みを優先。本社所在地の条件は含みません）を、はるまプロフィールに適用します。このボタンははるまプロフィール使用中だけ表示され、標準プロフィールは上書きされません。</p>
+      </div>
+
+      <label class="field">キーワード検索
+        <input type="search" id="keyword" placeholder="例: SaaS、法人営業、大阪府">
+      </label>
+      <p class="hint">企業名・業種・職種軸・本社所在地・概要で部分一致検索します（他の条件とAND）。空白で区切ると複数語すべてを含む企業に絞ります。全角・半角や大文字・小文字の違いは吸収します。検索語は現在のプロフィールに保存されます。</p>
+
+      <fieldset class="field"><legend>職種軸</legend>
+        <div id="jobAxisChecks" class="checks"></div>
+      </fieldset>
+
+      <fieldset class="field"><legend>この軸の中の業種</legend>
+        <p class="hint" id="industryHint">職種軸を選ぶと、その軸の中の業種がここに表示されます。</p>
+        <div id="industryChips" class="industry-chips"></div>
+        <div class="industry-actions">
+          <button type="button" id="industryMoreBtn" class="ghost-btn industry-btn" hidden>もっと見る</button>
+          <button type="button" id="industryClearBtn" class="ghost-btn industry-btn" hidden>業種の選択を解除</button>
+        </div>
+        <p class="hint" id="industryNotice" aria-live="polite"></p>
+      </fieldset>
+
+      <fieldset class="field"><legend>本社所在地</legend>
+        <p class="hint" id="hqHint">地域を選ぶと都道府県が表示されます（複数選択可、同士はOR・他の条件とはAND）。本社は勤務地・配属先とは限りません。勤務地・配属先は企業詳細で確認できます。二本社制等の企業は代表本社の所在地で数えます。選択中の都道府県がある地域も、地域チップをもう一度押すと閉じられます（選択は下に常時表示されます）。</p>
+        <div id="hqRegionChips" class="industry-chips"></div>
+        <div id="hqPrefectureChips" class="industry-chips hq-prefectures"></div>
+        <div class="industry-actions">
+          <button type="button" id="hqClearBtn" class="ghost-btn industry-btn" hidden>本社所在地の選択を解除</button>
+        </div>
+        <p class="hint" id="hqNotice" aria-live="polite"></p>
+      </fieldset>
+
+      <fieldset class="field"><legend>ランク（検証資料の評価）</legend>
+        <div id="rankChecks" class="checks inline"></div>
+      </fieldset>
+
+
+      <label class="field">転勤・海外駐在
+        <select id="transferPref">
+          <option value="any">指定なし</option>
+          <option value="medium">可能性が高め／前提の企業を除く</option>
+          <option value="low">可能性が低めの企業を強く希望</option>
+        </select>
+      </label>
+
+      <label class="field">残業上限（月平均・確認済み企業のみ判定）
+        <select id="overtimeMax">
+          <option value="">指定なし</option>
+          <option value="10">10時間以下</option>
+          <option value="20">20時間以下</option>
+          <option value="30">30時間以下</option>
+          <option value="60">60時間以下</option>
+        </select>
+      </label>
+
+      <label class="field">平均年収の下限（全社員平均・新卒給与ではない）
+        <select id="salaryMin">
+          <option value="450">450万円以上（収録下限）</option>
+          <option value="500">500万円以上</option>
+          <option value="600">600万円以上</option>
+          <option value="700" selected>700万円以上（初期表示）</option>
+          <option value="800">800万円以上</option>
+          <option value="900">900万円以上</option>
+          <option value="1000">1,000万円以上</option>
+          <option value="1200">1,200万円以上</option>
+        </select>
+      </label>
+      <p class="hint" id="salaryHint">収録は平均年収450万円以上が下限です。初期表示は700万円以上に絞っています。下限を450万円まで下げると、より広く表示できます。平均年収が未確認の企業は「未確認項目も表示」がONのとき表示されます。</p>
+
+      <label class="field">英語要件
+        <select id="englishPref">
+          <option value="any">指定なし</option>
+          <option value="none-confirmed">基準なし／必須でない旨を確認できた企業を優先</option>
+        </select>
+      </label>
+
+      <label class="field">裁量・成長環境（編集推定を含む）
+        <select id="discretionPref">
+          <option value="any">指定なし</option>
+          <option value="medium">見込める企業を優先</option>
+          <option value="high">若手裁量の記述がある企業を強く希望</option>
+        </select>
+      </label>
+
+      <label class="check-row">
+        <input type="checkbox" id="includeUnknown" checked>
+        未確認項目のある企業も表示する（推奨: 誤って候補を落とさないため）
+      </label>
+
+      <label class="field">並び替え
+        <select id="sortBy">
+          <option value="match">条件マッチ度順（既定）</option>
+          <option value="coverage">情報の揃い具合順（情報カバー率）</option>
+          <option value="salary">平均年収順（高い順）</option>
+          <option value="salary-asc">平均年収順（低い順）</option>
+          <option value="name">会社名順</option>
+          <option value="rank">ランク順</option>
+        </select>
+      </label>
+      <p class="hint">並び替えは条件検索の結果一覧に適用されます。平均年収が未確認の企業（3社）は、年収順（高い順・低い順とも）では末尾に表示されます。平均年収は全社員平均で、新卒給与ではありません。</p>
+
+      <button type="button" id="resetBtn" class="ghost-btn">条件をリセット</button>
+    </section>
+
+    <section id="qualificationPanel" hidden>
+      <p class="hint">資格・スキルを選ぶと、活きそうな企業とその根拠を表示します。公式の応募要件ではなく、検証資料の記述と事業特性からの推定です。資格の状態は「未保有／未指定」から始まり、同じ資格ボタンを押すたびに「未保有／未指定→保有→取得予定」と切り替わります。</p>
+      <div id="qualList" class="qual-list"></div>
+
+      <div id="toeicBox" class="toeic-box" hidden>
+        <label class="field">TOEIC想定スコア: <strong id="toeicValue">600</strong>点
+          <input type="range" id="toeicScore" min="350" max="900" step="10" value="600">
+        </label>
+        <p class="hint">スライダーを動かして、想定スコアと各社の英語基準（多くは未確認）の照合結果を確認できます。</p>
+      </div>
+
+      <label class="check-row">
+        <input type="checkbox" id="qualApplyConditions">
+        「条件で探す」のフィルタも併せて適用する
+      </label>
+    </section>
+
+    <div class="filter-footer">
+      <p id="filterCount" class="summary" aria-live="polite"></p>
+      <a class="primary-link" href="#view/results">結果を見る</a>
+    </div>
+  </aside>
+</main>
+
+<!-- 結果一覧 -->
+<main class="page" id="view-results" data-view="results" hidden>
+  <section class="results" aria-live="polite">
+    <div class="results-head">
+      <h2 id="resultsTitle">企業一覧</h2>
+      <p id="resultsSummary" class="summary"></p>
+      <p><a href="#view/filter">← 条件フィルターに戻る</a></p>
+    </div>
+    <div class="export-bar keyword-bar" aria-label="キーワード検索">
+      <div class="keyword-bar-main">
+        <strong>キーワード検索</strong>
+        <span class="export-status">企業名・業種・職種軸・本社所在地・概要で部分一致（他の条件とAND）。資格モードでは「フィルタも併せて適用する」がONのときに効きます。</span>
+      </div>
+      <div class="keyword-bar-controls">
+        <input type="search" id="resultsKeyword" placeholder="例: SaaS、法人営業、大阪府" aria-label="キーワード検索">
+        <button type="button" id="clearKeywordBtn" class="ghost-btn export-btn">検索語を消す</button>
+      </div>
+    </div>
+    <div class="export-bar compare-bar" aria-label="横並び比較">
+      <div>
+        <strong>横並び比較</strong>
+        <span class="export-status compare-status">カードの「比較に追加」で2〜3社選ぶと、横並びで見比べられます。</span>
+      </div>
+      <div class="export-actions">
+        <button type="button" class="ghost-btn export-btn compare-clear-btn">比較の選択を解除</button>
+        <a class="primary-link compare-link" href="#view/compare">比較画面へ</a>
+      </div>
+    </div>
+    <div class="export-bar" aria-label="個人用ツールへの書き出し">
+      <div>
+        <strong>個人用ツールへ送る</strong>
+        <span id="exportStatus" class="export-status">カードで企業を選ぶか、未選択のまま表示中すべてを書き出せます。</span>
+      </div>
+      <div class="export-actions">
+        <button type="button" id="selectVisibleBtn" class="ghost-btn export-btn">表示中をすべて選択</button>
+        <button type="button" id="clearSelectionBtn" class="ghost-btn export-btn">選択解除</button>
+        <button type="button" id="exportBtn" class="export-main-btn">個人用ツールへ書き出し</button>
+      </div>
+    </div>
+    <div id="qualCaution" class="caution" hidden></div>
+    <div id="cards" class="cards"></div>
+    <p id="emptyMsg" class="empty" hidden>条件に合う企業がありません。キーワードや条件を緩めるか、未確認項目の表示をONにしてみてください。</p>
+  </section>
+</main>
+
+<!-- 企業詳細 -->
+<main class="page page-narrow" id="view-company" data-view="company" hidden>
+  <p><a href="#view/results">← 結果一覧に戻る</a></p>
+  <div id="detailBody"></div>
+</main>
+
+<!-- 横並び比較 -->
+<main class="page" id="view-compare" data-view="compare" hidden>
+  <h2 class="page-title">横並び比較</h2>
+  <p class="summary" id="compareSummary"></p>
+  <p class="hint">数値の大小で優劣や合否を断定する表ではありません。平均年収は全社員平均（新卒給与ではない）で、算出対象は企業ごとに異なります。未確認の項目は未確認のまま表示します。本社所在地は勤務地・配属先とは限りません。</p>
+  <div id="compareBody"></div>
+  <p id="compareEmpty" class="empty" hidden>まだ比較対象が選ばれていません。結果一覧・お気に入り・企業詳細の「比較に追加」から2〜3社選んでください。</p>
+  <p><a href="#view/results">← 結果一覧に戻る</a>／<a href="#view/favorites">お気に入りを見る</a></p>
+</main>
+
+<!-- お気に入り -->
+<main class="page" id="view-favorites" data-view="favorites" hidden>
+  <h2 class="page-title">お気に入り</h2>
+  <p class="summary" id="favoritesSummary"></p>
+  <div class="export-bar compare-bar" aria-label="横並び比較">
+    <div>
+      <strong>横並び比較</strong>
+      <span class="export-status compare-status">カードの「比較に追加」で2〜3社選ぶと、横並びで見比べられます。</span>
+    </div>
+    <div class="export-actions">
+      <button type="button" class="ghost-btn export-btn compare-clear-btn">比較の選択を解除</button>
+      <a class="primary-link compare-link" href="#view/compare">比較画面へ</a>
+    </div>
+  </div>
+  <div class="export-bar" aria-label="お気に入りの書き出し">
+    <div>
+      <strong>お気に入りを個人用ツールへ送る</strong>
+      <span class="export-status">現在のプロフィールのお気に入りだけを連携JSONで書き出します。</span>
+    </div>
+    <div class="export-actions">
+      <button type="button" id="exportFavoritesBtn" class="export-main-btn">お気に入りを書き出し</button>
+    </div>
+  </div>
+  <div id="favoriteCards" class="cards"></div>
+  <p id="favoritesEmpty" class="empty" hidden>まだお気に入りがありません。結果一覧や企業詳細の「お気に入り」ボタンから追加できます。</p>
+</main>
+
+<!-- プロフィール -->
+<main class="page page-narrow" id="view-profile" data-view="profile" hidden>
+  <h2 class="page-title">プロフィール</h2>
+  <p class="summary">プロフィールごとに希望条件・資格の状態・お気に入り・比較の選択・確認チェックリスト・保存した条件を保存できます。
+  ログインは不要で、保存先はこのブラウザの localStorage のみです。個人情報が外部へ送信されることはありません。</p>
+  <div id="profileList" class="profile-list"></div>
+  <section class="panel profile-io">
+    <h3>プロフィールの書き出し／読み込み</h3>
+    <p class="hint">現在のプロフィール（条件・資格の状態・モード・お気に入り・比較・確認チェックリスト・保存した条件）をJSONファイルで書き出し、別の端末やブラウザで読み込めます。
+    書き出したファイルには希望条件やお気に入りなどの個人情報が含まれるため、取り扱いに注意してください。
+    読み込み時は形式を確認し、不正なファイルでは既存のプロフィールを変更しません。同名のプロフィールがあっても上書きせず、「〜（読み込み）」という別名で追加します。</p>
+    <div class="profile-io-actions">
+      <button type="button" id="exportProfileBtn" class="export-main-btn">現在のプロフィールを書き出し</button>
+      <label class="ghost-btn profile-import-label">プロフィールを読み込む
+        <input type="file" id="importProfileFile" accept="application/json,.json">
+      </label>
+    </div>
+    <p id="profileIoMsg" class="hint" aria-live="polite"></p>
+  </section>
+  <section class="panel profile-create">
+    <h3>新しいプロフィールを作成</h3>
+    <p class="hint">現在の条件を引き継いで作成します。作成後はそのプロフィールに切り替わります。</p>
+    <label class="field">プロフィール名
+      <input type="text" id="newProfileName" maxlength="40" placeholder="例: 関西希望、金融志望">
+    </label>
+    <button type="button" id="createProfileBtn" class="export-main-btn">プロフィールを作成</button>
+    <p id="profileMsg" class="hint" aria-live="polite"></p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>マッチ度は「確認できた条件の中での一致率」であり、合否・適性を断定するものではありません。未確認項目は情報カバー率と各カードに明示します。本社所在地は勤務地・配属地ではありません。</p>
+  <section class="terms" aria-label="利用条件・データ方針">
+    <h2>利用条件・データ方針</h2>
+    <ul>
+      <li><strong>平均年収は全社員平均です。</strong>新卒給与ではなく、算出対象（単体／連結・持株会社かどうか）や対象年度は企業ごとに異なります。各カードの根拠表示で確認してください。</li>
+      <li><strong>出典と確認日を明示します。</strong>各企業の情報には出典URLと確認日を付け、確認できない項目は推測で埋めず「未確認」と表示します。確認日から90日を超えた企業には「要再確認」バッジを表示します（情報が古い可能性の目安です。ツールが自動で最新化することはありません）。</li>
+      <li><strong>合否・適性は断定しません。</strong>マッチ度は確認できた条件の中での一致率、資格ピックアップは検証資料の記述と事業特性からの推定であり、公式の応募要件や選考結果の見通しではありません。</li>
+      <li><strong>本社所在地は勤務地・配属先とは限りません。</strong>勤務地・転勤範囲は未確認の企業が多く、二本社制等の企業は代表本社の所在地で数えています。気になった企業は公式採用ページ等で確認してください。</li>
+      <li><strong>情報の正確性・最新性は保証しません。</strong>公開情報（有価証券報告書・公式サイト等）を基に作成していますが、誤りや古い情報が含まれる可能性があります。応募等の判断は、必ず各企業の公式情報で裏付けを取ってください。</li>
+      <li><strong>個人情報はブラウザ内のみに保存します。</strong>プロフィール・希望条件・資格の状態・お気に入り・比較・確認チェックリスト・保存した条件は、このブラウザの localStorage にのみ保存され、外部へ送信されません。ログインも不要です。</li>
+      <li><strong>プロフィール書き出しファイルには個人情報が含まれます。</strong>希望条件やお気に入り等が入るため、共有・保管の際は取り扱いに注意してください。</li>
+    </ul>
+  </section>
+  <p id="sourceLine"></p>
+  <p class="copyright">© 2026 Haruma Hiraoka. All rights reserved.</p>
+  <details class="changelog">
+    <summary>データのバージョン・更新履歴・更新の仕組み</summary>
+    <div id="changelogBody"></div>
+  </details>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/logic.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

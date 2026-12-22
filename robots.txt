@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://haruma0328.github.io/company-match-finder/sitemap.xml
