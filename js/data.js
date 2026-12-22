@@ -17,15 +17,21 @@
 //   ネストしたオブジェクトで追加すると既存表示を壊さない。表示追加は js/app.js のカード描画に1ブロック足す。
 // - 更新のたびに COMPANY_DATA_META.dataVersion を上げ、changelog に {date, version, change, source} を追記する（UIフッターに表示）。
 window.COMPANY_DATA_META = {
- "source": "既存28社は企業リスト検証と再編（確認日2026-12-20）を基礎に、出典URL・本社・上場区分・公式URLを公式情報で整備（確認日2026-12-21）。パイロット追加分は各社公式情報（第1〜第11バッチ確認日2026-12-21、第12〜第14バッチ確認日2026-12-22）",
+ "source": "既存28社は企業リスト検証と再編（確認日2026-12-20）を基礎に、出典URL・本社・上場区分・公式URLを公式情報で整備（確認日2026-12-21）。パイロット追加分は各社公式情報（第1〜第11バッチ確認日2026-12-21、第12〜第15バッチ確認日2026-12-22）",
  "sourcePath": "~/workspace/goals/goal-3/files/02_企業リスト検証と再編.md",
  "confirmedAt": "2026-12-20",
  "notice29": "29卒（2029年4月入社）募集要項は2026年12月時点で大半が未公表。応募可否・英語要件・勤務地コースは原則未確認で、要項公表時に再確認が必要。",
- "tool": "company-match-finder v0.22.0",
+ "tool": "company-match-finder v0.23.0",
  "dataUpdatedAt": "2026-12-22",
  "updatePolicy": "ツール自体はインターネット取得しない。データ更新時は公開情報（公式採用ページ・有報・IR等）を調査し、このデータファイル（js/data.js）だけを更新する。出典URL・確認日を記録し、changelogに追記する。",
- "dataVersion": "0.22.0",
+ "dataVersion": "0.23.0",
  "changelog": [
+  {
+   "date": "2026-12-22",
+   "version": "0.23.0",
+   "change": "第15バッチとして上場企業20社を追加し、収録300社→320社にした（工程5データ拡充。監査PASS（条件なし）後、公開前走査を通して公開版へ反映済み）。追加分は平均年収450〜700万円帯10社（アルファシステムズ、スタメン、ウォンテッドリー、クイック、ココナラ、ラクーンホールディングス、ブティックス、キャリアリンク、TSUMUGU HOLDINGS、紀陽銀行）と700万円超10社（東京建物、住友林業、トレンドマイクロ、ヤマハ、堀場製作所、プレイド、北洋銀行、七十七銀行、いよぎんホールディングス、おきなわフィナンシャルグループ）。全社直近の有価証券報告書原文で平均年収を確認し、出典はEDINET原文PDF直リンクを原則として全件開けて数値一致を確認した（堀場製作所とおきなわフィナンシャルグループは公式サイト掲載の有価証券報告書PDF）。持株会社単体の数値（ラクーンホールディングス、TSUMUGU HOLDINGS、いよぎんホールディングス、おきなわフィナンシャルグループ）は最大人員会社の参考値を併記し、平均年収の算出対象の特殊性（就業スタッフ除外、兼務出向者、ストックオプション費用除外等）もsalaryNoteに明記した。二本社制（スタメン、クイック）と登記上本店・実務拠点の区別（東京建物）、商号変更（TSUMUGU HOLDINGS）、将来・条件付き事実（いよぎんホールディングスと愛媛銀行の経営統合予定）には対応する公式出典URLを併記した。追加分は推測ランク・スコア・資格リンクなしの未評価で、勤務地・配属／転勤・海外駐在／残業／英語要件／裁量・成長環境／29卒要項は未確認明示。帯域分布は450〜700万円帯146社・700万円以上171社・平均年収未確認3社、初期表示は164社→174社、450万円表示は320社、はるまプロフィールは78社→82社（金融4社の追加分）。本社は39都道府県に広がり、東京都は160社（50.0%）。既存300社のデータ・B→A書き出し形式は変更なし。",
+   "source": "はるまの依頼（2026-12-22、公開後の工程5データ拡充として第15バッチ追加）。企業データの出典は各社 sourceUrls（有価証券報告書原文ほか公式情報、確認日2026-12-22）"
+  },
   {
    "date": "2026-12-22",
    "version": "0.22.0",
@@ -16726,6 +16732,1095 @@ window.COMPANIES = [
  "officialUrl": "https://www.workman.co.jp/",
  "sourceUrls": [
   "https://www.workman.co.jp/ir_info/pdf/2027/45ki_yukashokenhoukokusho.pdf"
+ ],
+ "checkedAt": "2026-12-22"
+},
+{
+ "id": "alpha-systems",
+ "name": "アルファシステムズ",
+ "industry": "ITサービス・システム開発",
+ "rank": null,
+ "salary": 680.0,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体2,987名（平均年齢38.9歳、平均勤続15.7年、原文6,799,927円＝680.0万円）。従業員数は就業人員で嘱託者を除く",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本社：神奈川県川崎市中原区（勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "通信・公共・金融・流通等向けのソフトウェア開発とシステムインテグレーションを行う独立系システム開発会社。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "ITコンサル・上流SIer"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "神奈川県川崎市中原区",
+ "listed": "東証プライム",
+ "officialUrl": "https://www.alpha.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YK7V.pdf"
+ ],
+ "checkedAt": "2026-12-22"
+},
+{
+ "id": "stmn",
+ "name": "スタメン",
+ "industry": "業務ソフト・SaaS",
+ "rank": null,
+ "salary": 663.4,
+ "salaryNote": "2025年12月期有価証券報告書・提出会社単体164名（平均年齢32.1歳、平均勤続1.8年、原文6,634千円＝663.4万円）。臨時雇用者36名（パートタイマー含む年間平均）は外数表示。平均年間給与は基準外賃金等を含む",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本社：愛知県名古屋市中村区（登記上の本店・名古屋本社。東京本社は東京都千代田区の二本社制。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "エンゲージメントプラットフォーム「TUNAG」等、組織課題の解決を支援するSaaSを提供する。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "SaaS"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "愛知県名古屋市中村区",
+ "listed": "東証グロース",
+ "officialUrl": "https://stmn.co.jp/company/outline",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XTWU.pdf",
+  "https://stmn.co.jp/company/outline"
+ ],
+ "checkedAt": "2026-12-22"
+},
+{
+ "id": "wantedly",
+ "name": "ウォンテッドリー",
+ "industry": "SaaS・法人営業",
+ "rank": null,
+ "salary": 677.1,
+ "salaryNote": "2026年8月期有価証券報告書・提出会社単体126名（平均年齢32.6歳、平均勤続3.0年、原文6,771千円＝677.1万円）。パートタイマー及び契約社員19名（年間平均）は外数表示。平均年間給与は賞与及び基準外賃金を含む",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本社：東京都渋谷区（勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "ビジネスSNS「Wantedly」を基盤に採用・エンゲージメント支援サービスを提供する。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "SaaS",
+  "法人営業・ソリューション営業"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "東京都渋谷区",
+ "listed": "東証グロース",
+ "officialUrl": "https://wantedlyinc.com/ja",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100ZJKG.pdf"
+ ],
+ "checkedAt": "2026-12-22"
+},
+{
+ "id": "quick",
+ "name": "クイック",
+ "industry": "人材・法人営業",
+ "rank": null,
+ "salary": 647.6,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体1,251名（平均年齢30.3歳、平均勤続6.5年、原文6,475,585円＝647.6万円）。臨時雇用者141名（年間平均）は外数表示",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本社：大阪府大阪市北区（登記上の本店・大阪本社。東京本社は東京都港区の二本社制。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "人材紹介・人材派遣、リクルーティング広告、HRプラットフォーム等の人材サービスを展開する。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "法人営業・ソリューション営業"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "大阪府大阪市北区",
+ "listed": "東証プライム",
+ "officialUrl": "https://919.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YF5Z.pdf",
+  "https://919.jp/en/company/profile.php"
+ ],
+ "checkedAt": "2026-12-22"
+},
+{
+ "id": "coconala",
+ "name": "ココナラ",
+ "industry": "SaaS・法人営業",
+ "rank": null,
+ "salary": 678.2,
+ "salaryNote": "2026年8月期有価証券報告書・提出会社単体228名（平均年齢34.5歳、平均勤続3.0年、原文6,781,936円＝678.2万円）。臨時従業員7名は外数表示",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本社：東京都渋谷区（勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "スキルマーケット「ココナラ」を中心に、個人の知識・スキル・経験の売買とエージェント事業を展開する。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "SaaS",
+  "法人営業・ソリューション営業"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "東京都渋谷区",
+ "listed": "東証グロース",
+ "officialUrl": "https://coconala.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100ZIZM.pdf"
+ ],
+ "checkedAt": "2026-12-22"
+},
+{
+ "id": "raccoon-holdings",
+ "name": "ラクーンホールディングス",
+ "industry": "SaaS・法人営業",
+ "rank": null,
+ "salary": 670.0,
+ "salaryNote": "2026年4月期有価証券報告書・持株会社単体105名（平均年齢34.4歳、平均勤続7.6年、原文6,700,009円＝670.0万円）。臨時雇用者2名（年間平均・1日8時間換算）は外数表示。持株会社単体の数値で、最大人員会社のラクーンコマースは74名・平均年齢35.4歳・平均勤続9.5年・平均年間給与6,364,804円＝636.5万円",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本社：東京都中央区（勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "企業間取引プラットフォーム「スーパーデリバリー」等のEC・金融サービスを展開する持株会社。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "SaaS",
+  "法人営業・ソリューション営業"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "東京都中央区",
+ "listed": "東証プライム",
+ "officialUrl": "https://www.raccoon.ne.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YRIV.pdf"
+ ],
+ "checkedAt": "2026-12-22"
+},
+{
+ "id": "boutix",
+ "name": "ブティックス",
+ "industry": "M&A仲介・展示会・人材採用支援",
+ "rank": null,
+ "salary": 643.7,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体234名（平均年齢32.6歳、平均勤続2.6年、原文6,437千円＝643.7万円）。臨時雇用者23名（年間平均）は外数表示。平均年間給与は賞与及び基準外賃金を含む",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本社：東京都港区（勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "介護・医療分野を中心に展示会事業、M&A仲介事業、人材採用支援事業を展開する。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "コンサル",
+  "法人営業・ソリューション営業"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "東京都港区",
+ "listed": "東証グロース",
+ "officialUrl": "https://btix.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YJV7.pdf"
+ ],
+ "checkedAt": "2026-12-22"
+},
+{
+ "id": "careerlink",
+ "name": "キャリアリンク",
+ "industry": "人材・法人営業",
+ "rank": null,
+ "salary": 529.7,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体706名（平均年齢38.3歳、平均勤続4.4年、原文5,297千円＝529.7万円）。臨時雇用者101名（年間平均）は外数表示。就業スタッフ（登録型雇用労働者）は含まれないため、本社・管理・運営側の数値である",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本社：東京都新宿区（勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "事務系・製造系の人材派遣・紹介と業務請負（BPO）を行う人材サービス会社。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "法人営業・ソリューション営業"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "東京都新宿区",
+ "listed": "東証プライム",
+ "officialUrl": "https://www.careerlink.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YHI9.pdf"
+ ],
+ "checkedAt": "2026-12-22"
+},
+{
+ "id": "tsumugu-holdings",
+ "name": "TSUMUGU HOLDINGS（旧・ほくやく・竹山ホールディングス）",
+ "industry": "医薬品卸・専門商社",
+ "rank": null,
+ "salary": 546.1,
+ "salaryNote": "2026年3月期有価証券報告書（旧社名ほくやく・竹山ホールディングス名義）・持株会社単体61名（平均年齢45.9歳、平均勤続16.6年、原文5,460,658円＝546.1万円）。臨時雇用者30名は外数表示。平均年間給与は税込支給額で基準外賃金および賞与を含む。持株会社単体の数値で、最大人員会社のほくやくは462名・平均年齢40.4歳・平均勤続16.6年・平均年間給与5,225,505円＝522.6万円。2026年9月29日に商号をTSUMUGU HOLDINGSへ変更した",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本社：北海道札幌市中央区（勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "北海道を地盤に医薬品卸・医療機器卸・薬局・介護・ICT事業を展開する持株会社。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "法人営業・ソリューション営業"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "北海道札幌市中央区",
+ "listed": "札幌証券取引所",
+ "officialUrl": "https://www.tsumuguhd.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YJPG.pdf",
+  "https://kabuyoho-sls-disclose.ifis.co.jp/9cd/140120260929541555.pdf"
+ ],
+ "checkedAt": "2026-12-22"
+},
+{
+ "id": "kiyo-bank",
+ "name": "紀陽銀行",
+ "industry": "地方銀行",
+ "rank": null,
+ "salary": 604.8,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体2,125名（平均年齢37.66歳、平均勤続14.41年、原文6,048千円＝604.8万円）。従業員数は執行役員9名、嘱託及び臨時従業員1,025名、出向者106名を含まず、嘱託及び臨時従業員の年間平均人員1,049名は外数表示。平均年間給与は賞与及び基準外賃金を含む",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本店：和歌山県和歌山市（勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "和歌山県・大阪府を主要営業エリアとする地方銀行。リース・保証・カード等の金融サービスも展開する。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "金融"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "和歌山県和歌山市",
+ "listed": "東証プライム",
+ "officialUrl": "https://www.kiyobank.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YE5S.pdf"
+ ],
+ "checkedAt": "2026-12-22"
+},
+{
+ "id": "tokyo-tatemono",
+ "name": "東京建物",
+ "industry": "不動産・総合デベロッパー",
+ "rank": null,
+ "salary": 1185.9,
+ "salaryNote": "2025年12月期有価証券報告書・提出会社単体836名（平均年齢41歳10ヵ月、平均勤続11年4ヵ月、原文11,859千円＝1,185.9万円）。臨時従業員118名（年間平均）は外数表示",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本社：東京都中央区（実際の業務拠点は八重洲一丁目4番16号、登記上の本店は同区八重洲一丁目9番9号。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "オフィスビル・住宅の開発・賃貸・販売とアセットサービス等を行う総合デベロッパー。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "建設・不動産"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "東京都中央区",
+ "listed": "東証プライム",
+ "officialUrl": "https://tatemono.com/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XSKF.pdf",
+  "https://recruit.tatemono.com/sustainability/pdf/2026sus001_introduction.pdf"
+ ],
+ "checkedAt": "2026-12-22"
+},
+{
+ "id": "sumitomo-forestry",
+ "name": "住友林業",
+ "industry": "住宅・建設",
+ "rank": null,
+ "salary": 975.6,
+ "salaryNote": "2025年12月期有価証券報告書・提出会社単体5,581名（平均年齢44.1歳、平均勤続16.0年、原文9,755,717円＝975.6万円）。臨時雇用者1,107名（年間平均）は外数表示",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本社：東京都千代田区（勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "木材建材、住宅、建築・不動産、資源環境事業を展開する住生活関連企業。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "建設・不動産"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "東京都千代田区",
+ "listed": "東証プライム",
+ "officialUrl": "https://sfc.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XTVO.pdf"
+ ],
+ "checkedAt": "2026-12-22"
+},
+{
+ "id": "trend-micro",
+ "name": "トレンドマイクロ",
+ "industry": "企業向けソフトウェア・SaaS",
+ "rank": null,
+ "salary": 988.8,
+ "salaryNote": "2025年12月期有価証券報告書・提出会社単体725名（平均年齢40.3歳、平均勤続9.1年、原文9,888,472円＝988.8万円）。臨時従業員59名（会計期間の平均）は外数表示。平均年間給与は賞与及び基準外賃金を含み、会社法上のストックオプションによる株式報酬費用は除く。連結従業員は6,717名で単体は日本拠点中心の数値である",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本社：東京都新宿区（勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "コンピュータ及びインターネット用セキュリティ関連製品・サービスの開発・販売を行う。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "SaaS"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "東京都新宿区",
+ "listed": "東証プライム",
+ "officialUrl": "https://www.trendmicro.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XUHN.pdf"
+ ],
+ "checkedAt": "2026-12-22"
+},
+{
+ "id": "yamaha",
+ "name": "ヤマハ",
+ "industry": "楽器・音響機器メーカー",
+ "rank": null,
+ "salary": 794.7,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体3,449名（平均年齢43才5ヵ月、平均勤続18年1ヵ月、原文7,947,497円＝794.7万円）。臨時従業員669名（年間平均）は外数表示",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本社：静岡県浜松市中央区（勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "楽器・音響機器を中心に、音楽・音に関わる製品とサービスを提供するメーカー。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "メーカー"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "静岡県浜松市中央区",
+ "listed": "東証プライム",
+ "officialUrl": "https://www.yamaha.com/ja/about/profile/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YJE7.pdf"
+ ],
+ "checkedAt": "2026-12-22"
+},
+{
+ "id": "horiba",
+ "name": "堀場製作所",
+ "industry": "電気・精密機器メーカー",
+ "rank": null,
+ "salary": 820.9,
+ "salaryNote": "2025年12月期有価証券報告書・提出会社単体1,573名（平均年齢42.8歳、平均勤続16.0年、原文8,209,409円＝820.9万円）。従業員数は就業人員（他社への出向者を除き他社からの出向者を含む）。平均年間給与は賞与及び基準外賃金を含む",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本店：京都府京都市南区（勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "分析・計測機器を中心に、エネルギー・環境、バイオ・ヘルスケア、先端材料・半導体分野へ製品を提供するメーカー。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "メーカー"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "京都府京都市南区",
+ "listed": "東証プライム",
+ "officialUrl": "https://www.horiba.com/jpn/",
+ "sourceUrls": [
+  "https://static.horiba.com/fileadmin/Horiba/Company/Investor_Relations/IR_Library/Asset_Securities_Reports/20260323_SY_jp_01_Xw7.pdf"
+ ],
+ "checkedAt": "2026-12-22"
+},
+{
+ "id": "plaid",
+ "name": "プレイド",
+ "industry": "企業向けソフトウェア・SaaS",
+ "rank": null,
+ "salary": 939.7,
+ "salaryNote": "2025年9月期有価証券報告書・提出会社単体396名（平均年齢35.2歳、平均勤続2.8年、原文9,397千円＝939.7万円）。臨時雇用者43名（契約社員・アルバイト、年間平均）は外数表示。平均年間給与は基準外賃金を含む。直近の通期有価証券報告書は2025年9月期である",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本社：東京都中央区（勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "顧客体験（CX）プラットフォーム「KARTE」等を提供するSaaS企業。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "SaaS"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "東京都中央区",
+ "listed": "東証グロース",
+ "officialUrl": "https://plaid.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XAX3.pdf"
+ ],
+ "checkedAt": "2026-12-22"
+},
+{
+ "id": "hokuyo-bank",
+ "name": "北洋銀行",
+ "industry": "地方銀行",
+ "rank": null,
+ "salary": 740.0,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体2,391名（平均年齢42.8歳、平均勤続19.1年、原文7,400千円＝740.0万円）。臨時従業員の年間平均人員1,022名は外数表示",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本店：北海道札幌市中央区（勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "北海道を地盤とする地方銀行。リース・証券・クレジットカード等の金融サービスも提供する。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "金融"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "北海道札幌市中央区",
+ "listed": "東証プライム・札幌証券取引所",
+ "officialUrl": "https://www.hokuyobank.co.jp/about/company/profile.html",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YBAP.pdf"
+ ],
+ "checkedAt": "2026-12-22"
+},
+{
+ "id": "77-bank",
+ "name": "七十七銀行",
+ "industry": "地方銀行",
+ "rank": null,
+ "salary": 772.6,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体2,190名（平均年齢39.0歳、平均勤続16.0年、原文7,726千円＝772.6万円）。従業員数は嘱託及び臨時従業員1,265名を含まず、臨時従業員の年間平均人員1,283名は外数表示。平均年間給与は賞与及び基準外賃金を含む",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本店：宮城県仙台市青葉区（勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "宮城県仙台市を地盤とする地方銀行。リース・クレジットカード・証券等の金融サービスも提供する。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "金融"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "宮城県仙台市青葉区",
+ "listed": "東証プライム・札幌証券取引所",
+ "officialUrl": "https://www.77bank.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YAM0.pdf"
+ ],
+ "checkedAt": "2026-12-22"
+},
+{
+ "id": "iyogin-holdings",
+ "name": "いよぎんホールディングス",
+ "industry": "地方銀行持株会社",
+ "rank": null,
+ "salary": 987.3,
+ "salaryNote": "2026年3月期有価証券報告書・持株会社単体246名（平均年齢41.5歳、平均勤続18.5年、原文9,873千円＝987.3万円）。臨時従業員の年間平均人員17名は外数表示。持株会社単体の数値で、最大人員会社の伊予銀行は2,642名・平均年齢37.7歳・平均勤続15.0年・平均年間給与7,526千円＝752.6万円。愛媛銀行との株式交換による経営統合は2027年4月1日効力発生予定で、愛媛銀行株主総会の承認および関係当局の許認可等が前提であり、いよぎんホールディングス株式は引き続き東証で取引可能と公表されている",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本店：愛媛県松山市（勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "伊予銀行を中心に銀行業務とリース・保証・証券等の金融サービスを展開する銀行持株会社。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "金融"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "愛媛県松山市",
+ "listed": "東証プライム",
+ "officialUrl": "https://www.iyogin-hd.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YBIB.pdf",
+  "https://www.release.tdnet.info/inbs/140120261201590048.pdf"
+ ],
+ "checkedAt": "2026-12-22"
+},
+{
+ "id": "okinawa-fg",
+ "name": "おきなわフィナンシャルグループ",
+ "industry": "地方銀行持株会社",
+ "rank": null,
+ "salary": 751.0,
+ "salaryNote": "2026年3月期有価証券報告書・持株会社単体132名（平均年齢44.9歳、平均勤続18.8年、原文7,510千円＝751.0万円）。従業員は沖縄銀行からの兼務出向者で、平均勤続年数は出向元での勤続年数を通算。臨時従業員の年間平均人員50名（パートタイマー及び嘱託契約従業員を含み派遣社員を除く）は外数表示。持株会社単体の数値で、最大人員会社の沖縄銀行は1,069名・平均年齢38.4歳・平均勤続14.2年・平均年間給与5,829千円＝582.9万円",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本店：沖縄県那覇市（勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "沖縄銀行を中核に銀行業務とリース・金融商品取引・クレジットカード等の金融サービスを展開する銀行持株会社。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "金融"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "沖縄県那覇市",
+ "listed": "東証プライム・福岡証券取引所本則市場",
+ "officialUrl": "https://www.okinawafg.co.jp/",
+ "sourceUrls": [
+  "https://www.okinawafg.co.jp/_files/00055680/shoken_2026.pdf"
  ],
  "checkedAt": "2026-12-22"
 }
