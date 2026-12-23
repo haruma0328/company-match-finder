@@ -17,15 +17,21 @@
 //   ネストしたオブジェクトで追加すると既存表示を壊さない。表示追加は js/app.js のカード描画に1ブロック足す。
 // - 更新のたびに COMPANY_DATA_META.dataVersion を上げ、changelog に {date, version, change, source} を追記する（UIフッターに表示）。
 window.COMPANY_DATA_META = {
- "source": "既存28社は企業リスト検証と再編（確認日2026-12-20）を基礎に、出典URL・本社・上場区分・公式URLを公式情報で整備（確認日2026-12-21）。パイロット追加分は各社公式情報（第1〜第11バッチ確認日2026-12-21、第12〜第15バッチ確認日2026-12-22、第16〜第18バッチ確認日2026-12-23）",
+ "source": "既存28社は企業リスト検証と再編（確認日2026-12-20）を基礎に、出典URL・本社・上場区分・公式URLを公式情報で整備（確認日2026-12-21）。パイロット追加分は各社公式情報（第1〜第11バッチ確認日2026-12-21、第12〜第15バッチ確認日2026-12-22、第16〜第19バッチ確認日2026-12-23）",
  "sourcePath": "~/workspace/goals/goal-3/files/02_企業リスト検証と再編.md",
  "confirmedAt": "2026-12-20",
  "notice29": "29卒（2029年4月入社）募集要項は2026年12月時点で大半が未公表。応募可否・英語要件・勤務地コースは原則未確認で、要項公表時に再確認が必要。",
- "tool": "company-match-finder v0.26.0",
+ "tool": "company-match-finder v0.27.0",
  "dataUpdatedAt": "2026-12-23",
  "updatePolicy": "ツール自体はインターネット取得しない。データ更新時は公開情報（公式採用ページ・有報・IR等）を調査し、このデータファイル（js/data.js）だけを更新する。出典URL・確認日を記録し、changelogに追記する。",
- "dataVersion": "0.26.0",
+ "dataVersion": "0.27.0",
  "changelog": [
+ {
+ "date": "2026-12-23",
+ "version": "0.27.0",
+ "change": "第19バッチとして上場企業20社を追加し、収録380社→400社にした（工程5データ拡充。監査条件を修正し、OGP画像を400社表記へ差し替え、公開前走査を通して開発用privateへ保存し、公開版へ反映済み）。追加分は平均年収450〜700万円帯10社（セカンドリテイリング、学情、秀英予備校、土屋ホールディングス、市進ホールディングス、はるやまホールディングス、サンヨーホームズ、あさひ、京進、イオン北海道）と700万円超10社（京セラ、ユニ・チャーム、住友電気工業、TOTO、近鉄グループホールディングス、西武ホールディングス、セイノーホールディングス、錢高組、サイゼリヤ、ブックオフグループホールディングス）。全社直近の有価証券報告書原文で平均年収を確認し、出典はEDINET原文PDF直リンクを全件開けて数値一致を確認した。持株会社単体の数値（セカンドリテイリング、土屋ホールディングス、市進ホールディングス、はるやまホールディングス、近鉄グループホールディングス、西武ホールディングス、セイノーホールディングス、ブックオフグループホールディングス）は最大人員会社の参考値または記載なしを併記した。平均年収の算出対象の特殊性（総合職のみ対象の錢高組、1年以上在籍正社員のみ対象のサイゼリヤ、9か月変則決算期で算出期間の注記がない京進、賞与・基準外賃金を含む旨の注記がないユニ・チャーム等）もsalaryNoteに明記した。商号変更・重複上場（セカンドリテイリング）、登記上本店と実務拠点の区別（ユニ・チャーム、はるやまホールディングス、錢高組）には対応する公式出典URLまたは有報原文の明記を併記した。候補のうち上場廃止済み（プレナス、プレサンスコーポレーション）は追加しなかった。追加分は推測ランク・スコア・資格リンクなしの未評価で、勤務地・配属／転勤・海外駐在／残業／英語要件／裁量・成長環境／29卒要項は未確認明示。帯域分布は450〜700万円帯186社・700万円以上211社・平均年収未確認3社、初期表示は204社→214社、450万円表示は400社、はるまプロフィールは94社のまま（プリセット軸の700万円超追加なし）。本社は47都道府県すべてを維持し、東京都は184社（46.0%）で比率は下がった。業種は171種類。既存380社のデータ・B→A書き出し形式は変更なし。",
+ "source": "はるまの依頼（2026-12-23、工程5データ拡充として第19バッチ追加）。企業データの出典は各社 sourceUrls（有価証券報告書原文ほか公式情報、確認日2026-12-23）"
+},
  {
   "date": "2026-12-23",
   "version": "0.26.0",
@@ -21090,6 +21096,1089 @@ window.COMPANIES = [
  "officialUrl": "https://www.ines.co.jp/",
  "sourceUrls": [
   "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YF4O.pdf"
+ ],
+ "checkedAt": "2026-12-23"
+},
+{
+ "id": "second-retailing",
+ "name": "セカンドリテイリング",
+ "industry": "小売・流通持株会社",
+ "rank": null,
+ "salary": 576.7,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体641名（外数95名、平均年齢42.72歳、平均勤続13.51年、原文5,766,973円＝576.7万円）。従業員数は就業人員で、臨時雇用者数（1日8時間換算）を外数で記載し、提出会社の従業員はすべてグループ経営企画・管理部門に所属する。平均年間給与は賞与及び基準外賃金を含む。持株会社単体の数値で、最大人員会社セカンドストリート2,261名（外数5,052名）の平均年間給与は458.7万円（原文4,587,120円）。2026年10月1日にゲオホールディングスからセカンドリテイリングへ商号変更したことは会社公式プレスリリース（実施後の出典）で確認。名古屋証券取引所プレミア市場への重複上場は、名証が2026年10月1日を上場予定日として公表した公式資料を併記（実施後の上場銘柄一覧は未確認）",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本社：愛知県名古屋市中区（勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "衣料・服飾雑貨・家電等の中古品買取販売を行うセカンドストリート事業と、ゲーム・スマホ・家電の買取販売やDVD・CD・コミックのレンタルを行うゲオ事業を中心に、卸販売やECサイト運営も展開する持株会社。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "小売・サービス"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "愛知県名古屋市中区",
+ "listed": "東証プライム・名証プレミア",
+ "officialUrl": "https://2nd-rtl.com/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YJMA.pdf",
+  "https://www.nse.or.jp/listing/files/kaisya2681_1.pdf",
+  "https://2nd-rtl.com/wp-content/uploads/2026/10/2681-20261001-Today-GEO-HOLDINGS-CORPORATION-Renamed-2nd-RETAILING-Co.-Ltd.（Japanese-ver）.pdf"
+ ],
+ "checkedAt": "2026-12-23"
+},
+{
+ "id": "gakujo",
+ "name": "学情",
+ "industry": "人材・法人営業",
+ "rank": null,
+ "salary": 591.5,
+ "salaryNote": "2025年10月期有価証券報告書・提出会社単体392名（外数15名、平均年齢30歳10ヵ月、平均勤続6年7ヵ月、原文5,915,259円＝591.5万円）。従業員数は就業人員（当社から他社への出向者は除き、他社からの出向者を含む）で、外数はパート・嘱託社員・契約社員数の当事業年度中の平均人員。平均年間給与は賞与及び基準外賃金を含む",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本社：東京都中央区（勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "第二新卒者や20代・30代の転職希望者、大学・短大新卒者を対象に、「Re就活」等の企業PR・情報提供サービスや採用コンサルティング、人材紹介・人材派遣を行う会社。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "法人営業・ソリューション営業"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "東京都中央区",
+ "listed": "東証プライム",
+ "officialUrl": "https://company.gakujo.ne.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XGG2.pdf"
+ ],
+ "checkedAt": "2026-12-23"
+},
+{
+ "id": "shuei-yobiko",
+ "name": "秀英予備校",
+ "industry": "教育サービス",
+ "rank": null,
+ "salary": 495.0,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体549名（外数462名、平均年齢37.8歳、平均勤続12.5年、原文4,950千円＝495.0万円）。従業員は就業人員で、臨時雇用者数は年間の平均人員（8時間／日換算）を外数で記載し、その大半は個別指導講師、チューター、高校部の年間契約講師、派遣社員、契約社員である。平均年間給与は賞与及び基準外賃金を含む",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本社：静岡県静岡市葵区（勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "小学1年生から高卒生までを対象とする小中学部・高校部の学習指導を主業務とし、フランチャイズ開発等の営業支援事業も行う学習塾・予備校運営会社。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "小売・サービス"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "静岡県静岡市葵区",
+ "listed": "東証スタンダード",
+ "officialUrl": "https://www.shuei-yobiko.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YJWK.pdf"
+ ],
+ "checkedAt": "2026-12-23"
+},
+{
+ "id": "tsuchiya-holdings",
+ "name": "土屋ホールディングス",
+ "industry": "住宅・建設",
+ "rank": null,
+ "salary": 607.3,
+ "salaryNote": "2025年10月期有価証券報告書・提出会社単体22名（外数2名、平均年齢43.3歳、平均勤続15.2年、原文6,072,938円＝607.3万円）。従業員数は就業人員で、臨時雇用者数は年間の平均人員を外数で記載し、単体従業員は全て全社（共通）の管理部門所属。平均年間給与は賞与及び基準外賃金を含む。持株会社単体の数値で、最大人員会社の従業員数・平均年間給与は有報に記載なし（連結従業員数679名・外数290名、最大セグメントは住宅事業468名）",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本社：北海道札幌市北区（勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "北海道を基盤に、注文・提案住宅の施工・販売、リフォーム、分譲マンション、不動産賃貸、中古住宅・住宅用土地の売買・仲介を行う住宅・不動産グループの持株会社。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "建設・不動産"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "北海道札幌市北区",
+ "listed": "東証スタンダード・札幌証券取引所",
+ "officialUrl": "https://www.tsuchiya.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XHBD.pdf"
+ ],
+ "checkedAt": "2026-12-23"
+},
+{
+ "id": "ichishin-holdings",
+ "name": "市進ホールディングス",
+ "industry": "教育サービス",
+ "rank": null,
+ "salary": 553.1,
+ "salaryNote": "2026年2月期有価証券報告書・提出会社単体56名（外数43名、平均年齢45.0歳、平均勤続18.7年、原文5,531,371円＝553.1万円）。従業員は教育サービス事業セグメント所属の就業人員で、外数は臨時雇用者の期中平均。平均年間給与は正社員の平均であり賞与及び基準外賃金を含む。持株会社単体の数値で、最大人員会社の名称・従業員数・平均年間給与は有報に記載なし（連結従業員数924名・外数3,355名）",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本社：千葉県市川市（勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "学習塾・映像授業等の教育サービス事業と、訪問介護・デイサービス等の介護福祉サービス事業を展開する持株会社。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "小売・サービス"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "千葉県市川市",
+ "listed": "東証スタンダード",
+ "officialUrl": "https://ir.ichishin.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100Y6LI.pdf"
+ ],
+ "checkedAt": "2026-12-23"
+},
+{
+ "id": "haruyama-holdings",
+ "name": "はるやまホールディングス",
+ "industry": "小売・衣料品",
+ "rank": null,
+ "salary": 551.5,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体12名（外数1名、平均年齢43.0歳、平均勤続6.3年、原文5,515千円＝551.5万円）。従業員は就業人員（社外への出向者を除き、社外からの出向者を含む）で全員が管理部門（全社共通）所属、外数は臨時雇用者の年間平均（1日8時間換算）。平均年間給与は賞与及び基準外賃金を含む。持株会社単体の数値で、最大人員会社はるやま商事1,032名（外数596名）の平均年間給与は426.0万円（原文4,260千円）",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "登記上本店：岡山県岡山市北区（実際の業務は同市北区の岡山中央オフィス。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "子会社を通じてビジネスウェア等の衣料品及び関連洋品の販売を行う持株会社で、グループ戦略立案・事業会社の統括管理と不動産賃貸も行う。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "小売・サービス"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "岡山県岡山市北区",
+ "listed": "東証スタンダード",
+ "officialUrl": "https://www.haruyama.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YLJD.pdf"
+ ],
+ "checkedAt": "2026-12-23"
+},
+{
+ "id": "sanyohomes",
+ "name": "サンヨーホームズ",
+ "industry": "住宅・建設",
+ "rank": null,
+ "salary": 660.0,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体339名（外数84名、平均年齢42.5歳、平均勤続13.7年、原文6,600,371円＝660.0万円）。従業員は就業人員（社外への出向者を除き、社外からの出向者を含む）で、外数は臨時従業員（パートタイマー・派遣社員を含む）の年間平均。平均年間給与は賞与及び基準外賃金を含む",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本社：大阪府大阪市西区（勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "戸建住宅・賃貸福祉住宅・住宅リフォーム等の住宅事業と、マンション開発・販売等のマンション事業を柱とする住宅メーカー。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "建設・不動産"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "大阪府大阪市西区",
+ "listed": "東証スタンダード",
+ "officialUrl": "https://www.sanyohomes.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YGLY.pdf"
+ ],
+ "checkedAt": "2026-12-23"
+},
+{
+ "id": "cb-asahi",
+ "name": "あさひ",
+ "industry": "小売・自転車専門店",
+ "rank": null,
+ "salary": 513.8,
+ "salaryNote": "2026年2月期有価証券報告書・提出会社単体1,826名（外数1,687名、平均年齢35歳4ヶ月、平均勤続9年8ヶ月、原文5,138千円＝513.8万円）。従業員数は就業人員数で、外数は臨時雇用者の年間平均人員（1人当たり1日8時間換算）。平均年間給与は賞与及び基準外賃金を含む",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本社：大阪府大阪市都島区（勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "「サイクルベースあさひ」直営539店舗・FC18店舗で自転車と関連商品の販売・整備修理を行い、ECと卸売も手がける自転車専門小売チェーン。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "小売・サービス"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "大阪府大阪市都島区",
+ "listed": "東証プライム",
+ "officialUrl": "https://www.cb-asahi.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100Y2X4.pdf"
+ ],
+ "checkedAt": "2026-12-23"
+},
+{
+ "id": "kyoshin",
+ "name": "京進",
+ "industry": "教育サービス",
+ "rank": null,
+ "salary": 501.7,
+ "salaryNote": "2026年2月期有価証券報告書・提出会社単体783名（外数3,673名、平均年齢39.0歳、平均勤続11.5年、原文5,016,954円＝501.7万円）。従業員数は社外への出向者を除き社外からの出向者を含む就業員数で、外数は臨時雇用者の連結会計年度中の平均人数。平均年間給与は税込支払給与額で基準外賃金及び賞与を含む。決算期変更に伴う9か月間の変則決算期の数値であり、平均年間給与の算出期間についての注記は有報内に明記なし",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本社：京都府京都市下京区（勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "学習塾（集団・個別指導）を核に、英会話・日本語学校等の語学関連事業と保育・介護事業を展開する教育・福祉グループ。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "小売・サービス"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "京都府京都市下京区",
+ "listed": "東証スタンダード",
+ "officialUrl": "https://group.kyoshin.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100Y613.pdf"
+ ],
+ "checkedAt": "2026-12-23"
+},
+{
+ "id": "aeon-hokkaido",
+ "name": "イオン北海道",
+ "industry": "小売・総合スーパー",
+ "rank": null,
+ "salary": 509.1,
+ "salaryNote": "2026年2月期有価証券報告書・提出会社単体3,095名（外数10,164名、平均年齢43.5歳、平均勤続10.9年、原文5,091千円＝509.1万円）。従業員数は就業人員であり、臨時従業員数（エキスパート社員及びパートタイマー）は年間の平均人員（パートタイマーは1人当たり1ヶ月160時間換算）を外数で記載。平均年間給与は賞与及び基準外賃金を含む",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本社：北海道札幌市白石区（勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "北海道内で総合スーパー、食品スーパーマーケット、ディスカウントストア、小型スーパーなど計183店舗を展開し、衣料品・住居余暇・食品などの小売を行う。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "小売・サービス"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "北海道札幌市白石区",
+ "listed": "東証スタンダード・札幌証券取引所",
+ "officialUrl": "https://www.aeon-hokkaido.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100Y36L.pdf"
+ ],
+ "checkedAt": "2026-12-23"
+},
+{
+ "id": "kyocera",
+ "name": "京セラ",
+ "industry": "電子部品メーカー",
+ "rank": null,
+ "salary": 739.7,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体19,667名（外数4,746名、平均年齢40.1歳、平均勤続16.0年、原文7,397,108円＝739.7万円）。従業員数は就業人員数（嘱託を含む）で、外数はパートタイマー及び定年後再雇用者の合計人員数。平均年間給与は賞与及び基準外賃金を含む",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本社：京都府京都市伏見区（勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "ファインセラミック技術をベースに、半導体・情報通信・産業機械・自動車・環境エネルギー関連市場向けに素材・部品からデバイス、機器、システム、サービスまでをグローバルに展開するメーカー。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "メーカー"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "京都府京都市伏見区",
+ "listed": "東証プライム",
+ "officialUrl": "https://www.kyocera.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YF47.pdf"
+ ],
+ "checkedAt": "2026-12-23"
+},
+{
+ "id": "unicharm",
+ "name": "ユニ・チャーム",
+ "industry": "化学・日用品メーカー",
+ "rank": null,
+ "salary": 875.4,
+ "salaryNote": "2025年12月期有価証券報告書・提出会社単体1,429名（外数409名、平均年齢40.7歳、平均勤続14.7年、原文8,754千円＝875.4万円）。従業員数は就業人員で、外数は臨時従業員の年間平均雇用人員（契約・パートを含む）。従業員の状況の注記に平均年間給与へ賞与・基準外賃金を含む旨の記載なし。登記上の本店は愛媛県四国中央市で、実際の本社業務は東京都港区で行っている旨が有報表紙に明記されている",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "登記上本店：愛媛県四国中央市（実際の本社業務は東京都港区。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "ウェルネスケア、フェミニンケア、ベビーケア、ペットケア等の関連商品の製造・販売を主な事業とする衛生用品メーカー。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "メーカー"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "愛媛県四国中央市",
+ "listed": "東証プライム",
+ "officialUrl": "https://www.unicharm.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XSEU.pdf"
+ ],
+ "checkedAt": "2026-12-23"
+},
+{
+ "id": "sumitomo-electric",
+ "name": "住友電気工業",
+ "industry": "電線・ケーブルメーカー",
+ "rank": null,
+ "salary": 896.0,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体7,209名（外数997名、平均年齢43.2歳、平均勤続18.0年、原文8,960,000円＝896.0万円）。従業員数は就業人員数（当社から社外への出向者を除き、社外から当社への出向者を含む）で、臨時従業員数は年間平均人員を外数で記載。平均年間給与は賞与及び基準外賃金を含む。提出会社単体は連結従業員数302,972名のごく一部である",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本社：大阪府大阪市中央区（勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "環境エネルギー、情報通信、自動車、エレクトロニクス、産業素材関連の5部門で電線・ケーブル、光ファイバ、ワイヤーハーネス等の製品の開発・製造・販売・サービスを展開するメーカー。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "メーカー"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "大阪府大阪市中央区",
+ "listed": "東証プライム・名証プレミア・福岡証券取引所",
+ "officialUrl": "https://sumitomoelectric.com/jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YL2M.pdf"
+ ],
+ "checkedAt": "2026-12-23"
+},
+{
+ "id": "toto",
+ "name": "TOTO",
+ "industry": "住宅関連機器メーカー",
+ "rank": null,
+ "salary": 781.3,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体7,758名（外数は有報に記載なし、平均年齢45.2歳、平均勤続18.9年、原文7,812,740円＝781.3万円）。従業員数は就業人員を対象とし、子会社等への出向従業員1,498名を除外し、子会社からの出向従業員407名を含む。平均年間給与は賞与及び基準外賃金を含む",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本社：福岡県北九州市小倉北区（勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "レストルーム・バス・キッチン・洗面商品等のグローバル住設事業を中心に、セラミック商品を扱う新領域事業等を展開する住宅設備機器メーカー。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "メーカー"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "福岡県北九州市小倉北区",
+ "listed": "東証プライム・名証プレミア・福岡証券取引所",
+ "officialUrl": "https://jp.toto.com/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YC72.pdf"
+ ],
+ "checkedAt": "2026-12-23"
+},
+{
+ "id": "kintetsu-group-holdings",
+ "name": "近鉄グループホールディングス",
+ "industry": "交通・鉄道持株会社",
+ "rank": null,
+ "salary": 822.9,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体264名（外数は臨時従業員数が従業員数の100分の10未満のため記載省略、平均年齢44.6歳、平均勤続17.7年、原文8,228,945円＝822.9万円）。従業員数は就業人員数で、平均勤続年数は他社からの出向社員について出向元での勤続年数を通算。平均年間給与は賞与及び基準外賃金を含む。純粋持株会社単体の数値で、最大人員会社近畿日本鉄道6,674名の平均年間給与は640.5万円（原文6,405,420円）",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本社：大阪府大阪市天王寺区（勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "近畿日本鉄道等を中核とする近鉄グループの純粋持株会社で、運輸、不動産、国際物流、流通、ホテル・レジャー等の事業を子会社を通じて展開している。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "インフラ・交通"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "大阪府大阪市天王寺区",
+ "listed": "東証プライム",
+ "officialUrl": "https://www.kintetsu-g-hd.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YCLR.pdf"
+ ],
+ "checkedAt": "2026-12-23"
+},
+{
+ "id": "seibu-holdings",
+ "name": "西武ホールディングス",
+ "industry": "運輸・不動産・レジャー複合",
+ "rank": null,
+ "salary": 871.6,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体386名（外数は有報に記載なし、平均年齢40.7歳、平均勤続15.5年、原文8,715,652円＝871.6万円）。従業員数は就業人員数で、社外への出向者を除き社外からの出向者を含み、出向兼務者は主に勤務する会社の従業員として算出して平均勤続年数は出向元会社の勤続年数を通算。平均年間給与は3月末の当社従業員に対して当社又は出向元会社から支給された給与で、賞与及び基準外賃金を含む。純粋持株会社単体の数値で、最大人員会社西武・プリンスホテルズワールドワイド7,447名（外数2,383名）の平均年間給与は541.6万円（原文5,416,061円）",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本社：東京都豊島区（勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "純粋持株会社として、不動産事業、ホテル・レジャー事業、都市交通・沿線事業などを営む西武グループの事業会社を統括している。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "インフラ・交通"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "東京都豊島区",
+ "listed": "東証プライム",
+ "officialUrl": "https://www.seibuholdings.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YEFI.pdf"
+ ],
+ "checkedAt": "2026-12-23"
+},
+{
+ "id": "seino-holdings",
+ "name": "セイノーホールディングス",
+ "industry": "倉庫・物流",
+ "rank": null,
+ "salary": 711.8,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体254名（外数4名、平均年齢43.6歳、平均勤続17.4年、原文7,118千円＝711.8万円）。従業員数は就業人員で、臨時従業員は年間平均雇用人員を外数で表示。平均年間給与は賞与及び基準外賃金を含む。純粋持株会社単体の数値で、最大人員会社西濃運輸15,563名（外数2,493名）の平均年間給与は524.9万円（原文5,249千円）",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本社：岐阜県大垣市（勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "純粋持株会社として、輸送事業を中核に自動車販売事業、物品販売事業、不動産賃貸事業などを営むセイノーグループを統括している。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "インフラ・交通"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "岐阜県大垣市",
+ "listed": "東証プライム・名証プレミア",
+ "officialUrl": "https://www.seino.co.jp/seino/shd/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YI52.pdf"
+ ],
+ "checkedAt": "2026-12-23"
+},
+{
+ "id": "zenitaka",
+ "name": "錢高組",
+ "industry": "建設・総合建設",
+ "rank": null,
+ "salary": 945.3,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体880名（外数59名、平均年齢40.0歳、平均勤続13.9年、原文9,453,434円＝945.3万円）。平均年齢・平均勤続年数・平均年間給与はいずれも総合職における数値で、従業員数は就業人員数（社外への出向者を除く）、臨時従業員は平均人員を外数で表示。平均年間給与は賞与及び基準外賃金を含む。登記上本店は大阪府大阪市西区で、公式サイトの事業所一覧では本社・東京支社（東京都千代田区）と本店・大阪支社を区別している",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "登記上本店：大阪府大阪市西区（公式サイトでは本社・東京支社と本店・大阪支社を区別。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "総合建設業を主たる事業とし、不動産の売買・賃貸・仲介・管理等も行っている。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "建設・不動産"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "大阪府大阪市西区",
+ "listed": "東証スタンダード・名証メイン",
+ "officialUrl": "https://www.zenitaka.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YJ24.pdf",
+  "https://www.zenitaka.co.jp/company/office.html"
+ ],
+ "checkedAt": "2026-12-23"
+},
+{
+ "id": "saizeriya",
+ "name": "サイゼリヤ",
+ "industry": "外食",
+ "rank": null,
+ "salary": 700.7,
+ "salaryNote": "2026年8月期有価証券報告書・提出会社単体2,302名（外数13,657名、平均年齢40歳2ヶ月、平均勤続14年7ヶ月、原文7,007,025円＝700.7万円）。平均年間給与は期末日現在で1年以上在籍している正社員を対象として計算し、賞与及び基準外賃金を含む。従業員数は正社員の就業人員で、臨時雇用者数は準社員（パートタイマー・アルバイト）の年間平均人員（1日8時間換算）を外数で記載",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本社：埼玉県吉川市（勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "イタリアンワイン＆カフェレストラン『サイゼリヤ』を国内1,070店舗運営し、国内5工場で食材製造・物流を行うほか、アジア・豪州でも店舗展開と食材製造を行う外食事業会社。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "小売・サービス"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "埼玉県吉川市",
+ "listed": "東証プライム",
+ "officialUrl": "https://www.saizeriya.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100ZK73.pdf"
+ ],
+ "checkedAt": "2026-12-23"
+},
+{
+ "id": "bookoff-group-holdings",
+ "name": "ブックオフグループホールディングス",
+ "industry": "小売・流通持株会社",
+ "rank": null,
+ "salary": 753.3,
+ "salaryNote": "2026年5月期有価証券報告書・提出会社単体49名（外数10名、平均年齢49.3歳、平均勤続17.4年、原文7,532,764円＝753.3万円）。従業員数は就業人員（社外への出向者を除き、社外からの出向者を含む）で、臨時雇用者数は平均人員（1日8時間換算）を外数で記載し、平均勤続年数はブックオフコーポレーションの勤続年数を引き継いで算出。平均年間給与は賞与及び基準外賃金を含む。持株会社単体の数値で、最大人員会社ブックオフコーポレーション1,604名（外数4,479名）の平均年間給与は484.5万円（原文4,844,560円）",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本社：神奈川県相模原市南区（勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "中古書籍等の小売店舗「BOOKOFF」を中心に、リユースを切り口とした小売店舗の運営及びフランチャイズ事業を行う持株会社。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "小売・サービス"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "神奈川県相模原市南区",
+ "listed": "東証プライム",
+ "officialUrl": "https://www.bookoffgroup.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YWGX.pdf"
  ],
  "checkedAt": "2026-12-23"
 }
