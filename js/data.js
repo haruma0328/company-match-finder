@@ -17,15 +17,21 @@
 //   ネストしたオブジェクトで追加すると既存表示を壊さない。表示追加は js/app.js のカード描画に1ブロック足す。
 // - 更新のたびに COMPANY_DATA_META.dataVersion を上げ、changelog に {date, version, change, source} を追記する（UIフッターに表示）。
 window.COMPANY_DATA_META = {
- "source": "既存28社は企業リスト検証と再編（確認日2026-12-20）を基礎に、出典URL・本社・上場区分・公式URLを公式情報で整備（確認日2026-12-21）。パイロット追加分は各社公式情報（第1〜第11バッチ確認日2026-12-21、第12〜第15バッチ確認日2026-12-22、第16〜第23バッチ確認日2026-12-23）",
+ "source": "既存28社は企業リスト検証と再編（確認日2026-12-20）を基礎に、出典URL・本社・上場区分・公式URLを公式情報で整備（確認日2026-12-21）。パイロット追加分は各社公式情報（第1〜第11バッチ確認日2026-12-21、第12〜第15バッチ確認日2026-12-22、第16〜第24バッチ確認日2026-12-23）",
  "sourcePath": "~/workspace/goals/goal-3/files/02_企業リスト検証と再編.md",
  "confirmedAt": "2026-12-20",
  "notice29": "29卒（2029年4月入社）募集要項は2026年12月時点で大半が未公表。応募可否・英語要件・勤務地コースは原則未確認で、要項公表時に再確認が必要。",
- "tool": "company-match-finder v0.31.0",
+ "tool": "company-match-finder v0.32.0",
  "dataUpdatedAt": "2026-12-23",
  "updatePolicy": "ツール自体はインターネット取得しない。データ更新時は公開情報（公式採用ページ・有報・IR等）を調査し、このデータファイル（js/data.js）だけを更新する。出典URL・確認日を記録し、changelogに追記する。",
- "dataVersion": "0.31.0",
+ "dataVersion": "0.32.0",
  "changelog": [
+{
+ "date": "2026-12-23",
+ "version": "0.32.0",
+ "change": "第24バッチとして上場企業20社を追加し、収録480社→500社にした（工程5データ拡充。監査条件2件を修正し、OGP画像を500社表記へ差し替え、公開前走査を通して開発用privateへ保存し、公開版へ反映済みである）。追加分は平均年収450〜700万円帯10社（アルペン、カワチ薬品、近鉄百貨店、住友ゴム工業、サンマルクホールディングス、ミツバ、フタバ産業、河西工業、力の源ホールディングス、ヒマラヤ）と700万円超10社（百十四銀行、京葉銀行、チームスピリット、スズキ、日本ペイントホールディングス、日本新薬、キッセイ薬品工業、イビデン、ZOZO、大豊建設）。全社直近の有価証券報告書原文で平均年収を確認し、出典はEDINET原文PDF直リンクを全件開けて数値一致を確認した。持株会社単体の数値（日本ペイントホールディングス、力の源ホールディングス、サンマルクホールディングス）は最大人員会社の参考値または記載なし・別掲なしを併記した。平均年収の算出対象の特殊性（正規従業員平均の日本新薬、正社員の税込支給実績のサンマルクホールディングス、準社員・契約社員を含むミツバ、株式報酬費用を含まないZOZO、賞与を含む旨の明記がない力の源ホールディングス等）もsalaryNoteに明記した。二本社体制・東京本社の併記（日本ペイントホールディングス、キッセイ薬品工業）、登記上本店と主要な本部業務・実質的な本社業務の区別（京葉銀行、力の源ホールディングス）、京都本社設立・本社機能移転と登記上本店・岡山事務所の区別（サンマルクホールディングス、本社は京都府京都市下京区として集計し岡山県5社・京都府18社・47都道府県維持・東京都211社42.2%）、重複上場（アルペン、フタバ産業、イビデン、ヒマラヤ）には有報原文の明記を併記した。監査条件により、住友ゴム工業の二本社体制等の記述は保存出典で裏付けられる登記上本店の記述へ弱化し、サンマルクホールディングスは京都本社・本社機能移転を明記して公式会社概要URLを追加した。候補のうち非上場（中国銀行、中央復建コンサルタンツ）・既収録（バローホールディングス）は追加しなかった。地方銀行等は直近有報で700万円超に上昇した企業が多く、帯域調整のため700万円超側に回した。追加分は推測ランク・スコア・資格リンクなしの未評価で、勤務地・配属／転勤・海外駐在／残業／英語要件／裁量・成長環境／29卒要項は未確認明示。帯域分布は450〜700万円帯236社・700万円以上261社・平均年収未確認3社、初期表示は254社→264社、450万円表示は500社、はるまプロフィールは105社→107社（金融軸の700万円超2社の追加分）。本社は47都道府県すべてを維持し、東京都は211社（42.2%）で比率は下がった。業種は189種類。既存480社のデータ・B→A書き出し形式は変更なし。",
+ "source": "はるまの依頼（2026-12-23、工程5データ拡充として第24バッチ追加）。企業データの出典は各社 sourceUrls（有価証券報告書原文ほか公式情報、確認日2026-12-23）"
+},
 {
  "date": "2026-12-23",
  "version": "0.31.0",
@@ -26585,6 +26591,1106 @@ window.COMPANIES = [
  "sourceUrls": [
   "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XSXS.pdf",
   "https://www.kobayashi.co.jp/corporate/company/"
+ ],
+ "checkedAt": "2026-12-23"
+},
+{
+ "id": "alpen",
+ "name": "アルペン",
+ "industry": "小売・スポーツ用品",
+ "rank": null,
+ "salary": 569.7,
+ "salaryNote": "2026年6月期有価証券報告書・提出会社単体2,935名（外数5,593名、平均年齢41.3歳、平均勤続15.8年、原文5,696,664円＝569.7万円）。従業員数は当社から他社への出向者を除き他社から当社への出向者を含む就業人員で、外数は臨時社員の年間平均雇用人員（1日8時間換算）。平均年間給与は賞与および基準外賃金を含む",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本社：愛知県名古屋市中区（登記上本店も同地。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "スポーツ用品の販売および製造を主たる事業とし、ゴルフ、スポーツライフスタイル、競技・一般スポーツ、アウトドア、ウインター各部門の小売事業と、スキー場・ゴルフ場・フィットネスクラブ運営等のその他事業を営む。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "小売・サービス"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "愛知県名古屋市中区",
+ "listed": "東証プライム・名証プレミア",
+ "officialUrl": "https://www.alpen-group.jp/corporate/company/outline/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100Z2YO.pdf",
+  "https://www.alpen-group.jp/corporate/company/outline/"
+ ],
+ "checkedAt": "2026-12-23"
+},
+{
+ "id": "cawachi",
+ "name": "カワチ薬品",
+ "industry": "小売・ドラッグストア",
+ "rank": null,
+ "salary": 556.0,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体2,564名（外数4,003名、平均年齢37.0歳、平均勤続13.8年、原文5,560,435円＝556.0万円）。従業員数は就業人員（正社員数）で、外数は臨時雇用者数（パートタイマー及び嘱託にアルバイトを含む）の年間平均人員（8時間換算）。平均年間給与は賞与及び基準外賃金を含む",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本社：栃木県小山市（登記上本店も同地。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "医薬品、化粧品、日用雑貨、食料品、酒類等を販売するドラッグストアと、処方箋調剤を主要業務とする調剤薬局併設型ドラッグストアを営む小売業で、売場面積400坪以上のメガ・ドラッグストアを中心に展開する。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "小売・サービス"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "栃木県小山市",
+ "listed": "東証プライム",
+ "officialUrl": "https://www.cawachi.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100Y9UW.pdf",
+  "https://www.cawachi.co.jp/"
+ ],
+ "checkedAt": "2026-12-23"
+},
+{
+ "id": "kintetsu-department-store",
+ "name": "近鉄百貨店",
+ "industry": "小売・百貨店",
+ "rank": null,
+ "salary": 519.6,
+ "salaryNote": "2026年2月期有価証券報告書・提出会社単体1,503名（外数1,308名、平均年齢46.9歳、平均勤続22.2年、原文5,196千円＝519.6万円）。従業員数は当社から他社への出向者を除き他社から当社への出向者を含む就業人員で、外数は臨時雇用者数の年間平均人員。平均年間給与は賞与及び基準外賃金を含む",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本社：大阪府大阪市阿倍野区（登記上本店も同地。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "百貨店業を中心に、卸・小売業、内装業、不動産業、その他事業（運送業）を展開する。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "小売・サービス"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "大阪府大阪市阿倍野区",
+ "listed": "東証スタンダード",
+ "officialUrl": "https://www.d-kintetsu.co.jp/corporate/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100Y5TO.pdf",
+  "https://www.d-kintetsu.co.jp/corporate/"
+ ],
+ "checkedAt": "2026-12-23"
+},
+{
+ "id": "sumitomo-rubber",
+ "name": "住友ゴム工業",
+ "industry": "タイヤ・ゴムメーカー",
+ "rank": null,
+ "salary": 667.8,
+ "salaryNote": "2025年12月期有価証券報告書・提出会社単体7,675名（外数511名、平均年齢40.2歳、平均勤続14.4年、原文6,678千円＝667.8万円）。従業員数は就業人員数で、外数は臨時従業員数の当期の平均人員。平均年間給与は賞与及び基準外賃金を含む。登記上の本店（本店の所在の場所）は神戸市中央区脇浜町三丁目6番9号である旨が有報にある",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本社：兵庫県神戸市中央区（登記上本店も同地。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "タイヤ事業、スポーツ事業（ゴルフ・テニス用品等）、産業品他事業（高機能ゴム、生活用品、インフラ等）を国内及び海外で展開する。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "メーカー"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "兵庫県神戸市中央区",
+ "listed": "東証プライム",
+ "officialUrl": "https://www.srigroup.co.jp",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XT7A.pdf",
+  "https://www.srigroup.co.jp"
+ ],
+ "checkedAt": "2026-12-23"
+},
+{
+ "id": "saint-marc-holdings",
+ "name": "サンマルクホールディングス",
+ "industry": "外食",
+ "rank": null,
+ "salary": 560.0,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体355名（外数1,736名、平均年齢42.5歳、平均勤続7.5年、原文5,599,713円＝560.0万円）。外数はパートタイマーの年間平均人員（1日8時間換算）。平均年間給与は正社員の税込支給実績で基準外賃金・賞与を含む。持株会社だが吸収合併により提出会社自体がレストラン事業部・倉式珈琲事業部を持つ事業持株会社で、最大人員会社の別掲はない。有報には2026年5月に事業運営の中核的機能である商品開発・店舗開発・各事業会社などの営業関連部門を中心に京都市内へ移転し「京都本社」を設立した旨があり、公式会社概要では京都本社（京都府京都市下京区）と岡山事務所（岡山県岡山市北区）を分けて記載している。登記上本店は岡山県岡山市北区である",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本社：京都府京都市下京区（京都本社。2026年5月に本社機能を京都へ移転し京都本社を設立。登記上本店・岡山事務所は岡山県岡山市北区。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "「ベーカリーレストラン・サンマルク」「サンマルクカフェ」「鎌倉パスタ」「牛カツ京都勝牛」等、多業態のレストラン・カフェ事業を展開する外食グループである。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "小売・サービス"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "京都府京都市下京区",
+ "listed": "東証プライム",
+ "officialUrl": "https://www.saint-marc-hd.com/hd/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YI0O.pdf",
+  "https://www.saint-marc-hd.com/hd/company_info/ci/"
+ ],
+ "checkedAt": "2026-12-23"
+},
+{
+ "id": "mitsuba",
+ "name": "ミツバ",
+ "industry": "自動車部品メーカー",
+ "rank": null,
+ "salary": 596.5,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体3,328名（外数の記載なし、平均年齢42.37歳、平均勤続19.06年、原文5,964,590円＝596.5万円）。従業員数は就業人員で社外への出向者を除き社外からの出向者を含むほか準社員・契約社員を含む。平均年間給与は税込支払給与額の平均で基準外賃金・賞与を含む",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本社：群馬県桐生市（登記上本店も同地。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "ワイパーシステム、スターターモーター、ファンモーター、パワーウインドウモーター等の輸送用機器関連事業を中核とし、情報サービス事業や電気工事等のその他事業も営む。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "メーカー"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "群馬県桐生市",
+ "listed": "東証プライム",
+ "officialUrl": "https://www.mitsuba.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100Y9OD.pdf",
+  "https://www.mitsuba.co.jp/"
+ ],
+ "checkedAt": "2026-12-23"
+},
+{
+ "id": "futaba-sangyo",
+ "name": "フタバ産業",
+ "industry": "自動車部品メーカー",
+ "rank": null,
+ "salary": 682.1,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体4,036名（外数の記載なし、平均年齢38.9歳、平均勤続16.0年、原文6,821千円＝682.1万円）。従業員数は当社から他社への出向者を除く就業人員で、臨時雇用者の外数開示はない。平均年間給与は賞与・基準外賃金を含む",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本社：愛知県岡崎市（登記上本店も同地。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "自動車等車両部品（排気系・車体部品等）、環境機器部品、外販設備等の製造販売を行う自動車部品メーカーである。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "メーカー"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "愛知県岡崎市",
+ "listed": "東証プライム・名証プレミア",
+ "officialUrl": "https://futabasangyo.com/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YCHA.pdf",
+  "https://futabasangyo.com/"
+ ],
+ "checkedAt": "2026-12-23"
+},
+{
+ "id": "kasai",
+ "name": "河西工業",
+ "industry": "自動車部品メーカー",
+ "rank": null,
+ "salary": 661.6,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体648名（外数84名、平均年齢42.8歳、平均勤続13.6年、原文6,616千円＝661.6万円）。従業員数は就業人員数（他社への出向者を除き他社からの出向者を含む）で、外数は臨時従業員数（季節工、パートタイマー、嘱託契約の従業員を含み派遣社員を除く）の年間平均人員。平均年間給与は賞与・基準外賃金を含む",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本社：神奈川県高座郡寒川町（登記上本店も同地。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "ドアトリム、天井材等の自動車内装部品の製造販売を主事業とし、日本・北米・欧州・アジアで生産・販売する。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "メーカー"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "神奈川県高座郡寒川町",
+ "listed": "東証スタンダード",
+ "officialUrl": "https://www.kasai.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YNJP.pdf",
+  "https://www.kasai.co.jp/"
+ ],
+ "checkedAt": "2026-12-23"
+},
+{
+ "id": "chikaranomoto-holdings",
+ "name": "力の源ホールディングス",
+ "industry": "外食",
+ "rank": null,
+ "salary": 525.9,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体23名（外数2名、平均年齢38.70歳、平均勤続4.85年、原文5,259千円＝525.9万円）。持株会社で従業員23名のみ。従業員数は契約社員を含む就業人員数（他社への出向者を除き他社からの出向者を含む）で、外数は臨時従業員数（パート・アルバイトを含み契約社員・嘱託社員・派遣社員を含まない）の年間平均人数（1日8時間換算）。平均年間給与は基準外賃金を含み賞与を含む旨の明記はない。最大人員会社・株式会社力の源カンパニーは405名（外数989名、平均年齢33.22歳、平均勤続4.50年）で平均年間給与4,451千円＝445.1万円（基準外賃金含む）",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本社：東京都台東区（実質的な本社業務の場所。登記上の本店は福岡県福岡市中央区。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "持株会社制のもと、博多ラーメン専門店「一風堂」を中核とする国内・海外店舗運営事業と、製麺・卸販売等の商品販売事業を展開する。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "小売・サービス"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "東京都台東区",
+ "listed": "東証プライム",
+ "officialUrl": "https://www.chikaranomoto.com/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YLK6.pdf",
+  "https://www.chikaranomoto.com/"
+ ],
+ "checkedAt": "2026-12-23"
+},
+{
+ "id": "himalaya",
+ "name": "ヒマラヤ",
+ "industry": "小売・スポーツ用品",
+ "rank": null,
+ "salary": 508.4,
+ "salaryNote": "2026年8月期有価証券報告書・提出会社単体725名（外数1,277名、平均年齢39.76歳、平均勤続13.98年、原文5,084千円＝508.4万円）。従業員数は就業人員で、外数はパートタイマー（1日8時間勤務換算）の年間平均雇用人員。平均年間給与は賞与および基準外賃金を含む",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本社：岐阜県岐阜市（登記上本店も同地。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "スポーツ・レジャー用品の小売チェーンを全国展開し、子会社がEC販売のフルフィルメント業務を担う。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "小売・サービス"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "岐阜県岐阜市",
+ "listed": "東証スタンダード・名証プレミア",
+ "officialUrl": "https://www.hmry.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100ZJ6D.pdf",
+  "https://www.hmry.jp/"
+ ],
+ "checkedAt": "2026-12-23"
+},
+{
+ "id": "hyakujushi-bank",
+ "name": "百十四銀行",
+ "industry": "地方銀行",
+ "rank": null,
+ "salary": 721.1,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体1,872名（外数338名、平均年齢41.3歳、平均勤続17.7年、原文7,211千円＝721.1万円）。従業員数は就業人員で執行役員（取締役兼務を除く）14名を含み、外数は当期の平均臨時従業員数。平均年間給与は賞与及び基準外賃金を含む",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本社：香川県高松市（登記上本店も同地。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "香川県を中心に広域瀬戸内圏を主要営業基盤とし、預金・貸出・内国／外国為替等の銀行業務と、リース・信用保証・クレジットカード等の金融関連サービス、各種コンサルティングを提供する。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "金融"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "香川県高松市",
+ "listed": "東証プライム",
+ "officialUrl": "https://www.114bank.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YA4U.pdf",
+  "https://www.114bank.co.jp/"
+ ],
+ "checkedAt": "2026-12-23"
+},
+{
+ "id": "keiyo-bank",
+ "name": "京葉銀行",
+ "industry": "地方銀行",
+ "rank": null,
+ "salary": 755.5,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体1,805名（外数1,016名、平均年齢39.2歳、平均勤続16.5年、原文7,555千円＝755.5万円）。従業員数は嘱託及び臨時従業員並びに当行外への出向者を含まず、外数は臨時従業員数の年間平均人員。平均年間給与は賞与及び基準外賃金を含む。登記上の本店は千葉市中央区富士見で、主要な本部業務は同区千葉港で行っている旨が有報表紙にある",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本社：千葉県千葉市中央区（主要な本部業務の場所は千葉港。登記上の本店は同区富士見。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "千葉県を主要営業基盤とする地域金融機関として、預金・貸出を中心に内国／外国為替、代理業務、有価証券投資、国債等公共債・投資信託・保険商品の窓口販売、信託代理店業務等を行う。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "金融"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "千葉県千葉市中央区",
+ "listed": "東証プライム",
+ "officialUrl": "https://www.keiyobank.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YBD2.pdf",
+  "https://www.keiyobank.co.jp/"
+ ],
+ "checkedAt": "2026-12-23"
+},
+{
+ "id": "teamspirit",
+ "name": "チームスピリット",
+ "industry": "企業向けソフトウェア・SaaS",
+ "rank": null,
+ "salary": 757.2,
+ "salaryNote": "2026年8月期有価証券報告書・提出会社単体210名（外数3名、平均年齢37.0歳、平均勤続3.8年、原文7,572千円＝757.2万円）。従業員数は就業人員で、外数は臨時雇用者数（パートタイマー・アルバイト）の年間平均人員。平均年間給与は賞与及び基準外賃金を含む",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本社：東京都千代田区（登記上本店も同地。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "「TeamSpirit」の提供を主としたSaaS事業を行い、勤怠管理、工数管理、経費精算、安否確認、タレントマネジメント等の製品をTeam Success Platformとして提供する。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "SaaS"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "東京都千代田区",
+ "listed": "東証グロース",
+ "officialUrl": "https://corp.teamspirit.com/ja-jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100ZJO4.pdf",
+  "https://corp.teamspirit.com/ja-jp/"
+ ],
+ "checkedAt": "2026-12-23"
+},
+{
+ "id": "suzuki",
+ "name": "スズキ",
+ "industry": "自動車メーカー",
+ "rank": null,
+ "salary": 827.6,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体17,871名（外数3,053名、平均年齢41歳6ヶ月、平均勤続18年6ヶ月、原文8,276,061円＝827.6万円）。従業員数は就業人員数（休職者及び当社から他社への出向者を除く）で、外数は臨時従業員数（期間社員、人材会社からの派遣社員、パートタイマー他）の年間平均雇用人員。平均年間給与は賞与及び基準外賃金を含む",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本社：静岡県浜松市中央区（登記上本店も同地。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "四輪車、二輪車、船外機及び電動車いす他の製造販売を主な内容とし、各事業に関連する物流及びその他のサービス等を展開する。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "メーカー"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "静岡県浜松市中央区",
+ "listed": "東証プライム",
+ "officialUrl": "https://www.suzuki.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YFG2.pdf",
+  "https://www.suzuki.co.jp/"
+ ],
+ "checkedAt": "2026-12-23"
+},
+{
+ "id": "nippon-paint-holdings",
+ "name": "日本ペイントホールディングス",
+ "industry": "塗料メーカー持株会社",
+ "rank": null,
+ "salary": 1044.5,
+ "salaryNote": "2025年12月期有価証券報告書・提出会社単体49名（外数の記載省略、平均年齢42.6歳、平均勤続11.3年、原文10,445千円＝1,044.5万円）。持株会社単体の数値で、従業員数は当社から他社への出向者を除き他社から当社への出向者を含む就業人員数。臨時従業員は総数が従業員数の100分の10未満のため記載省略。平均年間給与は賞与及び基準外賃金を含む。子会社単体の平均年間給与は有報で開示されておらず、最大人員会社の参考値は記載なし。設備の状況では東京本社（東京都港区）と大阪本社（大阪府大阪市）の両方が記載されている",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本社：大阪府大阪市北区（大阪本社・登記上本店。東京本社は東京都港区。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "塗料・コーティング事業として自動車用、汎用、工業用、ファインケミカル及びその他塗料の製造・販売と、その他周辺事業として断熱材、CASE、着色剤等の製造・販売を主な事業とする持株会社である。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "メーカー"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "大阪府大阪市北区",
+ "listed": "東証プライム",
+ "officialUrl": "https://www.nipponpaint-holdings.com/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XU2S.pdf",
+  "https://www.nipponpaint-holdings.com/"
+ ],
+ "checkedAt": "2026-12-23"
+},
+{
+ "id": "nippon-shinyaku",
+ "name": "日本新薬",
+ "industry": "製薬メーカー",
+ "rank": null,
+ "salary": 934.9,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体1,902名（外数の記載なし、平均年齢41.8歳、平均勤続17.4年、原文9,349千円＝934.9万円）。従業員数は就業人員数。平均年間給与は賞与と基準外賃金を含む税込額で、正規従業員平均である旨が表に明記されている",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本社：京都府京都市南区（登記上本店も同地。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "医薬品及び機能食品の製造販売を主な事業とし、医薬品事業と機能食品事業を担う。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "メーカー"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "京都府京都市南区",
+ "listed": "東証プライム",
+ "officialUrl": "https://www.nippon-shinyaku.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YGRG.pdf",
+  "https://www.nippon-shinyaku.co.jp/"
+ ],
+ "checkedAt": "2026-12-23"
+},
+{
+ "id": "kissei",
+ "name": "キッセイ薬品工業",
+ "industry": "製薬メーカー",
+ "rank": null,
+ "salary": 798.1,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体1,297名（外数145名、平均年齢42.7歳、平均勤続18.2年、原文7,980,826円＝798.1万円）。従業員数は就業人員で、パート及び嘱託職員は年間の平均人員を外数で記載。平均年間給与は賞与及び基準外賃金を含む。登記上の本店とは別に東京本社（小石川）が存在し、2025年8月に東京本社（日本橋）を小石川に集約した旨が沿革にある",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本社：長野県松本市（登記上本店。東京本社は東京都文京区小石川。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "医薬品事業では自社が研究開発した医療用医薬品を製造販売するほか、医療用医薬品、ヘルスケア食品（特別用途食品等）を仕入れて販売し、グループでは物品販売事業、情報サービス事業、建設・施設メンテナンス事業も展開する。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "メーカー"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "長野県松本市",
+ "listed": "東証プライム",
+ "officialUrl": "https://www.kissei.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YFN3.pdf",
+  "https://www.kissei.co.jp/"
+ ],
+ "checkedAt": "2026-12-23"
+},
+{
+ "id": "ibiden",
+ "name": "イビデン",
+ "industry": "電子部品メーカー",
+ "rank": null,
+ "salary": 766.3,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体4,036名（外数903名、平均年齢40.2歳、平均勤続16.9年、原文7,663,191円＝766.3万円）。従業員数は就業人員で、外数は臨時従業員（パートタイマー及び派遣社員を含む）の年間の平均人員。平均年間給与は賞与及び基準外賃金を含む",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本社：岐阜県大垣市（登記上本店も同地。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "電子（パッケージ基板）、セラミック（環境関連セラミック製品、特殊炭素製品等）、その他（建設、建材、樹脂、食品等の製造・販売、設備工事、運送等）を行う企業集団である。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "メーカー"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "岐阜県大垣市",
+ "listed": "東証プライム・名証プレミア",
+ "officialUrl": "https://www.ibiden.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YC4B.pdf",
+  "https://www.ibiden.co.jp/"
+ ],
+ "checkedAt": "2026-12-23"
+},
+{
+ "id": "zozo",
+ "name": "ZOZO",
+ "industry": "小売・EC",
+ "rank": null,
+ "salary": 855.8,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体1,662名（外数5,432名、平均年齢34.7歳、平均勤続7.5年、原文8,558千円＝855.8万円）。従業員数は当社から他社への出向者を除き他社から当社への出向者を含む就業人員数で、外数は臨時雇用者（アルバイト及び派遣社員）の年間の平均人員。平均年間給与は賞与及び基準外賃金を含み、ストックオプション、譲渡制限付株式による株式報酬費用は含んでいない",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本社：千葉県千葉市稲毛区（登記上本店も同地。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "ファッションECサイト「ZOZOTOWN」、ファッションメディア「WEAR」等の運営を主な事業とし、EC事業の単一セグメントでZOZOTOWN事業、LINEヤフーコマース、LYST、BtoB事業、広告事業等を行う。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "小売・サービス"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "千葉県千葉市稲毛区",
+ "listed": "東証プライム",
+ "officialUrl": "https://corp.zozo.com/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100Y951.pdf",
+  "https://corp.zozo.com/"
+ ],
+ "checkedAt": "2026-12-23"
+},
+{
+ "id": "daiho",
+ "name": "大豊建設",
+ "industry": "建設・総合建設",
+ "rank": null,
+ "salary": 820.0,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体1,072名（外数の記載なし、平均年齢45.0歳、平均勤続19.2年、原文8,199,789円＝820.0万円）。従業員数は就業人員で、臨時雇用者の外数記載はない。年間平均給与は諸手当及び賞与を含む（原文注記は「年間平均給与」と表記）",
+ "overtime": null,
+ "overtimeNote": "未確認（広域パイロットのため未調査）",
+ "locationLabel": "本社：東京都中央区（登記上本店も同地。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "建設事業を主たる業務として、土木事業、建築事業、その他の事業（不動産、塗装工事、建設資材リース等）を行う。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "建設・不動産"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "東京都中央区",
+ "listed": "東証スタンダード",
+ "officialUrl": "https://www.daiho.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YI2K.pdf",
+  "https://www.daiho.co.jp/"
  ],
  "checkedAt": "2026-12-23"
 }
