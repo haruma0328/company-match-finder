@@ -1,4 +1,4 @@
-// 広域カバー企業情報ツール v0.32.2 画面ロジック（大衆向け化＋軸連動の業種チップ＋本社所在地フィルター＋比べやすさパック＋探しやすさパック＋公開準備パック）
+// 広域カバー企業情報ツール v0.34.0 画面ロジック（大衆向け化＋軸連動の業種チップ＋本社所在地フィルター＋比べやすさパック＋探しやすさパック＋公開準備パック＋結果一覧の描画上限）
 // データは js/data.js（分離）、判定は js/logic.js。このファイルは表示と入力のみ。
 (function () {
   "use strict";
@@ -22,7 +22,9 @@
     qualApplyConditions: false,
     prefs: defaultPrefs(),
     selectedIds: new Set(), // B→A書き出し用に選んだ企業ID
-    visibleIds: [], // 現在表示中の企業ID（未選択時の書き出し対象）
+    visibleIds: [], // 現在の条件・資格に合う全企業のID（描画上限とは無関係。未選択時の書き出し対象）
+    resultsVisibleCount: L.RESULTS_PAGE_SIZE, // 結果一覧で描画する件数（初期100件、「もっと見る」で+100件）
+    resultsSignature: null, // 結果の集合・順序を決める要素の署名（変わったら描画件数をリセット）
     profiles: [], // [{id,name,kind,prefs,qualStatus,toeicScore,favorites}]
     activeProfileId: "public",
     view: "home",
@@ -143,7 +145,7 @@
     var entries = L.industriesForAxes(companies, axes);
     var hint = $("industryHint");
     if (!axes.length) {
-      hint.textContent = "職種軸を選ぶと、その軸の中の業種がここに表示されます。業種は500社で189種類あるため、まず大枠の職種軸から絞り込む形にしています。";
+      hint.textContent = "職種軸を選ぶと、その軸の中の業種がここに表示されます。業種は550社で211種類あるため、まず大枠の職種軸から絞り込む形にしています。";
     } else {
       hint.textContent = "選択中の職種軸の中の業種 " + entries.length + "種類。チップの社数は軸の中での収録社数です。" +
         "業種は複数選べて、業種同士はOR・職種軸とはANDで絞り込みます。" +
@@ -625,6 +627,47 @@
       "</article>";
   }
 
+  // ---------- 結果一覧の描画上限（v0.33.0） ----------
+  // まず100件だけ描画し「もっと見る」で100件ずつ追加する。フィルター・並び替え・
+  // プロフィール・モード・資格選択が変わったら100件へリセットする。
+  // お気に入り・比較・書き出し選択・企業詳細への移動では結果の集合が変わらないため
+  // 署名に含めず、表示件数を維持する（150件目のお気に入り操作で一覧が縮まない）。
+  // 書き出し対象（state.visibleIds）は描画上限とは別に、条件に合う全件のまま。
+  function currentResultsSignature() {
+    return L.resultsViewSignature([
+      state.activeProfileId, state.mode, state.prefs,
+      state.qualId, state.qualStatus, state.toeicScore, state.qualApplyConditions,
+    ]);
+  }
+  function prepareResultsPage(results) {
+    var signature = currentResultsSignature();
+    if (L.shouldResetResultsView(state.resultsSignature, signature)) {
+      state.resultsVisibleCount = L.RESULTS_PAGE_SIZE;
+      state.resultsSignature = signature;
+    }
+    var page = L.paginateResults(results, state.resultsVisibleCount);
+    state.resultsVisibleCount = page.shown > 0 ? page.shown : L.RESULTS_PAGE_SIZE;
+    return page;
+  }
+  function renderResultsMore(page) {
+    var box = $("resultsMore");
+    if (!box) return;
+    box.hidden = page.total <= L.RESULTS_PAGE_SIZE;
+    $("resultsMoreStatus").textContent = page.hasMore
+      ? "全" + page.total + "社中" + page.shown + "社を表示中です（残り" + page.remaining + "社）。"
+      : "全" + page.total + "社を表示中です。";
+    var btn = $("resultsMoreBtn");
+    btn.hidden = !page.hasMore;
+    btn.textContent = "もっと見る（次の" + Math.min(L.RESULTS_PAGE_SIZE, page.remaining) + "社を表示）";
+  }
+  $("resultsMoreBtn").addEventListener("click", function () {
+    state.resultsVisibleCount = L.nextResultsVisibleCount(
+      state.resultsVisibleCount, state.visibleIds.length);
+    render();
+    // 最後まで表示してボタンが消えたら、件数表示へフォーカスを移す
+    if ($("resultsMoreBtn").hidden) $("resultsMoreStatus").focus();
+  });
+
   function renderCondition() {
     // マッチ度同点時は情報カバー率順（logic.js 側でテスト済み）
     var results = L.sortConditionResults(L.filterCompanies(companies, state.prefs), state.prefs.sortBy);
@@ -634,11 +677,14 @@
       ? "初期表示は平均年収" + L.INITIAL_SALARY_MIN + "万円以上で、" + L.INITIAL_SALARY_MIN + "万円未満の" + hiddenByInitial +
         "社は非表示です（下限を" + L.COLLECTION_SALARY_MIN + "万円まで下げると表示できます）。"
       : "平均年収の下限は" + (state.prefs.salaryMin == null ? "指定なし" : state.prefs.salaryMin + "万円") + "です。";
-    $("resultsSummary").textContent = companies.length + "社中 " + results.length + "社を表示。" + salaryNoteText +
-      "マッチ度は確認できた条件の中での一致率、情報カバー率は指定条件のうち確認できた割合です。";
+    var page = prepareResultsPage(results);
+    $("resultsSummary").textContent = "収録" + companies.length + "社中、条件に合う" + results.length +
+      "社（うち" + page.shown + "社を表示中）。" + salaryNoteText +
+      "マッチ度は確認できた条件の中での一致率、情報カバー率は指定条件のうち確認できた割合です。" +
+      (page.hasMore ? "残りは一覧下部の「もっと見る」で表示できます。" : "");
     $("qualCaution").hidden = true;
     state.visibleIds = results.map(function (r) { return r.company.id; });
-    $("cards").innerHTML = results.map(function (r) {
+    $("cards").innerHTML = page.items.map(function (r) {
       var ev = r.evaluation;
       var matchHTML = ev.checks.length === 0
         ? '<div class="match-bar-wrap">条件未指定（全社表示中）。左の条件を設定するとマッチ度を計算します。</div>'
@@ -651,6 +697,7 @@
           }).join("") + "</ul>";
       return cardHTML(r.company, matchHTML);
     }).join("");
+    renderResultsMore(page);
     $("emptyMsg").hidden = results.length > 0;
     if (!results.length) {
       $("emptyMsg").textContent = state.prefs.keyword
@@ -666,15 +713,16 @@
       var allowed = new Set(L.filterCompanies(companies, state.prefs).map(function (r) { return r.company.id; }));
       results = results.filter(function (r) { return allowed.has(r.company.id); });
     }
+    var page = prepareResultsPage(results);
     if (qual.id === "toeic") {
       // TOEICは「活きそう」ではなく入口障壁・要確認の照合として表示する
       $("resultsTitle").textContent = "TOEIC想定スコア " + state.toeicScore + "点と英語基準の照合（" + state.qualStatus[qual.id] + "）";
-      $("resultsSummary").textContent = results.length + "社を表示。「入口障壁が低い」は英語基準なし確認済み、" +
+      $("resultsSummary").textContent = "対象" + results.length + "社中" + page.shown + "社を表示中。「入口障壁が低い」は英語基準なし確認済み、" +
         "「要確認」は公式基準が未確認でスコア次第では不利になりうる企業です。公式の応募要件や合否の見通しではありません。" +
         "同じ資格ボタンをもう一度押すと「未保有／未指定→保有→取得予定」を切り替えられます。";
     } else {
       $("resultsTitle").textContent = qualLabel(qual) + "（" + state.qualStatus[qual.id] + "）が活きそうな企業";
-      $("resultsSummary").textContent = results.length + "社をピックアップ。" +
+      $("resultsSummary").textContent = results.length + "社をピックアップ（うち" + page.shown + "社を表示中）。" +
         "強さは「検証資料に直接言及／事業特性からの推定」の度合いであり、公式の応募要件や合否の見通しではありません。" +
         "同じ資格ボタンをもう一度押すと「未保有／未指定→保有→取得予定」を切り替えられます。";
     }
@@ -682,12 +730,13 @@
     caution.hidden = false;
     caution.textContent = "注意: " + qual.caution;
     state.visibleIds = results.map(function (r) { return r.company.id; });
-    $("cards").innerHTML = results.map(function (r) {
+    $("cards").innerHTML = page.items.map(function (r) {
       var extra = '<div><span class="strength">' + esc(r.label || L.STRENGTH_LABEL[r.strength]) + '</span> ' +
         '<span class="evidence-badge' + (r.evidence === "inference" ? " inference" : "") + '">' + esc(L.EVIDENCE_LABEL[r.evidence]) + "</span></div>" +
         '<div class="reason">' + esc(r.reason) + "</div>";
       return cardHTML(r.company, extra);
     }).join("");
+    renderResultsMore(page);
     $("emptyMsg").hidden = results.length > 0;
     if (!results.length) {
       $("emptyMsg").textContent = state.qualApplyConditions && state.prefs.keyword
@@ -699,7 +748,10 @@
   function render() {
     if (state.mode === "qualification") renderQualification();
     else renderCondition();
-    $("filterCount").textContent = "現在の条件で " + state.visibleIds.length + "社が表示されます。";
+    $("filterCount").textContent = "現在の条件で " + state.visibleIds.length + "社が対象になります。" +
+      (state.visibleIds.length > L.RESULTS_PAGE_SIZE
+        ? "結果一覧ではまず" + L.RESULTS_PAGE_SIZE + "社を表示し、「もっと見る」で追加表示できます。"
+        : "");
     renderSavedConditions();
     renderFavorites();
     renderCompare();
@@ -959,7 +1011,8 @@
     });
     $("homeStats").textContent = "収録 " + companies.length + "社（平均年収450万円以上）／初期表示 " +
       L.filterCompanies(companies, Object.assign(defaultPrefs(), {})).length +
-      "社（700万円以上＋平均年収未確認）。下限を450万円まで下げると全" + companies.length + "社を表示できます。";
+      "社（700万円以上＋平均年収未確認）。下限を450万円まで下げると全" + companies.length +
+      "社が対象になります（結果一覧ではまず" + L.RESULTS_PAGE_SIZE + "社ずつ表示します）。";
     $("profileList").innerHTML = state.profiles.map(function (p) {
       var isActive = p.id === state.activeProfileId;
       var kindLabel = p.kind === "public" ? "大衆向け標準" : p.kind === "haruma" ? "はるま専用" : "カスタム";
@@ -1176,13 +1229,16 @@
   // ---------- B→A連携エクスポート ----------
   function updateExportUI() {
     var n = state.selectedIds.size;
+    // 書き出しは描画上限（100件）とは無関係に、選択した全件／未選択なら対象全件が対象
     $("exportBtn").textContent = n > 0
       ? "選択した" + n + "社を個人用ツールへ書き出し"
-      : "表示中の" + state.visibleIds.length + "社を個人用ツールへ書き出し";
+      : "対象の全" + state.visibleIds.length + "社を個人用ツールへ書き出し";
     $("exportBtn").disabled = n === 0 && state.visibleIds.length === 0;
+    $("selectVisibleBtn").textContent = "対象の全" + state.visibleIds.length + "社を選択";
+    $("selectVisibleBtn").disabled = state.visibleIds.length === 0;
     $("exportStatus").textContent = n > 0
       ? n + "社を選択中。JSONファイルをダウンロードし、個人用ツールで読み込んでください。"
-      : "カードで企業を選ぶか、未選択のまま表示中すべてを書き出せます。";
+      : "カードで企業を選ぶか、未選択のまま対象すべてを書き出せます（一覧の表示件数に関係なく全件が対象です）。";
   }
   document.addEventListener("change", function (event) {
     if (event.target.hasAttribute && event.target.hasAttribute("data-checklist-item")) {

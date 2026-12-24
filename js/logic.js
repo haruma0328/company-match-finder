@@ -162,7 +162,7 @@
   }
 
   // ---------- 軸連動の業種チップ（v0.18.0） ----------
-  // 業種は500社で189種類と細かいため、職種軸を選んだ後に「その軸の中の業種」だけを出す。
+  // 業種は550社で211種類と細かいため、職種軸を選んだ後に「その軸の中の業種」だけを出す。
   // 戻り値: [{industry, count}] 社数の多い順（同数は業種名順）。count は選択軸（OR）に
   // 属する収録企業数で、年収下限など他の条件では変動させない（チップの並びを安定させる）。
   function industriesForAxes(companies, jobAxes) {
@@ -724,6 +724,47 @@
     return (companies || []).filter(function (c) { return isStaleChecked(c.checkedAt, today); }).length;
   }
 
+  // ---------- 結果一覧の描画上限（v0.33.0） ----------
+  // 完全網羅（平均年収450万円以上の全国区企業、推定約3,490社）へ拡大しても
+  // 一度に全カードを描画しないよう、結果一覧はまず100件だけ描画し、
+  // 「もっと見る」で100件ずつ追加する。絞り込み・並び替え・書き出しの対象は
+  // 描画上限とは別に全件のままで、ここでは描画する範囲だけを決める。
+  var RESULTS_PAGE_SIZE = 100;
+  function normalizeResultsVisibleCount(visibleCount, total) {
+    var n = Math.floor(Number(visibleCount));
+    if (!isFinite(n) || n < RESULTS_PAGE_SIZE) n = RESULTS_PAGE_SIZE;
+    if (total != null && isFinite(Number(total))) n = Math.min(n, Math.max(0, Math.floor(Number(total))));
+    return n;
+  }
+  // results の先頭 visibleCount 件を描画対象として切り出す（元の配列は変更しない）。
+  function paginateResults(results, visibleCount) {
+    var list = results || [];
+    var total = list.length;
+    var shown = total === 0 ? 0 : normalizeResultsVisibleCount(visibleCount, total);
+    return {
+      items: list.slice(0, shown),
+      total: total,
+      shown: shown,
+      remaining: total - shown,
+      hasMore: shown < total,
+      nextVisibleCount: Math.min(total, shown + RESULTS_PAGE_SIZE),
+    };
+  }
+  function nextResultsVisibleCount(visibleCount, total) {
+    var shown = total === 0 ? 0 : normalizeResultsVisibleCount(visibleCount, total);
+    return Math.min(Math.max(0, total || 0), shown + RESULTS_PAGE_SIZE);
+  }
+  // 結果一覧の表示件数をリセットすべきかを判定する署名。
+  // 呼び出し側はモード・プロフィール・条件（並び替え含む）・資格選択など
+  // 「結果の集合や順序が変わる要素」だけを渡す。お気に入り・比較・書き出し選択の
+  // ような結果を変えない操作は含めないため、それらでは表示件数が維持される。
+  function resultsViewSignature(parts) {
+    return JSON.stringify(parts == null ? null : parts);
+  }
+  function shouldResetResultsView(previousSignature, nextSignature) {
+    return previousSignature !== nextSignature;
+  }
+
   var api = {
     TRANSFER_LABEL: TRANSFER_LABEL, ENGLISH_LABEL: ENGLISH_LABEL,
     DISCRETION_LABEL: DISCRETION_LABEL, EVIDENCE_LABEL: EVIDENCE_LABEL, STRENGTH_LABEL: STRENGTH_LABEL,
@@ -757,6 +798,10 @@
     parseProfileImport: parseProfileImport,
     STALE_AFTER_DAYS: STALE_AFTER_DAYS, freshnessInfo: freshnessInfo,
     isStaleChecked: isStaleChecked, staleCompanyCount: staleCompanyCount,
+    RESULTS_PAGE_SIZE: RESULTS_PAGE_SIZE,
+    normalizeResultsVisibleCount: normalizeResultsVisibleCount,
+    paginateResults: paginateResults, nextResultsVisibleCount: nextResultsVisibleCount,
+    resultsViewSignature: resultsViewSignature, shouldResetResultsView: shouldResetResultsView,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.MatchLogic = api;

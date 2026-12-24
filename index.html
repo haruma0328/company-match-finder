@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>条件・資格マッチ企業検索｜広域カバー企業情報ツール v0.32.2</title>
-<meta name="description" content="平均年収450万円以上の企業500社を収録し、希望条件と保有資格・スキルから知らない企業を発掘できる検索ツール。平均年収は全社員平均で、出典・確認日・未確認項目を明示します。合否・適性は断定しません。">
+<title>条件・資格マッチ企業検索｜広域カバー企業情報ツール v0.34.0</title>
+<meta name="description" content="平均年収450万円以上の企業550社を収録し、希望条件と保有資格・スキルから知らない企業を発掘できる検索ツール。平均年収は全社員平均で、出典・確認日・未確認項目を明示します。合否・適性は断定しません。">
 <meta name="theme-color" content="#0e7c86">
 <link rel="canonical" href="https://haruma0328.github.io/company-match-finder/">
 <meta property="og:url" content="https://haruma0328.github.io/company-match-finder/">
@@ -23,7 +23,7 @@
   <div class="header-top">
     <div class="header-title">
       <h1>条件・資格マッチ企業検索</h1>
-      <p class="subtitle">浅い情報を広く持ち、希望条件と保有資格・スキルから「行けそうな企業」を発掘するツール（v0.32.2）</p>
+      <p class="subtitle">浅い情報を広く持ち、希望条件と保有資格・スキルから「行けそうな企業」を発掘するツール（v0.34.0）</p>
     </div>
     <a class="profile-button" href="#view/profile" data-nav="profile">
       <span class="profile-avatar" id="activeProfileInitial" aria-hidden="true">標</span>
@@ -113,6 +113,7 @@
       <p class="hint">企業名・業種・職種軸・本社所在地・概要で部分一致検索します（他の条件とAND）。空白で区切ると複数語すべてを含む企業に絞ります。全角・半角や大文字・小文字の違いは吸収します。検索語は現在のプロフィールに保存されます。</p>
 
       <fieldset class="field"><legend>職種軸</legend>
+        <p class="hint">機械生成バッチ分（業種が「○○（EDINET業種）」表記の企業）は、職種軸をEDINET業種から粗く割り当てており、事業実態と異なる場合があります。企業詳細の概要とあわせてご確認ください。</p>
         <div id="jobAxisChecks" class="checks"></div>
       </fieldset>
 
@@ -263,16 +264,20 @@
     <div class="export-bar" role="group" aria-label="個人用ツールへの書き出し">
       <div>
         <strong>個人用ツールへ送る</strong>
-        <span id="exportStatus" class="export-status">カードで企業を選ぶか、未選択のまま表示中すべてを書き出せます。</span>
+        <span id="exportStatus" class="export-status">カードで企業を選ぶか、未選択のまま対象すべてを書き出せます（一覧の表示件数に関係なく全件が対象です）。</span>
       </div>
       <div class="export-actions">
-        <button type="button" id="selectVisibleBtn" class="ghost-btn export-btn">表示中をすべて選択</button>
+        <button type="button" id="selectVisibleBtn" class="ghost-btn export-btn">対象をすべて選択</button>
         <button type="button" id="clearSelectionBtn" class="ghost-btn export-btn">選択解除</button>
         <button type="button" id="exportBtn" class="export-main-btn">個人用ツールへ書き出し</button>
       </div>
     </div>
     <div id="qualCaution" class="caution" hidden></div>
     <div id="cards" class="cards"></div>
+    <div id="resultsMore" class="results-more" hidden>
+      <p id="resultsMoreStatus" class="summary" tabindex="-1" aria-live="polite"></p>
+      <button type="button" id="resultsMoreBtn" class="ghost-btn results-more-btn">もっと見る</button>
+    </div>
     <p id="emptyMsg" class="empty" hidden>条件に合う企業がありません。キーワードや条件を緩めるか、未確認項目の表示をONにしてみてください。</p>
   </section>
 </main>
@@ -362,8 +367,10 @@
       <li><strong>情報の正確性・最新性は保証しません。</strong>公開情報（有価証券報告書・公式サイト等）を基に作成していますが、誤りや古い情報が含まれる可能性があります。応募等の判断は、必ず各企業の公式情報で裏付けを取ってください。</li>
       <li><strong>個人情報はブラウザ内のみに保存します。</strong>プロフィール・希望条件・資格の状態・お気に入り・比較・確認チェックリスト・保存した条件は、このブラウザの localStorage にのみ保存され、外部へ送信されません。ログインも不要です。</li>
       <li><strong>プロフィール書き出しファイルには個人情報が含まれます。</strong>希望条件やお気に入り等が入るため、共有・保管の際は取り扱いに注意してください。</li>
+      <li><strong>公開情報の出典と加工について。</strong>企業データは金融庁EDINET等の公開情報を基に、Haruma Hiraokaが編集・加工して作成しています（公共データ利用規約PDL1.0）。分類・評価・推定等の編集内容は作成者によるもので、出典元の公式見解ではありません。</li>
     </ul>
   </section>
+  <p class="pdl-note">企業データは金融庁EDINET等の公開情報を基に、Haruma Hiraokaが編集・加工して作成しています（公共データ利用規約PDL1.0）。</p>
   <p id="sourceLine"></p>
   <p class="copyright">© 2026 Haruma Hiraoka. All rights reserved.</p>
 </footer>

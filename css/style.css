@@ -212,3 +212,10 @@ img, table { max-width: 100%; }
 .save-warning[hidden] { display: none; }
 .save-warning-close { flex: none; padding: 5px 12px; border: 1px solid #fff; border-radius: 8px; background: transparent; color: #fff; font-weight: 700; cursor: pointer; }
 :focus-visible { outline: 3px solid var(--accent-dark); outline-offset: 2px; }
+
+/* v0.33.0 結果一覧の描画上限（初期100件＋もっと見る）とPDL1.0出典表記 */
+.results-more { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 18px 0 6px; text-align: center; }
+.results-more[hidden] { display: none; }
+.results-more .summary { margin: 0; }
+.results-more-btn { width: auto; min-width: min(320px, 100%); padding: 12px 24px; font-weight: 700; color: var(--accent-dark); border-color: var(--accent); }
+.pdl-note { margin: 12px 0 4px; }
