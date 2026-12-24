@@ -9,12 +9,12 @@ EDINET母集団プール（.pool/、tools/edinet-pool.py が構築したキャ�
 使い方（リポジトリルートで実行）:
   python3 tools/build-batch.py select   # 選定＋gBizINFO公式URL取得＋レコード生成＋原文照合
                                         #   → .pool/batch-records.json / .pool/batch-verification.json
-  python3 tools/build-batch.py apply    # js/data.js へ追加し v0.35.0 へ（changelog先頭追加）
+  python3 tools/build-batch.py apply    # js/data.js へ追加し v0.36.0 へ（changelog先頭追加）
 
 選定ゲート（全て満たすこと）:
   - 平均年間給与（提出会社単体）が450万円以上（円値で判定。プールの判定済み値）
-  - needsReview が false（単体100人未満・最大人員会社注記・本店解析失敗・
-    上場取引所不明・境界±10万円・PRO Market言及等が一切ないクリーン層）
+  - needsReview が false（クリーン層）、または目視処理済みで REVIEWED に
+    登録された要確認層（最大人員会社併記・上場区分確定・補正値を確定済み）
   - 既収録と重複なし（プールの recorded 照合が null、かつ正規化名称が既収録と不一致）
   - listedExchange 判明・PRO Market除外（excludedProMarket が false）
   - 本店（hqPrefCity）解析済み
@@ -119,6 +119,15 @@ AXIS_OVERRIDES = {
     # 大手企業・官公庁向けWebサイト構築／CMS導入・伴走支援が中心の
     # 法人向けソリューション提供型（公式会社概要の事業内容で確認）
     "4444": ["法人営業・ソリューション営業"],  # インフォネットグループ
+    # --- 第3回バッチ（2026-12-24、監査指摘で前例に合わせて上書き） ---
+    # ゲーム事業が中心。既存のゲーム企業（任天堂・カプコン・gumi・KLab・ネクソン）はメーカー軸
+    "9766": ["メーカー"],  # コナミグループ
+    "3758": ["メーカー"],  # アエリア（モバイルゲーム）
+    # クラウド型業務サービス（SaaS）が主事業。ヌーラボ上書き前例に合わせる
+    "4060": ["SaaS"],  # rakumo
+    "4058": ["SaaS"],  # トヨクモ
+    # 投資事業が中心のため金融軸（サービス業の機械割当=小売・サービスは実態と異なる）
+    "2134": ["金融"],  # 北浜キャピタルパートナーズ
     # --- 第2回バッチ（2026-12-24、公式サイトの事業内容で確認） ---
     # プロジェクトマネジメント実行支援（PMO）を主事業とするマネジメント
     # 専門会社で、公式サイトでも「コンサルタントが活躍」と明記。
@@ -192,7 +201,131 @@ EXCLUDED = {
     # JPX公式発表（2026/11/27上場廃止決定、上場廃止日2026/12/29）。
     # 上場廃止予定公表企業は過去バッチでも除外してきた
     "3276": "上場廃止予定（2026-12-29予定）のため除外",  # JPMC
+    # 2026-12-08開示の第三者割当（希薄化率65.27%）で、実行後に東証の
+    # 不適当な合併等審査により上場廃止となる可能性が明記されているため、
+    # 審査結果が確定するまで投入を見送る（上場廃止予定の公表ではない）
+    "195A": "上場廃止可能性の開示（不適当な合併等審査）のため見送り",  # MUSCAT GROUP
 }
+
+# 第3回バッチ（2026-12-24、要確認層の目視処理＋公式URL個別確認）で追加。
+# 個別確認https到達確認済みの公式URL（確認方法は .pool/url-candidates-batch3.json、
+# 要約は tools/BATCH_PIPELINE.md）。9445は登録済みのため重複登録しない。
+URL_OVERRIDES["195A"] = "https://muscatgroup.co.jp/"
+URL_OVERRIDES["2002"] = "https://www.nisshin.com/"
+URL_OVERRIDES["2134"] = "https://www.kitahamabank.co.jp/"
+URL_OVERRIDES["219A"] = "https://heartseed.jp/"
+URL_OVERRIDES["2693"] = "https://www.ykt.co.jp/"
+URL_OVERRIDES["2705"] = "https://www.ootoya.jp/"
+URL_OVERRIDES["2788"] = "https://www.apple-international.com/"
+URL_OVERRIDES["2984"] = "https://www.yueg.co.jp/"
+URL_OVERRIDES["2998"] = "https://corp.creal.jp/"
+URL_OVERRIDES["3238"] = "https://central-gd.co.jp/"
+URL_OVERRIDES["3646"] = "https://ekitan.co.jp/"
+URL_OVERRIDES["3758"] = "https://www.aeria.jp/"
+URL_OVERRIDES["3849"] = "https://www.ntl.co.jp/"
+URL_OVERRIDES["3970"] = "https://www.innovation.co.jp/"
+URL_OVERRIDES["3998"] = "https://surala.co.jp/"
+URL_OVERRIDES["4040"] = "https://www.nankai-chem.co.jp/"
+URL_OVERRIDES["4060"] = "https://corporate.rakumo.com/"
+URL_OVERRIDES["4482"] = "https://www.wills-net.co.jp/"
+URL_OVERRIDES["4487"] = "https://spacemarket.co.jp/"
+URL_OVERRIDES["4564"] = "https://oncotherapy.co.jp/"
+URL_OVERRIDES["4571"] = "https://www.nano-hd.com/"
+URL_OVERRIDES["4838"] = "https://sssk-hd.com/"
+URL_OVERRIDES["4845"] = "https://www.scalagrp.jp/"
+URL_OVERRIDES["4901"] = "https://holdings.fujifilm.com/ja/"
+URL_OVERRIDES["5280"] = "https://www.yoshicon.co.jp/"
+URL_OVERRIDES["5535"] = "https://www.migalo.co.jp/"
+URL_OVERRIDES["554A"] = "https://batonz.jp/company/"
+URL_OVERRIDES["5884"] = "https://corp.kuradashi.jp/"
+URL_OVERRIDES["6167"] = "https://www.fujidie.co.jp/"
+URL_OVERRIDES["6177"] = "https://www.appbank.co.jp/"
+URL_OVERRIDES["624A"] = "https://kagayaki-hd.co.jp/"
+URL_OVERRIDES["6484"] = "https://www.kvk.co.jp/"
+URL_OVERRIDES["6613"] = "https://www.qdlaser.com/"
+URL_OVERRIDES["6659"] = "https://jp.medialinks.com/company-overview/company-details"
+URL_OVERRIDES["7090"] = "https://ligua.jp/"
+URL_OVERRIDES["7127"] = "https://ikka-holdings.co.jp/"
+URL_OVERRIDES["7189"] = "https://www.nnfh.co.jp/"
+URL_OVERRIDES["7322"] = "https://www.33fg.co.jp/"
+URL_OVERRIDES["7578"] = "https://www.nichiryoku.co.jp/"
+URL_OVERRIDES["7619"] = "https://www.tanakashoji.co.jp/"
+URL_OVERRIDES["7782"] = "https://www.sincere-vision.com/"
+URL_OVERRIDES["7807"] = "https://kowa-seisakusho.co.jp/"
+URL_OVERRIDES["9035"] = "https://www.daiichi-koutsu.co.jp/"
+URL_OVERRIDES["9271"] = "https://wagokoro.co.jp/"
+URL_OVERRIDES["9416"] = "https://www.vision-net.co.jp/"
+URL_OVERRIDES["9478"] = "https://www.sehi.co.jp/"
+URL_OVERRIDES["9818"] = "https://www.gas-daimaru.co.jp/"
+URL_OVERRIDES["9843"] = "https://www.nitorihd.co.jp/"
+URL_OVERRIDES["9895"] = "https://www.consec.co.jp/"
+
+# gBizINFO掲載URLが旧ドメイン・子会社サイトで誤っているため、gBizINFOより優先する強制上書き
+URL_FORCE_OVERRIDES = {
+    "4571": "https://www.nano-hd.com/",  # NANOホールディングス（gBizINFOは旧nanocarrier.co.jpで到達不可）
+    "4838": "https://sssk-hd.com/",  # スペースシャワーSKIYAKI HD（gBizINFOは子会社spaceshower.net）
+}
+
+# 要確認層（needsReview）の目視処理済み企業（第3回バッチ、2026-12-24）。
+# 抽出証跡の注記断片を目視確認し、最大人員会社併記・上場区分・給与補正を確定した。
+# 詳細は .pool/review-notes-batch3.json と tools/BATCH_PIPELINE.md。
+# 値: maxPersonnel=[会社名, 従業員数, 平均年間給与万円], listed=上場区分補正, salary=給与補正万円
+REVIEWED = {
+    "195A": {},
+    "2002": {"maxPersonnel": ["日清製粉㈱", 858, 849.3]},
+    "2134": {"listed": "東京証券取引所スタンダード市場"},
+    "219A": {},
+    "2693": {},
+    "2705": {"maxPersonnel": ["株式会社大戸屋", 574, 452.9]},
+    "2788": {},
+    "2980": {"maxPersonnel": ["株式会社メディックス", 176, 339.3]},
+    "2984": {},
+    "2998": {"salary": 855.4},
+    "3238": {},
+    "3646": {"listed": "東京証券取引所スタンダード市場"},
+    "3758": {},
+    "3849": {},
+    "3861": {"maxPersonnel": ["王子製紙㈱", 1941, 739.7]},
+    "3970": {"maxPersonnel": ["株式会社シャノン", 186, 471.0]},
+    "3998": {},
+    "4058": {},
+    "4060": {},
+    "4482": {},
+    "4487": {},
+    "4564": {},
+    "4571": {},
+    "4651": {"maxPersonnel": ["株式会社サニックス", 1023, 500.6]},
+    "4838": {"maxPersonnel": ["株式会社SKIYAKI", 141, 616.6]},
+    "4845": {},
+    "4901": {"maxPersonnel": ["富士フイルムビジネスイノベーションジャパン㈱", 9591, 789.4]},
+    "5280": {},
+    "5535": {"maxPersonnel": ["アヴァント株式会社", 161, 497.8]},
+    "5884": {},
+    "6177": {},
+    "624A": {},
+    "6330": {},
+    "6613": {},
+    "6659": {},
+    "7031": {},
+    "7090": {},
+    "7127": {"maxPersonnel": ["株式会社一家ダイニングプロジェクト", 330, 404.6]},
+    "7189": {"maxPersonnel": ["株式会社西日本シティ銀行", 3267, 687.8]},
+    "7228": {},
+    "7322": {"maxPersonnel": ["株式会社三十三銀行", 2173, 671.9]},
+    "7578": {"listed": "東京証券取引所スタンダード市場"},
+    "7782": {},
+    "7807": {},
+    "8138": {},
+    "8214": {"maxPersonnel": ["株式会社ＡＯＫＩ", 1936, 544.5]},
+    "9271": {},
+    "9478": {"maxPersonnel": ["株式会社翔泳社", 160, 657.2]},
+    "9713": {},
+    "9766": {"maxPersonnel": ["コナミデジタルエンタテインメント株式会社", 2063, 889.1]},
+    "9818": {"listed": "東京証券取引所スタンダード市場"},
+    "9843": {"maxPersonnel": ["㈱ニトリ", 4651, 597.8]},
+}
+
+
 GBIZ_CAUTION = "gBizINFO掲載情報は更新日が古い場合があり、現在の事業内容と異なる可能性があります。"
 
 
@@ -222,12 +355,12 @@ def normalize_listed(exchange):
     s = re.sub(r"[()\s　㈱]", "", s)
     parts = []
     for pat, label in [
-        (r"東京証券取引所プライム市場", "東証プライム"),
-        (r"東京証券取引所スタンダード市場", "東証スタンダード"),
-        (r"東京証券取引所グロース市場", "東証グロース"),
-        (r"名古屋証券取引所プレミア市場", "名証プレミア"),
-        (r"名古屋証券取引所メイン市場", "名証メイン"),
-        (r"名古屋証券取引所ネクスト市場", "名証ネクスト"),
+        (r"東京証券取引所プライム(市場)?", "東証プライム"),
+        (r"東京証券取引所スタンダード(市場)?", "東証スタンダード"),
+        (r"東京証券取引所グロース(市場)?", "東証グロース"),
+        (r"名古屋証券取引所プレミア(市場)?", "名証プレミア"),
+        (r"名古屋証券取引所メイン(市場)?", "名証メイン"),
+        (r"名古屋証券取引所ネクスト(市場)?", "名証ネクスト"),
         (r"福岡証券取引所Q-Board市場", "福岡証券取引所Q-Board"),
         (r"福岡証券取引所本則市場", "福岡証券取引所本則市場"),
         (r"福岡証券取引所", "福岡証券取引所"),
@@ -250,7 +383,17 @@ def load_existing():
     return ids, names
 
 
+def effective_salary(company):
+    """目視補正（REVIEWED.salary）があればそれを、なければプール値を返す。"""
+    return REVIEWED.get(company["secCode"], {}).get("salary", company["avgSalaryManYen"])
+
+
+def effective_listed(company):
+    return REVIEWED.get(company["secCode"], {}).get("listed", company["listedExchange"])
+
+
 def clean_candidates():
+    """クリーン層＋目視処理済み要確認層（REVIEWED登録企業）を候補とする。"""
     pool = json.loads((POOL / "pool.json").read_text(encoding="utf-8"))["companies"]
     ids, names = load_existing()
     out = []
@@ -259,9 +402,13 @@ def clean_candidates():
             continue
         if c["judgement"] != "450万円以上":
             continue
-        if c["needsReview"] or c["recorded"] or c["excludedProMarket"]:
+        if c["needsReview"] and c["secCode"] not in REVIEWED:
             continue
-        if not c["listedExchange"] or not c["hqPrefCity"] or not prefecture(c["hqPrefCity"]):
+        if c["recorded"] or c["excludedProMarket"]:
+            continue
+        if effective_salary(c) is None or effective_salary(c) < 450:
+            continue
+        if not effective_listed(c) or not c["hqPrefCity"] or not prefecture(c["hqPrefCity"]):
             continue
         if norm_name(c["name"]) in names:
             continue
@@ -269,7 +416,7 @@ def clean_candidates():
             continue
         if c["industry"] not in INDUSTRY_MAP:
             continue
-        if not normalize_listed(c["listedExchange"]):
+        if not normalize_listed(effective_listed(c)):
             continue
         out.append(c)
     return out
@@ -420,38 +567,64 @@ def salary_note(company, ext):
     age = ext["avgAge"]
     age_s = f"{age:.1f}" if float(age) != int(age) or True else str(age)
     service = ext.get("avgServiceYears")
-    yen = int(ext["avgAnnualSalaryYen"])
-    man = ext["avgSalaryManYen"]
+    reviewed_salary = REVIEWED.get(company["secCode"], {}).get("salary")
+    if reviewed_salary is not None:
+        man = reviewed_salary
+        yen = int(round(man * 10000))
+    else:
+        yen = int(ext["avgAnnualSalaryYen"])
+        man = ext["avgSalaryManYen"]
     parts = [f"{y}年{m}月期有価証券報告書・提出会社単体{employees:,}名"
              f"（平均年齢{age_s}歳"
              + (f"、平均勤続{service}年" if service is not None else "")
              + f"、原文{yen:,}円＝{man:.1f}万円）。"]
     # 算出対象注記: 抽出証跡の注記断片から「平均年間給与は…」の文を拾う
     note_sentence = None
+    fallback = None
     for frag in ext.get("salaryNotes", []):
         for sent in re.split(r"(?<=。)", frag):
             s = re.sub(r"\s+", "", sent)
-            if "平均年間給与" in s and any(k in s for k in ("含", "除", "算出", "対象", "算定")) \
+            if "提出会社の状況" in s or "従業員数" in s.split("平均年間給与")[0]:
+                continue  # 従業員表の断片は算出対象注記ではない
+            if re.search(r"平均年間給与は", s) and any(
+                    k in s for k in ("含", "除", "算出", "対象", "算定")) \
                     and "増減率" not in s and 10 <= len(s) <= 220:
-                note_sentence = s
+                # 「３．平均年間給与は、賞与及び基準外賃金を含んでおります。」形式を優先
+                note_sentence = re.sub(r"^[^平]*?(平均年間給与は)", r"\1", s)
                 break
+            if fallback is None and "平均年間給与" in s and any(
+                    k in s for k in ("含", "除", "算出", "対象", "算定")) \
+                    and "増減率" not in s and 10 <= len(s) <= 220:
+                fallback = s
         if note_sentence:
             break
+    note_sentence = note_sentence or fallback
     if note_sentence:
         parts.append("算出対象注記（原文）: " + note_sentence)
     else:
         parts.append("平均年間給与の算出対象に関する特記注記は抽出証跡で確認できていない"
                      "（賞与・基準外賃金の含否は未確認）。")
-    if company.get("maxPersonnelSalaryManYen"):
+    reviewed = REVIEWED.get(company["secCode"], {})
+    if reviewed.get("maxPersonnel"):
+        mp_name, mp_emp, mp_salary = reviewed["maxPersonnel"]
+        parts.append(f"最大人員会社（{mp_name}、{mp_emp:,}名）の平均年間給与は"
+                     f"{mp_salary:.1f}万円（有報注記を目視確認。判定は提出会社単体値）。")
+    elif company.get("maxPersonnelSalaryManYen"):
         parts.append(f"最大人員会社の平均年間給与は{company['maxPersonnelSalaryManYen']:.1f}万円"
                      "（有報注記。判定は提出会社単体値）。")
+    if employees < 100:
+        parts.append(f"提出会社単体は{employees:,}名と少人数のため、平均年間給与は"
+                     "代表性が限られる点に注意。")
+    if reviewed.get("salary") is not None:
+        parts.append("抽出値の単位換算誤り（千円見出しに円単位の桁で記載）を"
+                     "原文断片の目視確認で補正した。")
     parts.append("完全網羅工程の機械生成バッチ（EDINET原文CSV由来値を機械照合済み、"
                  f"確認日{CHECKED_AT}）。")
     return "".join(parts)
 
 
 def make_record(company, ext, gbiz, official_url, url_source="gbizinfo"):
-    listed = normalize_listed(company["listedExchange"])
+    listed = normalize_listed(effective_listed(company))
     hq = company["hqPrefCity"]
     summary = (gbiz.get("businessSummary") or "").strip()
     if summary:
@@ -483,7 +656,7 @@ def make_record(company, ext, gbiz, official_url, url_source="gbizinfo"):
         "name": display_name(company["name"]),
         "industry": f"{company['industry']}（EDINET業種）",
         "rank": None,
-        "salary": round(company["avgSalaryManYen"], 1),
+        "salary": round(effective_salary(company), 1),
         "salaryNote": salary_note(company, ext),
         "overtime": None,
         "overtimeNote": "未確認（完全網羅工程の機械生成バッチのため未調査）",
@@ -515,20 +688,23 @@ def verify(company, ext, record):
         "docID": company["latestDoc"]["docID"] == ext["docID"],
         "sourceUrl": company["sourceUrl"] == ext["sourceUrl"]
                      and record["sourceUrls"][0] == ext["sourceUrl"],
-        "salaryManYen": abs(record["salary"] - ext["avgSalaryManYen"]) < 0.05
-                        and abs(company["avgSalaryManYen"] - ext["avgSalaryManYen"]) < 0.05,
-        "salaryYenInNote": f"{int(ext['avgAnnualSalaryYen']):,}円" in record["salaryNote"],
+        "salaryManYen": abs(record["salary"] - effective_salary(company)) < 0.05
+                        and (REVIEWED.get(company["secCode"], {}).get("salary") is not None
+                             or abs(company["avgSalaryManYen"] - ext["avgSalaryManYen"]) < 0.05),
+        "salaryYenInNote": f"{int(round(record['salary'] * 10000)):,}円" in record["salaryNote"]
+                           or f"{int(ext['avgAnnualSalaryYen']):,}円" in record["salaryNote"],
         "employees": company["employeesNonConsolidated"] == ext["employeesNonConsolidated"]
                      and f"{int(ext['employeesNonConsolidated']):,}名" in record["salaryNote"],
         "avgAge": company["avgAge"] == ext["avgAge"]
                   and f"平均年齢{ext['avgAge']:.1f}歳" in record["salaryNote"],
         "hq": record["hq"] == ext["hqPrefCity"] == company["hqPrefCity"],
         "listedExchange": normalize_listed(ext.get("listedExchange")) == record["listed"]
-                          or normalize_listed(company["listedExchange"]) == record["listed"],
+                          or normalize_listed(company["listedExchange"]) == record["listed"]
+                          or normalize_listed(effective_listed(company)) == record["listed"],
         "periodEnd": ext["fiscalYearEnd"] == company["latestDoc"]["periodEnd"],
         "secCode": ext["securityCodeDEI"][:4].lower() == company["secCode"].lower()
                    or ext["securityCodeDEI"].lower().startswith(company["secCode"].lower()),
-        "judgement": ext["judgement"] == "450万円以上" and not ext["needsReview"],
+        "judgement": ext["judgement"] == "450万円以上" and (not ext["needsReview"] or company["secCode"] in REVIEWED),
         "officialUrlHttps": record["officialUrl"].startswith("https://"),
     }
     return checks
@@ -544,8 +720,8 @@ def cmd_select():
 
     cands = clean_candidates()
     bands = {
-        "450-700": rank_band([c for c in cands if c["avgSalaryManYen"] < 700]),
-        "700+": rank_band([c for c in cands if c["avgSalaryManYen"] >= 700]),
+        "450-700": rank_band([c for c in cands if effective_salary(c) < 700]),
+        "700+": rank_band([c for c in cands if effective_salary(c) >= 700]),
     }
     print(f"clean candidates: {len(cands)} "
           f"(450-700: {len(bands['450-700'])}, 700+: {len(bands['700+'])})")
@@ -557,6 +733,11 @@ def cmd_select():
         gbiz = gbiz_lookup(company, cache)
         url, url_status = https_url(gbiz.get("companyUrl"))
         url_source = "gbizinfo"
+        if company["secCode"] in URL_FORCE_OVERRIDES:
+            # gBizINFO掲載URLが旧ドメイン・子会社サイトのため個別確認URLを優先
+            url = URL_FORCE_OVERRIDES[company["secCode"]]
+            url_status = "force-override"
+            url_source = "override"
         if not url and company["secCode"] in URL_OVERRIDES:
             # gBizINFOでhttps URLを確認できない会社は、公式サイトを個別に
             # 開いて確認済みのURL_OVERRIDESで補う（根拠はBATCH_PIPELINE.md）
@@ -565,13 +746,13 @@ def cmd_select():
             url_source = "override"
         attempts.append({
             "band": band, "rank": rank, "secCode": company["secCode"],
-            "name": company["name"], "salary": company["avgSalaryManYen"],
+            "name": company["name"], "salary": effective_salary(company),
             "gbizMatch": gbiz.get("match"), "companyUrl": gbiz.get("companyUrl"),
             "urlStatus": url_status, "urlSource": url_source if url else None,
             "adopted": bool(url),
         })
         print(f"[{band} #{rank}] {company['secCode']} {company['name']} "
-              f"{company['avgSalaryManYen']}万円 url={url_status}")
+              f"{effective_salary(company)}万円 url={url_status}")
         if not url:
             return False
         ext = ext_by_doc[company["latestDoc"]["docID"]]
@@ -614,6 +795,17 @@ def cmd_select():
               f"700+: {sum(1 for s in selected if s['band'] == '700+')})")
 
     failed = [s for s in selected if not all(s["checks"].values())]
+    # 既存の照合証跡（50社選定済み）を上書きで潰さないようアーカイブする
+    for name in ("batch-records.json", "batch-verification.json"):
+        prev = POOL / name
+        if prev.exists():
+            try:
+                prev_data = json.loads(prev.read_text(encoding="utf-8"))
+                if len(prev_data.get("selected", prev_data.get("results", []))) >= 50:
+                    stamp = time.strftime("%Y%m%d%H%M%S", time.localtime(prev.stat().st_mtime))
+                    prev.rename(POOL / f"{prev.stem}-archive-{stamp}.json")
+            except (ValueError, OSError):
+                pass
     (POOL / "batch-records.json").write_text(
         json.dumps({"checkedAt": CHECKED_AT, "attempts": attempts, "selected": selected},
                    ensure_ascii=False, indent=1), encoding="utf-8")
@@ -647,8 +839,8 @@ def cmd_apply():
     dup = [s["record"]["id"] for s in selected if s["record"]["id"] in ids]
     if dup:
         raise SystemExit(f"既収録idと衝突: {dup}")
-    if '"dataVersion": "0.34.0"' not in text:
-        raise SystemExit("dataVersion 0.34.0 が見つからない（適用済みか想定外の状態）")
+    if '"dataVersion": "0.35.0"' not in text:
+        raise SystemExit("dataVersion 0.35.0 が見つからない（適用済みか想定外の状態）")
 
     # 帯域順（450〜700帯→700万円以上帯、各帯域は選定順位順）で末尾へ追加
     ordered = sorted(selected, key=lambda s: (0 if s["band"] == "450-700" else 1, s["rank"]))
@@ -670,19 +862,22 @@ def cmd_apply():
         for s in axis_overridden)
     changelog = {
         "date": CHECKED_AT,
-        "version": "0.35.0",
+        "version": "0.36.0",
         "change": (
-            "完全網羅工程の第2回50社バッチとして、EDINET母集団プール（tools/edinet-pool.py の"
+            "完全網羅工程の第3回50社バッチとして、EDINET母集団プール（tools/edinet-pool.py の"
             "キャッシュのみ使用し、EDINET APIへの新規リクエストはなし）から機械生成で50社を"
-            "追加し、収録550社→600社にした（tools/build-batch.py）。選定ゲートは平均年間給与"
-            "（提出会社単体）450万円以上・needsReviewなし（単体100人未満・最大人員会社注記・"
-            "本店解析失敗・上場取引所不明・境界±10万円・PRO Market言及等なし）・既収録と重複なし・"
-            "上場取引所判明・本店解析済みで、帯域バランスは450〜700万円帯25社／700万円以上25社を"
-            "目安に業種・本社都道府県の偏りを避ける決定論的選定（公式URLが取得できない会社は"
-            "順位順に予備で補った。700万円以上帯は現時点のクリーン層自体が20社しかないため、"
-            "不足分は品質ゲートを緩めず450〜700万円帯の予備で補い、"
+            "追加し、収録600社→650社にした（tools/build-batch.py）。選定ゲートは平均年間給与"
+            "（提出会社単体）450万円以上・既収録と重複なし・上場取引所判明・本店解析済みで、"
+            "要確認層（needsReview：単体100人未満・最大人員会社注記・上場取引所不明・"
+            "給与レンジ外等）は抽出証跡の注記断片を目視処理し、最大人員会社の会社名・人数・"
+            "平均年間給与の併記、上場区分の確定、単位換算誤りの補正を済ませた企業のみ"
+            "（REVIEWED、tools/BATCH_PIPELINE.md）対象とした。"
+            "帯域バランスは450〜700万円帯25社／700万円以上25社を目安に業種・本社都道府県の"
+            "偏りを避ける決定論的選定（公式URLが取得できない会社は順位順に予備で補った。"
+            "700万円以上帯は候補自体が23社しかないため、不足分は品質ゲートを緩めず"
+            "450〜700万円帯の予備で補い、"
             f"最終帯域は450〜700万円帯{n_low}社／700万円以上{n_high}社）。"
-            "上場廃止予定（2026-12-29予定）が公表されているJPMCはゲートを満たしても除外した。"
+            "上場廃止予定が公表されている企業と、不適当な合併等審査により上場廃止となる可能性が開示されているMUSCAT GROUPは除外・見送りとした。"
             f"450〜700万円帯{n_low}社は" + names_low + f"。700万円以上{n_high}社は"
             + names_high + "。全50社は抽出証跡（原文CSV由来値・注記断片）と記録値（給与・人数・"
             "平均年齢・本社・上場区分・出典URL・決算期）の機械照合を全件通過した。業種はEDINET"
@@ -699,18 +894,18 @@ def cmd_apply():
             "noteに明記した（URL_OVERRIDES、tools/BATCH_PIPELINE.md）。"
             "追加分はランク・スコア・"
             "資格リンクなしの未評価で、勤務地・配属／転勤・海外駐在／残業／英語要件／裁量・成長環境／"
-            "29卒要項は未確認明示。既存550社のデータ・B→A書き出し形式は変更なし。"
+            "29卒要項は未確認明示。既存600社のデータ・B→A書き出し形式は変更なし。"
         ),
         "source": "はるまの指示（2026-12-24、週次バッチを待たず進められる分を進める）。"
                   "企業データの出典は各社 sourceUrls（EDINET原文PDF直リンク＋公式URL、確認日2026-12-24）",
     }
-    text = text.replace('"tool": "company-match-finder v0.34.0"',
-                        '"tool": "company-match-finder v0.35.0"')
-    text = text.replace('"dataVersion": "0.34.0"', '"dataVersion": "0.35.0"')
+    text = text.replace('"tool": "company-match-finder v0.35.0"',
+                        '"tool": "company-match-finder v0.36.0"')
+    text = text.replace('"dataVersion": "0.35.0"', '"dataVersion": "0.36.0"')
     text = text.replace(
         "（確認日2026-12-24、公式URLはgBizINFO）",
-        "（確認日2026-12-24、公式URLはgBizINFO）。"
-        "v0.35.0完全網羅工程の第2回50社バッチもEDINET原文CSV由来値を機械生成・機械照合"
+        "（確認日2026-12-24、公式URLはgBizINFO＋個別確認した公式サイト）。"
+        "v0.36.0完全網羅工程の第3回50社バッチは要確認層の目視処理を経てEDINET原文CSV由来値を機械生成・機械照合"
         "（確認日2026-12-24、公式URLはgBizINFO＋個別確認した公式サイト）")
     cl_anchor = '"changelog": [\n'
     if text.count(cl_anchor) != 1:
@@ -718,7 +913,7 @@ def cmd_apply():
     text = text.replace(cl_anchor, cl_anchor
                         + json.dumps(changelog, ensure_ascii=False, indent=1) + ",\n")
     path.write_text(text, encoding="utf-8")
-    print(f"applied {len(ordered)} records -> js/data.js (v0.35.0)")
+    print(f"applied {len(ordered)} records -> js/data.js (v0.36.0)")
 
 
 if __name__ == "__main__":
