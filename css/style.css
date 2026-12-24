@@ -72,9 +72,6 @@ body { margin: 0; font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo,
   .layout { grid-template-columns: 1fr; }
   .panel { position: static; }
 }
-.changelog { margin-top: 10px; }
-.changelog summary { cursor: pointer; font-weight: 600; color: var(--accent-dark); }
-.changelog ul { padding-left: 1.2em; }
 .export-bar { display: flex; justify-content: space-between; gap: 14px; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; }
 .export-status { display: block; color: var(--muted); font-size: .82rem; margin-top: 2px; }
 .export-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }

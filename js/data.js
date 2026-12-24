@@ -15,17 +15,23 @@
 // - 既存項目の更新: 該当企業のフィールドを書き換え、sourceUrls に出典URL、recruit29.confirmedAt 等に確認日を記録。
 // - 新項目の追加: recruit29（29卒要項: status/deadline/englishRequirement/locationCourse/sourceUrl/confirmedAt）のように
 //   ネストしたオブジェクトで追加すると既存表示を壊さない。表示追加は js/app.js のカード描画に1ブロック足す。
-// - 更新のたびに COMPANY_DATA_META.dataVersion を上げ、changelog に {date, version, change, source} を追記する（UIフッターに表示）。
+// - 更新のたびに COMPANY_DATA_META.dataVersion を上げ、changelog に {date, version, change, source} を追記する（履歴として保持し、画面には表示しない。2026-12-24はるま指示）。
 window.COMPANY_DATA_META = {
  "source": "既存28社は企業リスト検証と再編（確認日2026-12-20）を基礎に、出典URL・本社・上場区分・公式URLを公式情報で整備（確認日2026-12-21）。パイロット追加分は各社公式情報（第1〜第11バッチ確認日2026-12-21、第12〜第15バッチ確認日2026-12-22、第16〜第24バッチ確認日2026-12-23）。v0.32.1維持更新で6社の数値・予定表記を公式出典で再確認（確認日2026-12-24）",
  "sourcePath": "~/workspace/goals/goal-3/files/02_企業リスト検証と再編.md",
  "confirmedAt": "2026-12-20",
  "notice29": "29卒（2029年4月入社）募集要項は2026年12月時点で大半が未公表。応募可否・英語要件・勤務地コースは原則未確認で、要項公表時に再確認が必要。",
- "tool": "company-match-finder v0.32.1",
+ "tool": "company-match-finder v0.32.2",
  "dataUpdatedAt": "2026-12-24",
  "updatePolicy": "ツール自体はインターネット取得しない。データ更新時は公開情報（公式採用ページ・有報・IR等）を調査し、このデータファイル（js/data.js）だけを更新する。出典URL・確認日を記録し、changelogに追記する。",
- "dataVersion": "0.32.1",
+ "dataVersion": "0.32.2",
  "changelog": [
+{
+ "date": "2026-12-24",
+ "version": "0.32.2",
+ "change": "はるまの指示（更新履歴はサイトに表示しなくて良い）により、フッターの更新履歴（changelog）の表示を外した。changelog自体は履歴としてデータファイル内に保持し、画面には出さない。バージョン表記・データ出典・最終更新日・収録社数などフッターの他の情報は維持する。企業データは変更なし（収録500社・帯域分布450〜700万円帯236社／700万円以上261社／平均年収未確認3社・初期表示264社・はるまプロフィール107社・B→A書き出し形式は不変）。",
+ "source": "はるまの指示（2026-12-24、更新履歴はサイトに表示しなくて良い）"
+},
 {
  "date": "2026-12-24",
  "version": "0.32.1",

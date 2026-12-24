@@ -1,4 +1,4 @@
-// 広域カバー企業情報ツール v0.32.1 画面ロジック（大衆向け化＋軸連動の業種チップ＋本社所在地フィルター＋比べやすさパック＋探しやすさパック＋公開準備パック）
+// 広域カバー企業情報ツール v0.32.2 画面ロジック（大衆向け化＋軸連動の業種チップ＋本社所在地フィルター＋比べやすさパック＋探しやすさパック＋公開準備パック）
 // データは js/data.js（分離）、判定は js/logic.js。このファイルは表示と入力のみ。
 (function () {
   "use strict";
@@ -101,20 +101,12 @@
   }
   function uniq(arr) { return Array.from(new Set(arr)); }
 
-  // ---------- 初期表示（出典・更新履歴） ----------
+  // ---------- 初期表示（出典・バージョン） ----------
   $("dataNotice").textContent = meta.notice29;
   $("sourceLine").textContent =
     "データ出典: " + meta.source + "／データバージョン " + meta.dataVersion +
     "／最終更新 " + meta.dataUpdatedAt + "／収録 " + companies.length + "社" +
     "／収録下限 平均年収" + L.COLLECTION_SALARY_MIN + "万円以上・初期表示" + L.INITIAL_SALARY_MIN + "万円以上";
-  $("changelogBody").innerHTML =
-    "<p>" + esc(meta.updatePolicy) + "</p>" +
-    "<ul>" + meta.changelog.map(function (e) {
-      return "<li><strong>" + esc(e.date) + "（v" + esc(e.version) + "）</strong> " + esc(e.change) +
-        "<br>出典: " + esc(e.source) + "</li>";
-    }).join("") + "</ul>" +
-    "<p>データ更新時は公開情報を調査し、データファイル（js/data.js）だけを更新して、" +
-    "出典URL・確認日・更新履歴を記録します。</p>";
 
   // ---------- フィルタUI構築 ----------
   function buildChecks(containerId, values, prefKey, onChange) {

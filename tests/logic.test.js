@@ -412,8 +412,8 @@ ok("v0.6.2: 監査指摘修正（NTTデータ原文照合・注記中新値の�
     { exportedAt: "2026-12-21", checkedAt: meta.confirmedAt });
   for (const e of payload.companies) assert.strictEqual(e.sourceUrls.length, e.id === "docomo" ? 1 : 2, e.id);
   assert.strictEqual(meta.changelog[0].version, meta.dataVersion, "バージョン整合");
-  assert.strictEqual(meta.changelog[21].version, "0.16.1");
-  assert.strictEqual(meta.changelog[22].version, "0.16.0");
+  assert.strictEqual(meta.changelog[22].version, "0.16.1");
+  assert.strictEqual(meta.changelog[23].version, "0.16.0");
 });
 
 ok("第5バッチ: 20社追加で120社・450〜700万円帯10社・出典はEDINET原文PDF・未評価・新規軸メーカー", () => {
@@ -540,7 +540,7 @@ ok("v0.8.1: 監査指摘修正（ENEOS商号変更・味の素本社移転の出
     { exportedAt: "2026-12-21", checkedAt: meta.confirmedAt });
   for (const e of payload.companies) assert.strictEqual(e.sourceUrls.length, e.id === "docomo" ? 1 : 2, e.id);
   assert.ok(meta.dataVersion && meta.changelog[0].version === meta.dataVersion, "バージョン整合");
-  assert.strictEqual(meta.changelog[21].version, "0.16.1");
+  assert.strictEqual(meta.changelog[22].version, "0.16.1");
 });
 
 ok("第7バッチ: 20社追加で160社・450〜700万円帯10社・出典はEDINET原文PDF・未評価", () => {
@@ -666,7 +666,7 @@ ok("第8バッチ: 20社追加で180社・450〜700万円帯10社・全国バラ
     assert.ok(e.sourceUrls[0].startsWith("https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/"), e.id);
   }
   assert.ok(meta.dataVersion && meta.changelog[0].version === meta.dataVersion, "バージョン整合");
-  assert.strictEqual(meta.changelog[21].version, "0.16.1");
+  assert.strictEqual(meta.changelog[22].version, "0.16.1");
 });
 
 
@@ -740,7 +740,7 @@ ok("第9バッチ: 20社追加で200社・450〜700万円帯10社・全国バラ
     assert.ok(e.sourceUrls[0].startsWith("https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/"), e.id);
   }
   assert.ok(meta.dataVersion && meta.changelog[0].version === meta.dataVersion, "バージョン整合");
-  assert.strictEqual(meta.changelog[21].version, "0.16.1");
+  assert.strictEqual(meta.changelog[22].version, "0.16.1");
 });
 
 
@@ -810,7 +810,7 @@ ok("第10バッチ: 20社追加で220社・450〜700万円帯10社・全国バ�
     assert.ok(e.sourceUrls[0].startsWith("https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/"), e.id);
   }
   assert.ok(meta.dataVersion && meta.changelog[0].version === meta.dataVersion, "バージョン整合");
-  assert.strictEqual(meta.changelog[21].version, "0.16.1");
+  assert.strictEqual(meta.changelog[22].version, "0.16.1");
 });
 
 ok("v0.12.1: 監査指摘修正（JR東海の二本社制注記に公式出典URL追加）", () => {
@@ -834,7 +834,7 @@ ok("v0.12.1: 監査指摘修正（JR東海の二本社制注記に公式出典UR
   assert.strictEqual(L.filterCompanies(companies, { salaryMin: L.INITIAL_SALARY_MIN, includeUnknown: true }).length, 264);
   assert.strictEqual(L.filterCompanies(companies, { salaryMin: 450, includeUnknown: true }).length, 500);
   assert.ok(meta.dataVersion && meta.changelog[0].version === meta.dataVersion, "バージョン整合");
-  assert.strictEqual(meta.changelog[21].version, "0.16.1");
+  assert.strictEqual(meta.changelog[22].version, "0.16.1");
 });
 
 
@@ -911,7 +911,7 @@ ok("第11バッチ: 20社追加で240社・450〜700万円帯10社・全国バ�
     assert.ok(e.sourceUrls[0].startsWith("https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/"), e.id);
   }
   assert.ok(meta.dataVersion && meta.changelog[0].version === meta.dataVersion, "バージョン整合");
-  assert.strictEqual(meta.changelog[21].version, "0.16.1");
+  assert.strictEqual(meta.changelog[22].version, "0.16.1");
 });
 
 ok("第12バッチ: 20社追加で260社・450〜700万円帯10社・全国バランス・薄い軸補強・出典は有報原文・未評価", () => {
@@ -1003,7 +1003,7 @@ ok("第12バッチ: 20社追加で260社・450〜700万円帯10社・全国バ�
     assert.ok(/\.pdf$/.test(e.sourceUrls[0]), e.id + " 出典1件目は有報PDF");
   }
   assert.ok(meta.dataVersion && meta.changelog[0].version === meta.dataVersion, "バージョン整合");
-  assert.strictEqual(meta.changelog[21].version, "0.16.1");
+  assert.strictEqual(meta.changelog[22].version, "0.16.1");
 });
 
 ok("v0.13.0: 375px横はみ出し修正（出典URL等の長い文字列を折るCSS）", () => {
@@ -1022,8 +1022,8 @@ ok("v0.14.1: 監査指摘修正（井村屋グループ出典URL・東邦瓦斯�
     "https://www.imuraya-group.com/common_files/media/2026/06/89houkokusyo.pdf");
   assert.strictEqual(byId("toho-gas").officialUrl, "https://www.tohogas.co.jp/");
   // changelogの旧記述が実態に合わせて修正されている
-  assert.ok(!meta.changelog[25].change.includes("httpsで開通せずhttpへ戻る"));
-  assert.ok(meta.changelog[24].change.includes("https化"));
+  assert.ok(!meta.changelog[26].change.includes("httpsで開通せずhttpへ戻る"));
+  assert.ok(meta.changelog[25].change.includes("https化"));
   // 帯域分布・初期表示は不変
   assert.strictEqual(companies.length, 500);
   assert.strictEqual(companies.filter((c) => c.salary >= 450 && c.salary < 700).length, 236);
@@ -1039,7 +1039,7 @@ ok("v0.14.1: 監査指摘修正（井村屋グループ出典URL・東邦瓦斯�
     "https://www.imuraya-group.com/common_files/media/2026/06/89houkokusyo.pdf");
   assert.strictEqual(payload.companies[1].officialUrl, "https://www.tohogas.co.jp/");
   assert.ok(meta.dataVersion && meta.changelog[0].version === meta.dataVersion, "バージョン整合");
-  assert.strictEqual(meta.changelog[21].version, "0.16.1");
+  assert.strictEqual(meta.changelog[22].version, "0.16.1");
 });
 
 ok("第13バッチ: 20社追加（当時280社）・450〜700万円帯10社・全国バランス・薄い軸補強・出典は有報原文・未評価", () => {
@@ -1123,7 +1123,7 @@ ok("第13バッチ: 20社追加（当時280社）・450〜700万円帯10社・�
   assert.strictEqual(payload.companies.length, 20);
   assert.ok(payload.companies.every((c) => c.salaryNote && c.sourceUrls.length >= 1));
   assert.ok(meta.dataVersion && meta.changelog[0].version === meta.dataVersion, "バージョン整合");
-  assert.strictEqual(meta.changelog[21].version, "0.16.1");
+  assert.strictEqual(meta.changelog[22].version, "0.16.1");
 });
 
 
@@ -1202,9 +1202,9 @@ ok("第14バッチ: 20社追加で目標300社到達・450〜700万円帯10社�
   assert.strictEqual(payload.companies.length, 20);
   assert.ok(payload.companies.every((c) => c.salaryNote && c.sourceUrls.length >= 1 && c.checkedAt === "2026-12-22"));
   assert.strictEqual(meta.changelog[0].version, meta.dataVersion, "バージョン整合");
-  assert.strictEqual(meta.changelog[21].version, "0.16.1");
-  assert.strictEqual(meta.changelog[22].version, "0.16.0");
-  assert.ok(meta.changelog[22].change.includes("目標300社に到達"));
+  assert.strictEqual(meta.changelog[22].version, "0.16.1");
+  assert.strictEqual(meta.changelog[23].version, "0.16.0");
+  assert.ok(meta.changelog[23].change.includes("目標300社に到達"));
 });
 
 ok("v0.16.1: 監査指摘修正（表記誤り・上場区分補完・出典URL差し替え・注記補完、数値不変）", () => {
@@ -1220,7 +1220,7 @@ ok("v0.16.1: 監査指摘修正（表記誤り・上場区分補完・出典URL�
   assert.ok(byId("frontier-management").salaryNote.includes("重要な不確実性は認められないと会社は判断"));
   assert.ok(byId("fujikyu").salaryNote.includes("全社（共通）90名は提出会社ベース（連結は91名）"));
   assert.ok(meta.dataVersion && meta.changelog[0].version === meta.dataVersion, "バージョン整合");
-  assert.strictEqual(meta.changelog[21].version, "0.16.1");
+  assert.strictEqual(meta.changelog[22].version, "0.16.1");
 });
 
 ok("v0.17.0: 大衆向け化（画面ルーティング・お気に入り・初期表示と書き出し不変）", () => {
@@ -1251,9 +1251,9 @@ ok("v0.17.0: 大衆向け化（画面ルーティング・お気に入り・初�
   assert.strictEqual(payload.source, "company-match-finder");
   assert.ok(!("profile" in payload) && !("favorites" in payload));
   assert.ok(meta.dataVersion && meta.changelog[0].version === meta.dataVersion, "バージョン整合");
-  assert.strictEqual(meta.changelog[17].version, "0.18.1");
-  assert.ok(meta.changelog[17].change.includes("軸を全て外す"));
-  assert.ok(meta.changelog[18].change.includes("軸連動の業種チップ"));
+  assert.strictEqual(meta.changelog[18].version, "0.18.1");
+  assert.ok(meta.changelog[18].change.includes("軸を全て外す"));
+  assert.ok(meta.changelog[19].change.includes("軸連動の業種チップ"));
 });
 
 ok("v0.17.1: 標準プロフィール中立化（資格初期値・文言・プリセット隔離、数値不変）", () => {
@@ -1304,7 +1304,7 @@ ok("v0.17.1: 標準プロフィール中立化（資格初期値・文言・プ�
   assert.strictEqual(payload.source, "company-match-finder");
   assert.ok(payload.companies.every((c) => c.salaryNote !== undefined && Array.isArray(c.sourceUrls)));
   assert.ok(meta.dataVersion && meta.changelog[0].version === meta.dataVersion, "バージョン整合");
-  assert.strictEqual(meta.changelog[17].version, "0.18.1");
+  assert.strictEqual(meta.changelog[18].version, "0.18.1");
 });
 
 ok("v0.18.0: 軸連動の業種チップ（軸内業種・件数・AND/OR・軸変更時の自動解除・旧保存互換）", () => {
@@ -1824,8 +1824,8 @@ ok("v0.22.0: 公開準備パック（低推奨修正・鮮度バッジ・利用�
   assert.strictEqual(
     L.filterCompanies(companies, { ...L.defaultConditionPrefs(), ...L.HARUMA_PRESET }).length, 107);
   assert.strictEqual(L.qualificationPickup(companies, "tocfl").length, 7);
-  assert.strictEqual(meta.dataVersion, "0.32.1");
-  assert.strictEqual(meta.changelog[0].version, "0.32.1");
+  assert.strictEqual(meta.dataVersion, "0.32.2");
+  assert.strictEqual(meta.changelog[0].version, "0.32.2");
 });
 
 
@@ -1891,9 +1891,9 @@ ok("第15バッチ: 20社追加（当時320社）・450〜700万円帯10社・�
   // はるまプロフィール（第16バッチ追加後の現在値）
   assert.strictEqual(
     L.filterCompanies(companies, { ...L.defaultConditionPrefs(), ...L.HARUMA_PRESET }).length, 107);
-  assert.strictEqual(meta.dataVersion, "0.32.1");
-  assert.strictEqual(meta.changelog[0].version, "0.32.1");
-  assert.ok(meta.changelog[10].change.includes("第15バッチ"));
+  assert.strictEqual(meta.dataVersion, "0.32.2");
+  assert.strictEqual(meta.changelog[0].version, "0.32.2");
+  assert.ok(meta.changelog[11].change.includes("第15バッチ"));
 });
 
 ok("第16バッチ: 20社追加（当時340社）・450〜700万円帯10社・全国バランス・薄い軸補強・出典はEDINET原文・未評価", () => {
@@ -1957,9 +1957,9 @@ ok("第16バッチ: 20社追加（当時340社）・450〜700万円帯10社・�
   // はるまプロフィールはコンサル・法人営業・ITコンサル軸の700万円超4社の追加で86社
   assert.strictEqual(
     L.filterCompanies(companies, { ...L.defaultConditionPrefs(), ...L.HARUMA_PRESET }).length, 107);
-  assert.strictEqual(meta.dataVersion, "0.32.1");
-  assert.strictEqual(meta.changelog[0].version, "0.32.1");
-  assert.ok(meta.changelog[9].change.includes("第16バッチ"));
+  assert.strictEqual(meta.dataVersion, "0.32.2");
+  assert.strictEqual(meta.changelog[0].version, "0.32.2");
+  assert.ok(meta.changelog[10].change.includes("第16バッチ"));
 });
 
 ok("第17バッチ: 20社追加（当時360社）・450〜700万円帯10社・全国バランス・薄い軸補強・出典はEDINET原文・未評価", () => {
@@ -2016,9 +2016,9 @@ ok("第17バッチ: 20社追加（当時360社）・450〜700万円帯10社・�
   // はるまプロフィールは金融・ITコンサル・コンサル軸の700万円超4社の追加で90社
   assert.strictEqual(
     L.filterCompanies(companies, { ...L.defaultConditionPrefs(), ...L.HARUMA_PRESET }).length, 107);
-  assert.strictEqual(meta.dataVersion, "0.32.1");
-  assert.strictEqual(meta.changelog[0].version, "0.32.1");
-  assert.ok(meta.changelog[1].change.includes("第24バッチ"));
+  assert.strictEqual(meta.dataVersion, "0.32.2");
+  assert.strictEqual(meta.changelog[0].version, "0.32.2");
+  assert.ok(meta.changelog[2].change.includes("第24バッチ"));
 });
 
 ok("第18バッチ: 20社追加で380社・450〜700万円帯10社・47都道府県・薄い軸補強・出典はEDINET原文・未評価", () => {
@@ -2077,9 +2077,9 @@ ok("第18バッチ: 20社追加で380社・450〜700万円帯10社・47都道府
   // はるまプロフィールは第21バッチで98社
   assert.strictEqual(
     L.filterCompanies(companies, { ...L.defaultConditionPrefs(), ...L.HARUMA_PRESET }).length, 107);
-  assert.strictEqual(meta.dataVersion, "0.32.1");
-  assert.strictEqual(meta.changelog[0].version, "0.32.1");
-  assert.ok(meta.changelog[1].change.includes("第24バッチ"));
+  assert.strictEqual(meta.dataVersion, "0.32.2");
+  assert.strictEqual(meta.changelog[0].version, "0.32.2");
+  assert.ok(meta.changelog[2].change.includes("第24バッチ"));
 });
 
 ok("第19バッチ: 20社追加で400社・450〜700万円帯10社・東京比率低下・薄い軸補強・出典はEDINET原文・未評価", () => {
@@ -2139,9 +2139,9 @@ ok("第19バッチ: 20社追加で400社・450〜700万円帯10社・東京比�
   // はるまプロフィールは第21バッチで98社
   assert.strictEqual(
     L.filterCompanies(companies, { ...L.defaultConditionPrefs(), ...L.HARUMA_PRESET }).length, 107);
-  assert.strictEqual(meta.dataVersion, "0.32.1");
-  assert.strictEqual(meta.changelog[0].version, "0.32.1");
-  assert.ok(meta.changelog[1].change.includes("第24バッチ"));
+  assert.strictEqual(meta.dataVersion, "0.32.2");
+  assert.strictEqual(meta.changelog[0].version, "0.32.2");
+  assert.ok(meta.changelog[2].change.includes("第24バッチ"));
 });
 
 
@@ -2196,9 +2196,9 @@ ok("第20バッチ: 20社追加で420社・450〜700万円帯10社・東京比�
   // はるまプロフィールはITコンサル・コンサル軸の700万円超2社の追加で98社
   assert.strictEqual(
     L.filterCompanies(companies, { ...L.defaultConditionPrefs(), ...L.HARUMA_PRESET }).length, 107);
-  assert.strictEqual(meta.dataVersion, "0.32.1");
-  assert.strictEqual(meta.changelog[0].version, "0.32.1");
-  assert.ok(meta.changelog[1].change.includes("第24バッチ"));
+  assert.strictEqual(meta.dataVersion, "0.32.2");
+  assert.strictEqual(meta.changelog[0].version, "0.32.2");
+  assert.ok(meta.changelog[2].change.includes("第24バッチ"));
 });
 
 
@@ -2252,9 +2252,9 @@ ok("第21バッチ: 20社追加で440社・450〜700万円帯10社・東京比�
   // はるまプロフィールはコンサル・ITコンサル軸の700万円超2社の追加で98社
   assert.strictEqual(
     L.filterCompanies(companies, { ...L.defaultConditionPrefs(), ...L.HARUMA_PRESET }).length, 107);
-  assert.strictEqual(meta.dataVersion, "0.32.1");
-  assert.strictEqual(meta.changelog[0].version, "0.32.1");
-  assert.ok(meta.changelog[1].change.includes("第24バッチ"));
+  assert.strictEqual(meta.dataVersion, "0.32.2");
+  assert.strictEqual(meta.changelog[0].version, "0.32.2");
+  assert.ok(meta.changelog[2].change.includes("第24バッチ"));
 });
 
 ok("第22バッチ: 20社追加で460社・450〜700万円帯10社・東京比率低下・薄い軸補強・出典はEDINET原文・未評価", () => {
@@ -2306,9 +2306,9 @@ ok("第22バッチ: 20社追加で460社・450〜700万円帯10社・東京比�
   // はるまプロフィールは現在107社（第23バッチで金融・ITコンサル・コンサル軸の700万円超2社追加）
   assert.strictEqual(
     L.filterCompanies(companies, { ...L.defaultConditionPrefs(), ...L.HARUMA_PRESET }).length, 107);
-  assert.strictEqual(meta.dataVersion, "0.32.1");
-  assert.strictEqual(meta.changelog[0].version, "0.32.1");
-  assert.ok(meta.changelog[1].change.includes("第24バッチ"));
+  assert.strictEqual(meta.dataVersion, "0.32.2");
+  assert.strictEqual(meta.changelog[0].version, "0.32.2");
+  assert.ok(meta.changelog[2].change.includes("第24バッチ"));
 });
 
 ok("第23バッチ: 20社追加（当時480社）・450〜700万円帯10社・東京比率低下・薄い軸補強・出典はEDINET原文・未評価", () => {
@@ -2363,10 +2363,10 @@ ok("第23バッチ: 20社追加（当時480社）・450〜700万円帯10社・�
   // はるまプロフィールは金融・ITコンサル・コンサル軸の700万円超2社の追加で107社
   assert.strictEqual(
     L.filterCompanies(companies, { ...L.defaultConditionPrefs(), ...L.HARUMA_PRESET }).length, 107);
-  assert.strictEqual(meta.dataVersion, "0.32.1");
-  assert.strictEqual(meta.changelog[0].version, "0.32.1");
-  assert.ok(meta.changelog[1].change.includes("第24バッチ"));
-  assert.ok(meta.changelog[1].change.includes("監査条件2件を修正"));
+  assert.strictEqual(meta.dataVersion, "0.32.2");
+  assert.strictEqual(meta.changelog[0].version, "0.32.2");
+  assert.ok(meta.changelog[2].change.includes("第24バッチ"));
+  assert.ok(meta.changelog[2].change.includes("監査条件2件を修正"));
 });
 
 ok("第24バッチ: 20社追加で500社・450〜700万円帯10社・東京比率低下・出典はEDINET原文・未評価", () => {
@@ -2430,11 +2430,20 @@ ok("第24バッチ: 20社追加で500社・450〜700万円帯10社・東京比�
   // はるまプロフィールは金融軸の700万円超2社の追加で107社
   assert.strictEqual(
     L.filterCompanies(companies, { ...L.defaultConditionPrefs(), ...L.HARUMA_PRESET }).length, 107);
-  assert.strictEqual(meta.dataVersion, "0.32.1");
-  assert.strictEqual(meta.changelog[0].version, "0.32.1");
-  assert.ok(meta.changelog[1].change.includes("第24バッチ"));
-  assert.ok(meta.changelog[1].change.includes("監査条件2件を修正"));
-  assert.ok(meta.changelog[1].change.includes("OGP画像を500社表記へ差し替え"));
+  assert.strictEqual(meta.dataVersion, "0.32.2");
+  assert.strictEqual(meta.changelog[0].version, "0.32.2");
+  assert.ok(meta.changelog[2].change.includes("第24バッチ"));
+  assert.ok(meta.changelog[2].change.includes("監査条件2件を修正"));
+  assert.ok(meta.changelog[2].change.includes("OGP画像を500社表記へ差し替え"));
+  // v0.32.2: 更新履歴は画面に表示しない（changelog自体は履歴として保持）
+  assert.ok(meta.changelog[0].change.includes("更新履歴（changelog）の表示を外した"));
+  const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
+  const appJs = fs.readFileSync(path.join(__dirname, "../js/app.js"), "utf8");
+  const styleCss = fs.readFileSync(path.join(__dirname, "../css/style.css"), "utf8");
+  assert.ok(!indexHtml.includes("changelogBody") && !indexHtml.includes("更新履歴"), "indexに更新履歴表示なし");
+  assert.ok(!appJs.includes("changelogBody") && !appJs.includes("meta.changelog"), "app.jsに更新履歴描画なし");
+  assert.ok(!styleCss.includes(".changelog"), "cssに更新履歴用スタイルなし");
+  assert.ok(indexHtml.includes("v0.32.2") && indexHtml.includes('id="sourceLine"'), "バージョン表記と出典行は維持");
 });
 
 console.log(`\n${passed} tests passed`);

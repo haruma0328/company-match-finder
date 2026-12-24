@@ -1,4 +1,4 @@
-// 単一ファイルプレビュー生成（v0.32.1）
+// 単一ファイルプレビュー生成（v0.32.2）
 // index.html + css/style.css + js/data.js + js/logic.js + js/app.js を1ファイルに束ねる。
 // 保存キーはプレビュー専用接頭辞 company-match-finder-preview: へ隔離し、
 // 本番キー（company-match-finder-profiles-v1 / -prefs-v2）には一切触れない。
