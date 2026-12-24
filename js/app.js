@@ -1,4 +1,4 @@
-// 広域カバー企業情報ツール v0.32.0 画面ロジック（大衆向け化＋軸連動の業種チップ＋本社所在地フィルター＋比べやすさパック＋探しやすさパック＋公開準備パック）
+// 広域カバー企業情報ツール v0.32.1 画面ロジック（大衆向け化＋軸連動の業種チップ＋本社所在地フィルター＋比べやすさパック＋探しやすさパック＋公開準備パック）
 // データは js/data.js（分離）、判定は js/logic.js。このファイルは表示と入力のみ。
 (function () {
   "use strict";
@@ -6,8 +6,13 @@
   var companies = window.COMPANIES;
   var meta = window.COMPANY_DATA_META;
   var qualifications = window.QUALIFICATIONS;
-  var STORAGE_KEY = "company-match-finder-prefs-v2"; // 旧保存キー（v0.16.1以前。移行元として読むだけ）
-  var PROFILE_KEY = "company-match-finder-profiles-v1"; // v0.17.1: プロフィール保存（ブラウザ内のみ・外部送信なし）
+  // 保存キーの接頭辞。通常は本番キー（company-match-finder-*）。
+  // 単一ファイルプレビュー生成時だけ window.COMPANY_MATCH_FINDER_STORAGE_PREFIX で
+  // プレビュー専用接頭辞（company-match-finder-preview:）へ差し替え、本番保存に触れない。
+  var STORAGE_PREFIX = (typeof window.COMPANY_MATCH_FINDER_STORAGE_PREFIX === "string" &&
+    window.COMPANY_MATCH_FINDER_STORAGE_PREFIX) || "company-match-finder-";
+  var STORAGE_KEY = STORAGE_PREFIX + "prefs-v2"; // 旧保存キー（v0.16.1以前。移行元として読むだけ）
+  var PROFILE_KEY = STORAGE_PREFIX + "profiles-v1"; // v0.17.1: プロフィール保存（ブラウザ内のみ・外部送信なし）
 
   var state = {
     mode: "condition", // condition | qualification
@@ -355,14 +360,35 @@
   // ---------- モード切替 ----------
   function setMode(mode) {
     state.mode = mode;
-    $("tabCondition").classList.toggle("active", mode === "condition");
-    $("tabQualification").classList.toggle("active", mode === "qualification");
+    [["tabCondition", "condition"], ["tabQualification", "qualification"]].forEach(function (pair) {
+      var tab = $(pair[0]);
+      var selected = mode === pair[1];
+      tab.classList.toggle("active", selected);
+      tab.setAttribute("aria-selected", selected ? "true" : "false");
+      tab.tabIndex = selected ? 0 : -1; // roving tabindex（タブパターン）
+    });
     $("conditionPanel").hidden = mode !== "condition";
     $("qualificationPanel").hidden = mode !== "qualification";
-    save(); render();
+    var saved = save(); render();
+    return saved;
   }
   $("tabCondition").addEventListener("click", function () { setMode("condition"); });
   $("tabQualification").addEventListener("click", function () { setMode("qualification"); });
+  // タブのキーボード操作: 左右/Home/Endで移動して選択する（WAI-ARIAタブパターン）
+  document.querySelector(".mode-tabs").addEventListener("keydown", function (event) {
+    var tabs = [$("tabCondition"), $("tabQualification")];
+    var i = tabs.indexOf(document.activeElement);
+    if (i === -1) return;
+    var next = null;
+    if (event.key === "ArrowRight") next = tabs[(i + 1) % tabs.length];
+    else if (event.key === "ArrowLeft") next = tabs[(i + tabs.length - 1) % tabs.length];
+    else if (event.key === "Home") next = tabs[0];
+    else if (event.key === "End") next = tabs[tabs.length - 1];
+    if (!next) return;
+    event.preventDefault();
+    setMode(next.id === "tabCondition" ? "condition" : "qualification");
+    next.focus();
+  });
 
   // ---------- 保存・復元（プロフィール単位、ブラウザ内のみ） ----------
   function syncStateToProfile() {
@@ -413,6 +439,32 @@
       state.qualApplyConditions = pr.qualApplyConditions;
     }
   }
+  // 保存失敗（容量超過等）は握り潰さず、画面下部の警告で知らせる（v0.32.1）。
+  // 変更自体は現在の画面のメモリ上には残るが、再読み込み・終了で失われるため明示する。
+  // 警告を閉じた後は、次に保存が成功するまで繰り返し出さない（キーワード入力等で連発しない）。
+  var saveWarningDismissed = false;
+  function showSaveWarning(error) {
+    if (saveWarningDismissed) return;
+    var quota = error && (error.name === "QuotaExceededError" || error.code === 22 ||
+      error.name === "NS_ERROR_DOM_QUOTA_REACHED");
+    $("saveWarningText").textContent = quota
+      ? "保存できませんでした。ブラウザの保存容量が不足している可能性があります。" +
+        "お気に入り・プロフィール・保存した条件などの変更は現在の画面には残っていますが、" +
+        "再読み込みしたり画面を閉じたりすると失われます。" +
+        "不要なプロフィールや保存した条件を削除するか、プロフィールを書き出してからブラウザの保存データを整理してください。"
+      : "ブラウザに保存できませんでした（保存が無効化されている可能性があります）。" +
+        "お気に入り・プロフィール・保存した条件などの変更は現在の画面には残っていますが、" +
+        "再読み込みしたり画面を閉じたりすると失われます。";
+    $("saveWarning").hidden = false;
+  }
+  function hideSaveWarning() {
+    saveWarningDismissed = false;
+    $("saveWarning").hidden = true;
+  }
+  $("saveWarningClose").addEventListener("click", function () {
+    saveWarningDismissed = true;
+    $("saveWarning").hidden = true;
+  });
   function save() {
     syncStateToProfile();
     try {
@@ -421,7 +473,12 @@
         mode: state.mode, qualId: state.qualId, qualApplyConditions: state.qualApplyConditions,
         profiles: state.profiles,
       }));
-    } catch (e) { /* file:// 等で保存できない環境では無視 */ }
+      hideSaveWarning();
+      return true;
+    } catch (e) {
+      showSaveWarning(e);
+      return false;
+    }
   }
   function restore() {
     state.profiles = seedProfiles();
@@ -707,12 +764,14 @@
       return;
     }
     activeProfile().savedConditions = res.list;
-    $("savedConditionName").value = "";
-    $("savedConditionMsg").textContent = res.replaced
-      ? "同名の保存条件「" + name + "」を現在の条件で上書きしました。"
-      : "条件「" + name + "」を現在のプロフィールに保存しました（" + res.list.length +
-        "／" + L.SAVED_CONDITION_LIMIT + "件）。";
-    save(); render();
+    var savedOk = save(); render();
+    if (savedOk) $("savedConditionName").value = "";
+    $("savedConditionMsg").textContent = !savedOk
+      ? "条件「" + name + "」をブラウザに保存できませんでした。画面下部の警告を確認してください。"
+      : res.replaced
+        ? "同名の保存条件「" + name + "」を現在の条件で上書きしました。"
+        : "条件「" + name + "」を現在のプロフィールに保存しました（" + res.list.length +
+          "／" + L.SAVED_CONDITION_LIMIT + "件）。";
   });
   function applySavedCondition(entry) {
     var snap = L.normalizeConditionSnapshot(companies, entry, qualIds());
@@ -940,8 +999,10 @@
       activeProfile().savedConditions = savedConditions().filter(function (e) {
         return e.id !== deleteSavedBtn.dataset.deleteSaved;
       });
-      $("savedConditionMsg").textContent = del ? "保存した条件「" + del.name + "」を削除しました。" : "";
-      save(); render();
+      var deletedSavedOk = save(); render();
+      $("savedConditionMsg").textContent = !deletedSavedOk
+        ? "削除をブラウザに保存できませんでした。画面下部の警告を確認してください。"
+        : del ? "保存した条件「" + del.name + "」を削除しました。" : "";
       return;
     }
     var favBtn = event.target.closest("[data-fav]");
@@ -1029,9 +1090,12 @@
     };
     state.profiles.push(pr);
     applyProfile(pr);
-    $("newProfileName").value = "";
-    $("profileMsg").textContent = "プロフィール「" + name + "」を作成して切り替えました。";
-    syncUI(); renderQualList(); setMode(state.mode);
+    syncUI(); renderQualList();
+    var createdOk = setMode(state.mode);
+    if (createdOk) $("newProfileName").value = "";
+    $("profileMsg").textContent = createdOk
+      ? "プロフィール「" + name + "」を作成して切り替えました。"
+      : "プロフィール「" + name + "」をブラウザに保存できませんでした。画面下部の警告を確認してください。";
   });
 
   // ---------- 画面移動（ハッシュルーティング） ----------
@@ -1103,10 +1167,13 @@
       pr.qualStatus = Object.assign(defaultQualStatus("custom"), pr.qualStatus);
       state.profiles.push(pr);
       applyProfile(pr);
-      syncUI(); renderQualList(); setMode(state.mode);
-      $("profileIoMsg").textContent = res.renamed
-        ? "同名のプロフィールがあったため、上書きせず「" + pr.name + "」として追加して切り替えました。"
-        : "プロフィール「" + pr.name + "」を読み込んで切り替えました。";
+      syncUI(); renderQualList();
+      var importedOk = setMode(state.mode);
+      $("profileIoMsg").textContent = !importedOk
+        ? "プロフィール「" + pr.name + "」を読み込みましたが、ブラウザに保存できませんでした。画面下部の警告を確認してください。"
+        : res.renamed
+          ? "同名のプロフィールがあったため、上書きせず「" + pr.name + "」として追加して切り替えました。"
+          : "プロフィール「" + pr.name + "」を読み込んで切り替えました。";
     };
     reader.onerror = function () {
       $("profileIoMsg").textContent = "ファイルを読み込めませんでした。既存のプロフィールは変更していません。";

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>条件・資格マッチ企業検索｜広域カバー企業情報ツール v0.32.0</title>
+<title>条件・資格マッチ企業検索｜広域カバー企業情報ツール v0.32.1</title>
 <meta name="description" content="平均年収450万円以上の企業500社を収録し、希望条件と保有資格・スキルから知らない企業を発掘できる検索ツール。平均年収は全社員平均で、出典・確認日・未確認項目を明示します。合否・適性は断定しません。">
 <meta name="theme-color" content="#0e7c86">
 <link rel="canonical" href="https://haruma0328.github.io/company-match-finder/">
@@ -23,13 +23,14 @@
   <div class="header-top">
     <div class="header-title">
       <h1>条件・資格マッチ企業検索</h1>
-      <p class="subtitle">浅い情報を広く持ち、希望条件と保有資格・スキルから「行けそうな企業」を発掘するツール（v0.32.0）</p>
+      <p class="subtitle">浅い情報を広く持ち、希望条件と保有資格・スキルから「行けそうな企業」を発掘するツール（v0.32.1）</p>
     </div>
-    <a class="profile-button" href="#view/profile" data-nav="profile" aria-label="プロフィールの切り替え・作成">
+    <a class="profile-button" href="#view/profile" data-nav="profile">
       <span class="profile-avatar" id="activeProfileInitial" aria-hidden="true">標</span>
       <span class="profile-button-text">
         <span class="profile-button-label">プロフィール</span>
         <strong id="activeProfileName">標準（大衆向け）</strong>
+        <span class="visually-hidden">（プロフィールの切り替え・作成）</span>
       </span>
     </a>
   </div>
@@ -41,6 +42,10 @@
     <a href="#view/favorites" data-nav="favorites">お気に入り <span id="navFavCount" class="nav-badge" hidden></span></a>
   </nav>
   <p class="notice" id="dataNotice"></p>
+  <div id="saveWarning" class="save-warning" role="alert" hidden>
+    <span id="saveWarningText"></span>
+    <button type="button" id="saveWarningClose" class="save-warning-close">閉じる</button>
+  </div>
 </header>
 
 <!-- トップ -->
@@ -91,12 +96,12 @@
       <p id="savedConditionMsg" class="hint" aria-live="polite"></p>
     </section>
 
-    <div class="mode-tabs" role="tablist">
-      <button type="button" id="tabCondition" class="tab active">条件で探す</button>
-      <button type="button" id="tabQualification" class="tab">資格・スキルから探す</button>
+    <div class="mode-tabs" role="tablist" aria-label="探し方">
+      <button type="button" id="tabCondition" class="tab active" role="tab" aria-selected="true" aria-controls="conditionPanel" tabindex="0">条件で探す</button>
+      <button type="button" id="tabQualification" class="tab" role="tab" aria-selected="false" aria-controls="qualificationPanel" tabindex="-1">資格・スキルから探す</button>
     </div>
 
-    <section id="conditionPanel">
+    <section id="conditionPanel" role="tabpanel" aria-labelledby="tabCondition" tabindex="0">
       <div id="presetBox" hidden>
         <button type="button" id="presetBtn" class="preset-btn">はるまプロフィールの条件を適用</button>
         <p class="hint">はるま専用の希望条件（本命職種軸／転勤・海外駐在は控えめ／英語基準なし確認済みを優先。本社所在地の条件は含みません）を、はるまプロフィールに適用します。このボタンははるまプロフィール使用中だけ表示され、標準プロフィールは上書きされません。</p>
@@ -203,7 +208,7 @@
       <button type="button" id="resetBtn" class="ghost-btn">条件をリセット</button>
     </section>
 
-    <section id="qualificationPanel" hidden>
+    <section id="qualificationPanel" role="tabpanel" aria-labelledby="tabQualification" tabindex="0" hidden>
       <p class="hint">資格・スキルを選ぶと、活きそうな企業とその根拠を表示します。公式の応募要件ではなく、検証資料の記述と事業特性からの推定です。資格の状態は「未保有／未指定」から始まり、同じ資格ボタンを押すたびに「未保有／未指定→保有→取得予定」と切り替わります。</p>
       <div id="qualList" class="qual-list"></div>
 
@@ -235,7 +240,7 @@
       <p id="resultsSummary" class="summary"></p>
       <p><a href="#view/filter">← 条件フィルターに戻る</a></p>
     </div>
-    <div class="export-bar keyword-bar" aria-label="キーワード検索">
+    <div class="export-bar keyword-bar" role="group" aria-label="キーワード検索">
       <div class="keyword-bar-main">
         <strong>キーワード検索</strong>
         <span class="export-status">企業名・業種・職種軸・本社所在地・概要で部分一致（他の条件とAND）。資格モードでは「フィルタも併せて適用する」がONのときに効きます。</span>
@@ -245,7 +250,7 @@
         <button type="button" id="clearKeywordBtn" class="ghost-btn export-btn">検索語を消す</button>
       </div>
     </div>
-    <div class="export-bar compare-bar" aria-label="横並び比較">
+    <div class="export-bar compare-bar" role="group" aria-label="横並び比較">
       <div>
         <strong>横並び比較</strong>
         <span class="export-status compare-status">カードの「比較に追加」で2〜3社選ぶと、横並びで見比べられます。</span>
@@ -255,7 +260,7 @@
         <a class="primary-link compare-link" href="#view/compare">比較画面へ</a>
       </div>
     </div>
-    <div class="export-bar" aria-label="個人用ツールへの書き出し">
+    <div class="export-bar" role="group" aria-label="個人用ツールへの書き出し">
       <div>
         <strong>個人用ツールへ送る</strong>
         <span id="exportStatus" class="export-status">カードで企業を選ぶか、未選択のまま表示中すべてを書き出せます。</span>
@@ -292,7 +297,7 @@
 <main class="page" id="view-favorites" data-view="favorites" hidden>
   <h2 class="page-title">お気に入り</h2>
   <p class="summary" id="favoritesSummary"></p>
-  <div class="export-bar compare-bar" aria-label="横並び比較">
+  <div class="export-bar compare-bar" role="group" aria-label="横並び比較">
     <div>
       <strong>横並び比較</strong>
       <span class="export-status compare-status">カードの「比較に追加」で2〜3社選ぶと、横並びで見比べられます。</span>
@@ -302,7 +307,7 @@
       <a class="primary-link compare-link" href="#view/compare">比較画面へ</a>
     </div>
   </div>
-  <div class="export-bar" aria-label="お気に入りの書き出し">
+  <div class="export-bar" role="group" aria-label="お気に入りの書き出し">
     <div>
       <strong>お気に入りを個人用ツールへ送る</strong>
       <span class="export-status">現在のプロフィールのお気に入りだけを連携JSONで書き出します。</span>
