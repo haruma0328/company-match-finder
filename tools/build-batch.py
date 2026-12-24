@@ -9,7 +9,7 @@ EDINET母集団プール（.pool/、tools/edinet-pool.py が構築したキャ�
 使い方（リポジトリルートで実行）:
   python3 tools/build-batch.py select   # 選定＋gBizINFO公式URL取得＋レコード生成＋原文照合
                                         #   → .pool/batch-records.json / .pool/batch-verification.json
-  python3 tools/build-batch.py apply    # js/data.js へ追加し v0.34.0 へ（changelog先頭追加）
+  python3 tools/build-batch.py apply    # js/data.js へ追加し v0.35.0 へ（changelog先頭追加）
 
 選定ゲート（全て満たすこと）:
   - 平均年間給与（提出会社単体）が450万円以上（円値で判定。プールの判定済み値）
@@ -18,8 +18,12 @@ EDINET母集団プール（.pool/、tools/edinet-pool.py が構築したキャ�
   - 既収録と重複なし（プールの recorded 照合が null、かつ正規化名称が既収録と不一致）
   - listedExchange 判明・PRO Market除外（excludedProMarket が false）
   - 本店（hqPrefCity）解析済み
-  - gBizINFOで公式URL（https）が取得できること（取得できない会社は投入せず予備へ回す。
-    現行スキーマが officialUrl の https を必須とするため）
+  - 公式URL（https）が取得できること（取得できない会社は投入せず予備へ回す。
+    現行スキーマが officialUrl の https を必須とするため）。原則はgBizINFOの
+    company_url。gBizINFOに掲載がない／httpのみの会社は、公式サイトを個別に
+    開いて会社名・事業内容の一致とhttps到達を確認できた場合に限り
+    URL_OVERRIDES で補う（推測でURLを作らない）
+  - 上場廃止予定が公表されている会社は EXCLUDED で除外する
 
 選定順序（決定論的）: 帯域ごとに、業種と本社都道府県の偏りを避ける貪欲法で
 全クリーン層に順位を付ける（既選定の業種数×2＋都道府県数が最小の会社を、
@@ -115,6 +119,79 @@ AXIS_OVERRIDES = {
     # 大手企業・官公庁向けWebサイト構築／CMS導入・伴走支援が中心の
     # 法人向けソリューション提供型（公式会社概要の事業内容で確認）
     "4444": ["法人営業・ソリューション営業"],  # インフォネットグループ
+    # --- 第2回バッチ（2026-12-24、公式サイトの事業内容で確認） ---
+    # プロジェクトマネジメント実行支援（PMO）を主事業とするマネジメント
+    # 専門会社で、公式サイトでも「コンサルタントが活躍」と明記。
+    # サービス業→小売・サービスの機械割当は実態と異なる
+    "7033": ["コンサル"],  # マネジメントソリューションズ
+    # VTuberプロダクション「ホロライブ」運営・IP事業が主事業。
+    # 情報・通信業→ITコンサル・上流SIerの機械割当は実態と異なる。
+    # メディア・エンタテインメントの東宝（小売・サービス軸）前例に合わせる
+    "5253": ["小売・サービス"],  # カバー
+    # アーティストマネジメント・放送（KNTV）等が主事業でITサービスではない。
+    # 情報・通信業→ITコンサル・上流SIerの機械割当は実態と異なる
+    "4772": ["小売・サービス"],  # SM ENTERTAINMENT JAPAN
+    # 法人向け通信サービス・DX/GX支援が主事業。通信3社（KDDI法人部門・
+    # NTTドコモ法人部門・ソフトバンク）の法人営業軸前例に合わせる
+    "9445": ["法人営業・ソリューション営業"],  # フォーバルテレコム
+    # 店舗・商業施設の商空間デザイン・企画設計・施工が主事業（公式サイト）。
+    # サービス業→小売・サービスの機械割当は実態と異なる
+    "9612": ["建設・不動産"],  # ラックランド
+}
+
+# 公式URLの個別上書き（証券コード → 公式URL）: gBizINFOに company_url の
+# 掲載がない（missing）／httpのみでhttps版を確認できない（http-only）会社に
+# ついて、2026-12-24に公式サイトを個別に開き、会社名・事業内容の一致と
+# https到達を確認できたものだけを登録する（URLは検索で特定し、推測で作らない。
+# 確認方法の詳細は tools/BATCH_PIPELINE.md「公式URLの個別上書き」）。
+# gBizINFOでhttps URLが取得できた会社には使わない（gBizINFOを優先する）。
+URL_OVERRIDES = {
+    # 450〜700万円帯・gBizINFO missing（17社）
+    "2585": "https://www.ld-company.com/",  # ライフドリンク カンパニー
+    "274A": "https://gardengroup.co.jp/",  # ガーデン
+    "5918": "https://www.takigami.co.jp/",  # 瀧上工業
+    "8228": "https://www.maruichi.com/",  # マルイチ産商
+    "9729": "https://www.tokai-corp.com/",  # トーカイ
+    "4772": "https://smej.co.jp/",  # SM ENTERTAINMENT JAPAN
+    "6224": "https://corp.jrcnet.co.jp/",  # JRC（コーポレートサイト）
+    "5122": "https://www.okamoto-inc.jp/",  # オカモト
+    "5541": "https://www.pacific-metals.co.jp/",  # 大平洋金属
+    "4624": "https://www.isamu.co.jp/",  # イサム塗料
+    "7715": "https://www.naganokeiki.co.jp/",  # 長野計器
+    "5253": "https://cover-corp.com/",  # カバー
+    "9158": "https://www.cuc-jpn.com/",  # シーユーシー
+    "5900": "https://www.daiken.ne.jp/",  # ダイケン（建築金物。旧大建工業とは無関係）
+    "6262": "https://www.pegasus.co.jp/ja/",  # PEGASUS
+    "7608": "https://www.sk-japan.co.jp/",  # エスケイジャパン（大阪。福岡の同名家電メーカーとは無関係）
+    "9445": "https://www.forvaltel.co.jp/",  # フォーバルテレコム
+    # 700万円以上帯・gBizINFO missing（9社）
+    "1787": "https://www.nakabohtec.co.jp/",  # ナカボーテック
+    "3708": "https://www.tt-paper.co.jp/",  # 特種東海製紙
+    "4118": "https://www.kaneka.co.jp/",  # カネカ
+    "6272": "https://www.rheon.com/",  # レオン自動機
+    "2109": "https://www.msdm-hd.com/jp/",  # DM三井製糖
+    "3467": "https://about.agr-urban.co.jp/",  # アグレ都市デザイン
+    "7033": "https://www.msols.com/",  # マネジメントソリューションズ
+    "2117": "https://www.wellneo-sugar.co.jp/",  # ウェルネオシュガー
+    "9960": "https://www.totech.co.jp/",  # 東テク
+    # 700万円以上帯・gBizINFO http-only（5社。https公式サイトを個別確認）
+    "5232": "https://www.soc.co.jp/",  # 住友大阪セメント
+    "6845": "https://www.azbil.com/jp/",  # アズビル（gBizINFOは http://jp.azbil.com）
+    "6361": "https://www.ebara.co.jp/",  # 荏原製作所
+    "6952": "https://www.casio.co.jp/",  # カシオ計算機（gBizINFOは http://casio.jp）
+    "9074": "https://www.jot.co.jp/",  # 日本石油輸送
+    # 700万円以上帯・未試行だったがgBizINFO missingだった3社（帯域バランスの
+    # ため追加で個別確認。決算短信・公式プレスリリース記載のURLから特定）
+    "7466": "https://www.spk.co.jp/",  # SPK
+    "9173": "https://www.tokaikisen.co.jp/",  # 東海汽船
+    "4004": "https://www.resonac.com/jp/",  # レゾナック・ホールディングス
+}
+
+# 選定除外（証券コード → 理由）: ゲートを満たしても投入しない会社。
+EXCLUDED = {
+    # JPX公式発表（2026/11/27上場廃止決定、上場廃止日2026/12/29）。
+    # 上場廃止予定公表企業は過去バッチでも除外してきた
+    "3276": "上場廃止予定（2026-12-29予定）のため除外",  # JPMC
 }
 GBIZ_CAUTION = "gBizINFO掲載情報は更新日が古い場合があり、現在の事業内容と異なる可能性があります。"
 
@@ -178,6 +255,8 @@ def clean_candidates():
     ids, names = load_existing()
     out = []
     for c in pool:
+        if c["secCode"] in EXCLUDED:
+            continue
         if c["judgement"] != "450万円以上":
             continue
         if c["needsReview"] or c["recorded"] or c["excludedProMarket"]:
@@ -371,7 +450,7 @@ def salary_note(company, ext):
     return "".join(parts)
 
 
-def make_record(company, ext, gbiz, official_url):
+def make_record(company, ext, gbiz, official_url, url_source="gbizinfo"):
     listed = normalize_listed(company["listedExchange"])
     hq = company["hqPrefCity"]
     summary = (gbiz.get("businessSummary") or "").strip()
@@ -382,6 +461,15 @@ def make_record(company, ext, gbiz, official_url):
         note = (first + "（事業概要はgBizINFO掲載情報に基づく要約。" + GBIZ_CAUTION
                 + "EDINET業種「" + company["industry"]
                 + "」による機械分類で、事業内容の精査は未実施）")
+        if url_source == "override":
+            note += ("公式URLはgBizINFO掲載情報ではhttpsで確認できなかったため、"
+                     "公式サイトを個別に確認して採用しています。")
+    elif url_source == "override":
+        note = (f"EDINET業種「{company['industry']}」の上場企業（{listed}、本社{hq}）。"
+                "完全網羅工程の機械生成バッチで追加し、事業内容の精査は未実施"
+                "（業種・職種軸はEDINET業種からの機械割当）。"
+                "公式URLはgBizINFO掲載情報ではhttpsで確認できなかったため、"
+                "公式サイトを個別に確認して採用しています。")
     else:
         note = (f"EDINET業種「{company['industry']}」の上場企業（{listed}、本社{hq}）。"
                 "完全網羅工程の機械生成バッチで追加し、事業内容の精査は未実施"
@@ -468,23 +556,32 @@ def cmd_select():
         tried.add(company["secCode"])
         gbiz = gbiz_lookup(company, cache)
         url, url_status = https_url(gbiz.get("companyUrl"))
+        url_source = "gbizinfo"
+        if not url and company["secCode"] in URL_OVERRIDES:
+            # gBizINFOでhttps URLを確認できない会社は、公式サイトを個別に
+            # 開いて確認済みのURL_OVERRIDESで補う（根拠はBATCH_PIPELINE.md）
+            url = URL_OVERRIDES[company["secCode"]]
+            url_status = f"override-after-{url_status}"
+            url_source = "override"
         attempts.append({
             "band": band, "rank": rank, "secCode": company["secCode"],
             "name": company["name"], "salary": company["avgSalaryManYen"],
             "gbizMatch": gbiz.get("match"), "companyUrl": gbiz.get("companyUrl"),
-            "urlStatus": url_status, "adopted": bool(url),
+            "urlStatus": url_status, "urlSource": url_source if url else None,
+            "adopted": bool(url),
         })
         print(f"[{band} #{rank}] {company['secCode']} {company['name']} "
               f"{company['avgSalaryManYen']}万円 url={url_status}")
         if not url:
             return False
         ext = ext_by_doc[company["latestDoc"]["docID"]]
-        record = make_record(company, ext, gbiz, url)
+        record = make_record(company, ext, gbiz, url, url_source)
         checks = verify(company, ext, record)
         selected.append({
             "band": band, "rank": rank, "secCode": company["secCode"],
             "edinetCode": company["edinetCode"], "docID": company["latestDoc"]["docID"],
             "industry33": company["industry"], "record": record, "checks": checks,
+            "urlSource": url_source,
             "gbiz": {"corporateNumber": gbiz.get("corporateNumber"),
                      "updateDate": gbiz.get("updateDate"),
                      "hasBusinessSummary": bool(gbiz.get("businessSummary"))},
@@ -550,8 +647,8 @@ def cmd_apply():
     dup = [s["record"]["id"] for s in selected if s["record"]["id"] in ids]
     if dup:
         raise SystemExit(f"既収録idと衝突: {dup}")
-    if '"dataVersion": "0.33.0"' not in text:
-        raise SystemExit("dataVersion 0.33.0 が見つからない（適用済みか想定外の状態）")
+    if '"dataVersion": "0.34.0"' not in text:
+        raise SystemExit("dataVersion 0.34.0 が見つからない（適用済みか想定外の状態）")
 
     # 帯域順（450〜700帯→700万円以上帯、各帯域は選定順位順）で末尾へ追加
     ordered = sorted(selected, key=lambda s: (0 if s["band"] == "450-700" else 1, s["rank"]))
@@ -566,52 +663,62 @@ def cmd_apply():
     names_high = "、".join(s["record"]["name"] for s in ordered if s["band"] == "700+")
     n_low = sum(1 for s in ordered if s["band"] == "450-700")
     n_high = sum(1 for s in ordered if s["band"] == "700+")
+    n_override = sum(1 for s in ordered if s.get("urlSource") == "override")
+    axis_overridden = [s for s in ordered if s["secCode"] in AXIS_OVERRIDES]
+    axis_text = "、".join(
+        f"{s['record']['name']}→{'・'.join(AXIS_OVERRIDES[s['secCode']])}"
+        for s in axis_overridden)
     changelog = {
         "date": CHECKED_AT,
-        "version": "0.34.0",
+        "version": "0.35.0",
         "change": (
-            "完全網羅工程の初回50社バッチとして、EDINET母集団プール（tools/edinet-pool.py の"
+            "完全網羅工程の第2回50社バッチとして、EDINET母集団プール（tools/edinet-pool.py の"
             "キャッシュのみ使用し、EDINET APIへの新規リクエストはなし）から機械生成で50社を"
-            "追加し、収録500社→550社にした（tools/build-batch.py）。選定ゲートは平均年間給与"
+            "追加し、収録550社→600社にした（tools/build-batch.py）。選定ゲートは平均年間給与"
             "（提出会社単体）450万円以上・needsReviewなし（単体100人未満・最大人員会社注記・"
             "本店解析失敗・上場取引所不明・境界±10万円・PRO Market言及等なし）・既収録と重複なし・"
             "上場取引所判明・本店解析済みで、帯域バランスは450〜700万円帯25社／700万円以上25社を"
-            "目安に業種・本社都道府県の偏りを避ける決定論的選定（公式URLがgBizINFOで取得できない"
-            "会社は順位順に予備で補った。700万円以上帯は現時点のクリーン層で公式URL取得可能な"
-            f"会社が{n_high}社にとどまったため、不足分は品質ゲートを緩めず450〜700万円帯の予備で補い、"
+            "目安に業種・本社都道府県の偏りを避ける決定論的選定（公式URLが取得できない会社は"
+            "順位順に予備で補った。700万円以上帯は現時点のクリーン層自体が20社しかないため、"
+            "不足分は品質ゲートを緩めず450〜700万円帯の予備で補い、"
             f"最終帯域は450〜700万円帯{n_low}社／700万円以上{n_high}社）。"
+            "上場廃止予定（2026-12-29予定）が公表されているJPMCはゲートを満たしても除外した。"
             f"450〜700万円帯{n_low}社は" + names_low + f"。700万円以上{n_high}社は"
             + names_high + "。全50社は抽出証跡（原文CSV由来値・注記断片）と記録値（給与・人数・"
             "平均年齢・本社・上場区分・出典URL・決算期）の機械照合を全件通過した。業種はEDINET"
             "コードリスト33業種を「化学（EDINET業種）」形式で表示し、職種軸は決定的マッピング表"
             "（tools/BATCH_PIPELINE.md）で機械割当した（コンサル／SaaS／総合商社の3軸はEDINET業種"
-            "だけでは判定できないため原則機械割当なし。ただし監査指摘を受け、ネクソン→メーカー、ヌーラボ・GMOインターネットグループ→SaaS、インフォネットグループ→法人営業・ソリューション営業の4社は事業実態に合わせて個別上書きした。理由はtools/BATCH_PIPELINE.md）。概要（note）はgBizINFOの事業概要がある会社は"
+            "だけでは判定できないため原則機械割当なし。ただし機械割当が事業実態と明らかに異なる"
+            f"{len(axis_overridden)}社（{axis_text}）は公式サイトの事業内容を確認して個別上書きした。"
+            "理由はtools/BATCH_PIPELINE.md）。概要（note）はgBizINFOの事業概要がある会社は"
             "出典明記の要約、ない会社は業種・本社・上場区分からの定型文で、事業内容の精査は未実施と"
-            "明記した。gBizINFO掲載情報は更新日が古い場合があり現在の事業内容と異なる可能性がある旨を"
-            "全50社のnoteに明記した。職種軸フィルター欄にも、機械生成バッチ分はEDINET業種からの粗い割当で"
-            "事業実態と異なる場合がある旨を表示した。公式URLはgBizINFOのcompany_url（httpsのみ採用）。"
+            "明記した。gBizINFO掲載情報は更新日が古い場合があり現在の事業内容と異なる可能性がある旨は、"
+            "gBizINFOの事業概要を使った会社のnoteに明記した。公式URLは原則gBizINFOのcompany_url"
+            f"（httpsのみ採用）だが、gBizINFOに掲載がない／httpのみの{n_override}社は公式サイトを"
+            "個別に開いて会社名・事業内容の一致とhttps到達を確認したうえで採用し、その旨を各社の"
+            "noteに明記した（URL_OVERRIDES、tools/BATCH_PIPELINE.md）。"
             "追加分はランク・スコア・"
             "資格リンクなしの未評価で、勤務地・配属／転勤・海外駐在／残業／英語要件／裁量・成長環境／"
-            "29卒要項は未確認明示。既存500社のデータ・B→A書き出し形式は変更なし。"
+            "29卒要項は未確認明示。既存550社のデータ・B→A書き出し形式は変更なし。"
         ),
-        "source": "はるまの承認（2026-12-24、完全網羅工程・50社バッチ・編集項目は機械化で広さ優先）。"
+        "source": "はるまの指示（2026-12-24、週次バッチを待たず進められる分を進める）。"
                   "企業データの出典は各社 sourceUrls（EDINET原文PDF直リンク＋公式URL、確認日2026-12-24）",
     }
-    text = text.replace('"tool": "company-match-finder v0.33.0"',
-                        '"tool": "company-match-finder v0.34.0"')
-    text = text.replace('"dataVersion": "0.33.0"', '"dataVersion": "0.34.0"')
+    text = text.replace('"tool": "company-match-finder v0.34.0"',
+                        '"tool": "company-match-finder v0.35.0"')
+    text = text.replace('"dataVersion": "0.34.0"', '"dataVersion": "0.35.0"')
     text = text.replace(
-        "v0.32.1維持更新で6社の数値・予定表記を公式出典で再確認（確認日2026-12-24）",
-        "v0.32.1維持更新で6社の数値・予定表記を公式出典で再確認（確認日2026-12-24）。"
-        "v0.34.0完全網羅工程の初回50社バッチはEDINET原文CSV由来値を機械生成・機械照合"
-        "（確認日2026-12-24、公式URLはgBizINFO）")
+        "（確認日2026-12-24、公式URLはgBizINFO）",
+        "（確認日2026-12-24、公式URLはgBizINFO）。"
+        "v0.35.0完全網羅工程の第2回50社バッチもEDINET原文CSV由来値を機械生成・機械照合"
+        "（確認日2026-12-24、公式URLはgBizINFO＋個別確認した公式サイト）")
     cl_anchor = '"changelog": [\n'
     if text.count(cl_anchor) != 1:
         raise SystemExit("changelog アンカーが一意でない")
     text = text.replace(cl_anchor, cl_anchor
                         + json.dumps(changelog, ensure_ascii=False, indent=1) + ",\n")
     path.write_text(text, encoding="utf-8")
-    print(f"applied {len(ordered)} records -> js/data.js (v0.34.0)")
+    print(f"applied {len(ordered)} records -> js/data.js (v0.35.0)")
 
 
 if __name__ == "__main__":

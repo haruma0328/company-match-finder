@@ -17,15 +17,21 @@
 //   ネストしたオブジェクトで追加すると既存表示を壊さない。表示追加は js/app.js のカード描画に1ブロック足す。
 // - 更新のたびに COMPANY_DATA_META.dataVersion を上げ、changelog に {date, version, change, source} を追記する（履歴として保持し、画面には表示しない。2026-12-24はるま指示）。
 window.COMPANY_DATA_META = {
- "source": "既存28社は企業リスト検証と再編（確認日2026-12-20）を基礎に、出典URL・本社・上場区分・公式URLを公式情報で整備（確認日2026-12-21）。パイロット追加分は各社公式情報（第1〜第11バッチ確認日2026-12-21、第12〜第15バッチ確認日2026-12-22、第16〜第24バッチ確認日2026-12-23）。v0.32.1維持更新で6社の数値・予定表記を公式出典で再確認（確認日2026-12-24）。v0.34.0完全網羅工程の初回50社バッチはEDINET原文CSV由来値を機械生成・機械照合（確認日2026-12-24、公式URLはgBizINFO）",
+ "source": "既存28社は企業リスト検証と再編（確認日2026-12-20）を基礎に、出典URL・本社・上場区分・公式URLを公式情報で整備（確認日2026-12-21）。パイロット追加分は各社公式情報（第1〜第11バッチ確認日2026-12-21、第12〜第15バッチ確認日2026-12-22、第16〜第24バッチ確認日2026-12-23）。v0.32.1維持更新で6社の数値・予定表記を公式出典で再確認（確認日2026-12-24）。v0.34.0完全網羅工程の初回50社バッチはEDINET原文CSV由来値を機械生成・機械照合（確認日2026-12-24、公式URLはgBizINFO）。v0.35.0完全網羅工程の第2回50社バッチもEDINET原文CSV由来値を機械生成・機械照合（確認日2026-12-24、公式URLはgBizINFO＋個別確認した公式サイト）",
  "sourcePath": "~/workspace/goals/goal-3/files/02_企業リスト検証と再編.md",
  "confirmedAt": "2026-12-20",
  "notice29": "29卒（2029年4月入社）募集要項は2026年12月時点で大半が未公表。応募可否・英語要件・勤務地コースは原則未確認で、要項公表時に再確認が必要。",
- "tool": "company-match-finder v0.34.0",
+ "tool": "company-match-finder v0.35.0",
  "dataUpdatedAt": "2026-12-24",
  "updatePolicy": "ツール自体はインターネット取得しない。データ更新時は公開情報（公式採用ページ・有報・IR等）を調査し、このデータファイル（js/data.js）だけを更新する。出典URL・確認日を記録し、changelogに追記する。",
- "dataVersion": "0.34.0",
+ "dataVersion": "0.35.0",
  "changelog": [
+{
+ "date": "2026-12-24",
+ "version": "0.35.0",
+ "change": "完全網羅工程の第2回50社バッチとして、EDINET母集団プール（tools/edinet-pool.py のキャッシュのみ使用し、EDINET APIへの新規リクエストはなし）から機械生成で50社を追加し、収録550社→600社にした（tools/build-batch.py）。選定ゲートは平均年間給与（提出会社単体）450万円以上・needsReviewなし（単体100人未満・最大人員会社注記・本店解析失敗・上場取引所不明・境界±10万円・PRO Market言及等なし）・既収録と重複なし・上場取引所判明・本店解析済みで、帯域バランスは450〜700万円帯25社／700万円以上25社を目安に業種・本社都道府県の偏りを避ける決定論的選定（公式URLが取得できない会社は順位順に予備で補った。700万円以上帯は現時点のクリーン層自体が20社しかないため、不足分は品質ゲートを緩めず450〜700万円帯の予備で補い、最終帯域は450〜700万円帯30社／700万円以上20社）。上場廃止予定（2026-12-29予定）が公表されているJPMCはゲートを満たしても除外した。450〜700万円帯30社はライフドリンク カンパニー、ガーデン、瀧上工業、タツモ、シライ電子工業、南海プライウッド、マルイチ産商、伏木海陸運送、トーカイ、SM ENTERTAINMENT JAPAN、オカモト、カネソウ、JRC、市光工業、大平洋金属、長野計器、イサム塗料、近畿車輛、カバー、ホクシン、シーユーシー、ダイケン、PEGASUS、アルプスアルパイン、エスケイジャパン、平賀、ラックランド、日本フェンオール、ウェッズ、JUKI。700万円以上20社はナカボーテック、特種東海製紙、カネカ、レオン自動機、丸全昭和運輸、DM三井製糖、SPK、大本組、アグレ都市デザイン、テルモ、住友大阪セメント、アズビル、マネジメントソリューションズ、東海汽船、ウェルネオシュガー、レゾナック・ホールディングス、荏原製作所、カシオ計算機、日本石油輸送、東テク。全50社は抽出証跡（原文CSV由来値・注記断片）と記録値（給与・人数・平均年齢・本社・上場区分・出典URL・決算期）の機械照合を全件通過した。業種はEDINETコードリスト33業種を「化学（EDINET業種）」形式で表示し、職種軸は決定的マッピング表（tools/BATCH_PIPELINE.md）で機械割当した（コンサル／SaaS／総合商社の3軸はEDINET業種だけでは判定できないため原則機械割当なし。ただし機械割当が事業実態と明らかに異なる4社（SM ENTERTAINMENT JAPAN→小売・サービス、カバー→小売・サービス、ラックランド→建設・不動産、マネジメントソリューションズ→コンサル）は公式サイトの事業内容を確認して個別上書きした。理由はtools/BATCH_PIPELINE.md）。概要（note）はgBizINFOの事業概要がある会社は出典明記の要約、ない会社は業種・本社・上場区分からの定型文で、事業内容の精査は未実施と明記した。gBizINFO掲載情報は更新日が古い場合があり現在の事業内容と異なる可能性がある旨は、gBizINFOの事業概要を使った会社のnoteに明記した。公式URLは原則gBizINFOのcompany_url（httpsのみ採用）だが、gBizINFOに掲載がない／httpのみの33社は公式サイトを個別に開いて会社名・事業内容の一致とhttps到達を確認したうえで採用し、その旨を各社のnoteに明記した（URL_OVERRIDES、tools/BATCH_PIPELINE.md）。追加分はランク・スコア・資格リンクなしの未評価で、勤務地・配属／転勤・海外駐在／残業／英語要件／裁量・成長環境／29卒要項は未確認明示。既存550社のデータ・B→A書き出し形式は変更なし。",
+ "source": "はるまの指示（2026-12-24、週次バッチを待たず進められる分を進める）。企業データの出典は各社 sourceUrls（EDINET原文PDF直リンク＋公式URL、確認日2026-12-24）"
+},
 {
  "date": "2026-12-24",
  "version": "0.34.0",
@@ -30493,6 +30499,2756 @@ window.COMPANIES = [
  "sourceUrls": [
   "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YDS7.pdf",
   "https://www.toyokanetsu.co.jp/"
+ ],
+ "checkedAt": "2026-12-24"
+},
+{
+ "id": "sec-2585",
+ "name": "ライフドリンク カンパニー",
+ "industry": "食料品（EDINET業種）",
+ "rank": null,
+ "salary": 509.4,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体593名（平均年齢38.4歳、平均勤続5.6年、原文5,093,803円＝509.4万円）。算出対象注記（原文）: ２．平均年間給与は、賞与、確定拠出年金の掛金及び基準外賃金を含んで算出しております。完全網羅工程の機械生成バッチ（EDINET原文CSV由来値を機械照合済み、確認日2026-12-24）。",
+ "overtime": null,
+ "overtimeNote": "未確認（完全網羅工程の機械生成バッチのため未調査）",
+ "locationLabel": "本社：大阪府大阪市（有価証券報告書の本店所在地に基づく。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "EDINET業種「食料品」の上場企業（東証プライム、本社大阪府大阪市）。完全網羅工程の機械生成バッチで追加し、事業内容の精査は未実施（業種・職種軸はEDINET業種からの機械割当）。公式URLはgBizINFO掲載情報ではhttpsで確認できなかったため、公式サイトを個別に確認して採用しています。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "メーカー"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "大阪府大阪市",
+ "listed": "東証プライム",
+ "officialUrl": "https://www.ld-company.com/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YIP0.pdf",
+  "https://www.ld-company.com/"
+ ],
+ "checkedAt": "2026-12-24"
+},
+{
+ "id": "sec-274a",
+ "name": "ガーデン",
+ "industry": "小売業（EDINET業種）",
+ "rank": null,
+ "salary": 548.1,
+ "salaryNote": "2026年2月期有価証券報告書・提出会社単体289名（平均年齢38.0歳、平均勤続5.3年、原文5,481,159円＝548.1万円）。算出対象注記（原文）: ２．平均年間給与は、賞与及び基準外賃金を含んでおります。完全網羅工程の機械生成バッチ（EDINET原文CSV由来値を機械照合済み、確認日2026-12-24）。",
+ "overtime": null,
+ "overtimeNote": "未確認（完全網羅工程の機械生成バッチのため未調査）",
+ "locationLabel": "本社：東京都新宿区（有価証券報告書の本店所在地に基づく。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "事業運営会社の経営管理、経営指導業務（事業概要はgBizINFO掲載情報に基づく要約。gBizINFO掲載情報は更新日が古い場合があり、現在の事業内容と異なる可能性があります。EDINET業種「小売業」による機械分類で、事業内容の精査は未実施）公式URLはgBizINFO掲載情報ではhttpsで確認できなかったため、公式サイトを個別に確認して採用しています。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "小売・サービス"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "東京都新宿区",
+ "listed": "東証スタンダード",
+ "officialUrl": "https://gardengroup.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100Y6WH.pdf",
+  "https://gardengroup.co.jp/"
+ ],
+ "checkedAt": "2026-12-24"
+},
+{
+ "id": "sec-5918",
+ "name": "瀧上工業",
+ "industry": "金属製品（EDINET業種）",
+ "rank": null,
+ "salary": 654.1,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体312名（平均年齢46.2歳、平均勤続15.2年、原文6,541,204円＝654.1万円）。算出対象注記（原文）: ２．平均年間給与は、賞与及び基準外賃金を含んでおります。完全網羅工程の機械生成バッチ（EDINET原文CSV由来値を機械照合済み、確認日2026-12-24）。",
+ "overtime": null,
+ "overtimeNote": "未確認（完全網羅工程の機械生成バッチのため未調査）",
+ "locationLabel": "本社：愛知県半田市（有価証券報告書の本店所在地に基づく。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "金属製品製造業（事業概要はgBizINFO掲載情報に基づく要約。gBizINFO掲載情報は更新日が古い場合があり、現在の事業内容と異なる可能性があります。EDINET業種「金属製品」による機械分類で、事業内容の精査は未実施）公式URLはgBizINFO掲載情報ではhttpsで確認できなかったため、公式サイトを個別に確認して採用しています。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "メーカー"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "愛知県半田市",
+ "listed": "東証スタンダード・名証メイン",
+ "officialUrl": "https://www.takigami.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YJYC.pdf",
+  "https://www.takigami.co.jp/"
+ ],
+ "checkedAt": "2026-12-24"
+},
+{
+ "id": "sec-6266",
+ "name": "タツモ",
+ "industry": "機械（EDINET業種）",
+ "rank": null,
+ "salary": 694.9,
+ "salaryNote": "2025年12月期有価証券報告書・提出会社単体449名（平均年齢43.0歳、平均勤続15.0年、原文6,949,297円＝694.9万円）。算出対象注記（原文）: (2）提出会社の状況2025年12月31日現在従業員数（人）平均年齢平均勤続年数平均年間給与（円）449（159）43歳9カ月15年3カ月6,949,297セグメントの名称従業員数（人）プロセス機器事業358（125）全社（共通）91（34）合計449（159）（注）１．従業員数は、就業人員（当社から社外への出向者を除き、社外から当社への出向者を含む。完全網羅工程の機械生成バッチ（EDINET原文CSV由来値を機械照合済み、確認日2026-12-24）。",
+ "overtime": null,
+ "overtimeNote": "未確認（完全網羅工程の機械生成バッチのため未調査）",
+ "locationLabel": "本社：岡山県岡山市（有価証券報告書の本店所在地に基づく。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "半導体製造装置、ウエハー搬送ロボット、液晶製造装置、精密金型・樹脂成型品等の開発、製造、販売（事業概要はgBizINFO掲載情報に基づく要約。gBizINFO掲載情報は更新日が古い場合があり、現在の事業内容と異なる可能性があります。EDINET業種「機械」による機械分類で、事業内容の精査は未実施）",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "メーカー"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "岡山県岡山市",
+ "listed": "東証プライム",
+ "officialUrl": "https://tazmo.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XS15.pdf",
+  "https://tazmo.co.jp/"
+ ],
+ "checkedAt": "2026-12-24"
+},
+{
+ "id": "sec-6658",
+ "name": "シライ電子工業",
+ "industry": "電気機器（EDINET業種）",
+ "rank": null,
+ "salary": 537.3,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体359名（平均年齢46.6歳、平均勤続20.5年、原文5,373,000円＝537.3万円）。算出対象注記（原文）: ５平均年間給与は、臨時従業員を除いた12か月以上の在籍実績がある従業員が対象であり、賞与及び基準外賃金を含む、課税支給額の合計の平均であります。完全網羅工程の機械生成バッチ（EDINET原文CSV由来値を機械照合済み、確認日2026-12-24）。",
+ "overtime": null,
+ "overtimeNote": "未確認（完全網羅工程の機械生成バッチのため未調査）",
+ "locationLabel": "本社：京都府京都市（有価証券報告書の本店所在地に基づく。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "プリント配線板並びにプリント配線板外観検査機の設計・製造・販売（事業概要はgBizINFO掲載情報に基づく要約。gBizINFO掲載情報は更新日が古い場合があり、現在の事業内容と異なる可能性があります。EDINET業種「電気機器」による機械分類で、事業内容の精査は未実施）",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "メーカー"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "京都府京都市",
+ "listed": "東証スタンダード",
+ "officialUrl": "https://www.shiraidenshi.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YEDB.pdf",
+  "https://www.shiraidenshi.co.jp/"
+ ],
+ "checkedAt": "2026-12-24"
+},
+{
+ "id": "sec-7887",
+ "name": "南海プライウッド",
+ "industry": "その他製品（EDINET業種）",
+ "rank": null,
+ "salary": 478.9,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体430名（平均年齢44.8歳、平均勤続16.8年、原文4,789,489円＝478.9万円）。算出対象注記（原文）: ２．平均年間給与は、税込支給額であり、賞与および基準外賃金を含んでおります。完全網羅工程の機械生成バッチ（EDINET原文CSV由来値を機械照合済み、確認日2026-12-24）。",
+ "overtime": null,
+ "overtimeNote": "未確認（完全網羅工程の機械生成バッチのため未調査）",
+ "locationLabel": "本社：香川県高松市（有価証券報告書の本店所在地に基づく。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "住宅内装建材の製造・販売（事業概要はgBizINFO掲載情報に基づく要約。gBizINFO掲載情報は更新日が古い場合があり、現在の事業内容と異なる可能性があります。EDINET業種「その他製品」による機械分類で、事業内容の精査は未実施）",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "メーカー"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "香川県高松市",
+ "listed": "東証スタンダード",
+ "officialUrl": "https://www.nankaiplywood.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YIWV.pdf",
+  "https://www.nankaiplywood.co.jp/"
+ ],
+ "checkedAt": "2026-12-24"
+},
+{
+ "id": "sec-8228",
+ "name": "マルイチ産商",
+ "industry": "卸売業（EDINET業種）",
+ "rank": null,
+ "salary": 645.9,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体514名（平均年齢40.2歳、平均勤続15.6年、原文6,458,657円＝645.9万円）。算出対象注記（原文）: ３．平均年間給与は支給実績（税込金額）であり、基準外賃金及び賞与その他臨時給与を含んでおります。完全網羅工程の機械生成バッチ（EDINET原文CSV由来値を機械照合済み、確認日2026-12-24）。",
+ "overtime": null,
+ "overtimeNote": "未確認（完全網羅工程の機械生成バッチのため未調査）",
+ "locationLabel": "本社：長野県長野市（有価証券報告書の本店所在地に基づく。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "EDINET業種「卸売業」の上場企業（名証メイン、本社長野県長野市）。完全網羅工程の機械生成バッチで追加し、事業内容の精査は未実施（業種・職種軸はEDINET業種からの機械割当）。公式URLはgBizINFO掲載情報ではhttpsで確認できなかったため、公式サイトを個別に確認して採用しています。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "法人営業・ソリューション営業"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "長野県長野市",
+ "listed": "名証メイン",
+ "officialUrl": "https://www.maruichi.com/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YFT2.pdf",
+  "https://www.maruichi.com/"
+ ],
+ "checkedAt": "2026-12-24"
+},
+{
+ "id": "sec-9361",
+ "name": "伏木海陸運送",
+ "industry": "倉庫・運輸関連（EDINET業種）",
+ "rank": null,
+ "salary": 600.0,
+ "salaryNote": "2026年6月期有価証券報告書・提出会社単体307名（平均年齢41.8歳、平均勤続18.1年、原文5,999,920円＝600.0万円）。算出対象注記（原文）: ２．平均年間給与は、賞与及び基準外賃金を含んでおります。完全網羅工程の機械生成バッチ（EDINET原文CSV由来値を機械照合済み、確認日2026-12-24）。",
+ "overtime": null,
+ "overtimeNote": "未確認（完全網羅工程の機械生成バッチのため未調査）",
+ "locationLabel": "本社：富山県高岡市（有価証券報告書の本店所在地に基づく。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "港湾運送事業 貨物利用運送事業 貨物自動車運送業 倉庫業 海運代理店業 通関業 警備業（事業概要はgBizINFO掲載情報に基づく要約。gBizINFO掲載情報は更新日が古い場合があり、現在の事業内容と異なる可能性があります。EDINET業種「倉庫・運輸関連」による機械分類で、事業内容の精査は未実施）",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "インフラ・交通"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "富山県高岡市",
+ "listed": "東証スタンダード",
+ "officialUrl": "https://www.fkk-toyama.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100Z59R.pdf",
+  "https://www.fkk-toyama.co.jp/"
+ ],
+ "checkedAt": "2026-12-24"
+},
+{
+ "id": "sec-9729",
+ "name": "トーカイ",
+ "industry": "サービス業（EDINET業種）",
+ "rank": null,
+ "salary": 551.1,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体2,007名（平均年齢41.3歳、平均勤続10.7年、原文5,510,960円＝551.1万円）。算出対象注記（原文）: ３平均年間給与は、賞与及び基準外賃金を含んでおります。完全網羅工程の機械生成バッチ（EDINET原文CSV由来値を機械照合済み、確認日2026-12-24）。",
+ "overtime": null,
+ "overtimeNote": "未確認（完全網羅工程の機械生成バッチのため未調査）",
+ "locationLabel": "本社：岐阜県岐阜市（有価証券報告書の本店所在地に基づく。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "EDINET業種「サービス業」の上場企業（東証プライム、本社岐阜県岐阜市）。完全網羅工程の機械生成バッチで追加し、事業内容の精査は未実施（業種・職種軸はEDINET業種からの機械割当）。公式URLはgBizINFO掲載情報ではhttpsで確認できなかったため、公式サイトを個別に確認して採用しています。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "小売・サービス"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "岐阜県岐阜市",
+ "listed": "東証プライム",
+ "officialUrl": "https://www.tokai-corp.com/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YE2Y.pdf",
+  "https://www.tokai-corp.com/"
+ ],
+ "checkedAt": "2026-12-24"
+},
+{
+ "id": "sec-4772",
+ "name": "SM ENTERTAINMENT JAPAN",
+ "industry": "情報・通信業（EDINET業種）",
+ "rank": null,
+ "salary": 606.7,
+ "salaryNote": "2025年12月期有価証券報告書・提出会社単体104名（平均年齢38.5歳、平均勤続5.5年、原文6,067,000円＝606.7万円）。平均年間給与の算出対象に関する特記注記は抽出証跡で確認できていない（賞与・基準外賃金の含否は未確認）。完全網羅工程の機械生成バッチ（EDINET原文CSV由来値を機械照合済み、確認日2026-12-24）。",
+ "overtime": null,
+ "overtimeNote": "未確認（完全網羅工程の機械生成バッチのため未調査）",
+ "locationLabel": "本社：東京都港区（有価証券報告書の本店所在地に基づく。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "EDINET業種「情報・通信業」の上場企業（東証グロース、本社東京都港区）。完全網羅工程の機械生成バッチで追加し、事業内容の精査は未実施（業種・職種軸はEDINET業種からの機械割当）。公式URLはgBizINFO掲載情報ではhttpsで確認できなかったため、公式サイトを個別に確認して採用しています。職種軸は事業実態に合わせて個別上書きしています（理由はtools/BATCH_PIPELINE.md）。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "小売・サービス"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "東京都港区",
+ "listed": "東証グロース",
+ "officialUrl": "https://smej.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XTT0.pdf",
+  "https://smej.co.jp/"
+ ],
+ "checkedAt": "2026-12-24"
+},
+{
+ "id": "sec-5122",
+ "name": "オカモト",
+ "industry": "ゴム製品（EDINET業種）",
+ "rank": null,
+ "salary": 651.0,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体1,134名（平均年齢40.2歳、平均勤続16.1年、原文6,510,000円＝651.0万円）。算出対象注記（原文）: ４平均年間給与は、賞与及び基準外賃金を含んでおります。完全網羅工程の機械生成バッチ（EDINET原文CSV由来値を機械照合済み、確認日2026-12-24）。",
+ "overtime": null,
+ "overtimeNote": "未確認（完全網羅工程の機械生成バッチのため未調査）",
+ "locationLabel": "本社：東京都文京区（有価証券報告書の本店所在地に基づく。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "EDINET業種「ゴム製品」の上場企業（東証プライム、本社東京都文京区）。完全網羅工程の機械生成バッチで追加し、事業内容の精査は未実施（業種・職種軸はEDINET業種からの機械割当）。公式URLはgBizINFO掲載情報ではhttpsで確認できなかったため、公式サイトを個別に確認して採用しています。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "メーカー"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "東京都文京区",
+ "listed": "東証プライム",
+ "officialUrl": "https://www.okamoto-inc.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YHXH.pdf",
+  "https://www.okamoto-inc.jp/"
+ ],
+ "checkedAt": "2026-12-24"
+},
+{
+ "id": "sec-5979",
+ "name": "カネソウ",
+ "industry": "金属製品（EDINET業種）",
+ "rank": null,
+ "salary": 527.9,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体246名（平均年齢43.5歳、平均勤続19.7年、原文5,278,982円＝527.9万円）。算出対象注記（原文）: ２．平均年間給与は、賞与及び基準外賃金を含んでおります。完全網羅工程の機械生成バッチ（EDINET原文CSV由来値を機械照合済み、確認日2026-12-24）。",
+ "overtime": null,
+ "overtimeNote": "未確認（完全網羅工程の機械生成バッチのため未調査）",
+ "locationLabel": "本社：三重県三重郡朝日町（有価証券報告書の本店所在地に基づく。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "建築・福祉・緑化・都市景観整備関連製品・各種鋳造品の製造及び販売（事業概要はgBizINFO掲載情報に基づく要約。gBizINFO掲載情報は更新日が古い場合があり、現在の事業内容と異なる可能性があります。EDINET業種「金属製品」による機械分類で、事業内容の精査は未実施）",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "メーカー"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "三重県三重郡朝日町",
+ "listed": "名証メイン",
+ "officialUrl": "https://www.kaneso.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YGWS.pdf",
+  "https://www.kaneso.co.jp/"
+ ],
+ "checkedAt": "2026-12-24"
+},
+{
+ "id": "sec-6224",
+ "name": "JRC",
+ "industry": "輸送用機器（EDINET業種）",
+ "rank": null,
+ "salary": 558.7,
+ "salaryNote": "2026年2月期有価証券報告書・提出会社単体335名（平均年齢43.6歳、平均勤続10.5年、原文5,587,000円＝558.7万円）。算出対象注記（原文）: (2)提出会社の状況2026年２月28日現在従業員数(名)平均年齢(歳)平均勤続年数(年)平均年間給与(千円)33543.610.55,587セグメントの名称従業員数(名)コンベヤ事業284ロボットSI事業51合計335(注)１．従業員数は就業人員数（受入出向者及び嘱託・契約社員を含む）であります。完全網羅工程の機械生成バッチ（EDINET原文CSV由来値を機械照合済み、確認日2026-12-24）。",
+ "overtime": null,
+ "overtimeNote": "未確認（完全網羅工程の機械生成バッチのため未調査）",
+ "locationLabel": "本社：大阪府大阪市（有価証券報告書の本店所在地に基づく。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "EDINET業種「輸送用機器」の上場企業（東証グロース、本社大阪府大阪市）。完全網羅工程の機械生成バッチで追加し、事業内容の精査は未実施（業種・職種軸はEDINET業種からの機械割当）。公式URLはgBizINFO掲載情報ではhttpsで確認できなかったため、公式サイトを個別に確認して採用しています。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "メーカー"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "大阪府大阪市",
+ "listed": "東証グロース",
+ "officialUrl": "https://corp.jrcnet.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100Y688.pdf",
+  "https://corp.jrcnet.co.jp/"
+ ],
+ "checkedAt": "2026-12-24"
+},
+{
+ "id": "sec-7244",
+ "name": "市光工業",
+ "industry": "電気機器（EDINET業種）",
+ "rank": null,
+ "salary": 648.6,
+ "salaryNote": "2025年12月期有価証券報告書・提出会社単体1,359名（平均年齢41.0歳、平均勤続17.0年、原文6,485,796円＝648.6万円）。算出対象注記（原文）: ３．平均年間給与は、時間外手当及び賞与を含んでおります。完全網羅工程の機械生成バッチ（EDINET原文CSV由来値を機械照合済み、確認日2026-12-24）。",
+ "overtime": null,
+ "overtimeNote": "未確認（完全網羅工程の機械生成バッチのため未調査）",
+ "locationLabel": "本社：神奈川県伊勢原市（有価証券報告書の本店所在地に基づく。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "自動車用照明器具・ドアミラーの製造（事業概要はgBizINFO掲載情報に基づく要約。gBizINFO掲載情報は更新日が古い場合があり、現在の事業内容と異なる可能性があります。EDINET業種「電気機器」による機械分類で、事業内容の精査は未実施）",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "メーカー"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "神奈川県伊勢原市",
+ "listed": "東証プライム",
+ "officialUrl": "https://www.ichikoh.com",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XTYP.pdf",
+  "https://www.ichikoh.com"
+ ],
+ "checkedAt": "2026-12-24"
+},
+{
+ "id": "sec-5541",
+ "name": "大平洋金属",
+ "industry": "鉄鋼（EDINET業種）",
+ "rank": null,
+ "salary": 561.0,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体384名（平均年齢43.3歳、平均勤続20.4年、原文5,610,000円＝561.0万円）。算出対象注記（原文）: ２平均年間給与は、賞与及び基準外賃金を含んでおります。完全網羅工程の機械生成バッチ（EDINET原文CSV由来値を機械照合済み、確認日2026-12-24）。",
+ "overtime": null,
+ "overtimeNote": "未確認（完全網羅工程の機械生成バッチのため未調査）",
+ "locationLabel": "本社：東京都千代田区（有価証券報告書の本店所在地に基づく。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "フェロニッケル製造販売、スラグ加工品製造販売（事業概要はgBizINFO掲載情報に基づく要約。gBizINFO掲載情報は更新日が古い場合があり、現在の事業内容と異なる可能性があります。EDINET業種「鉄鋼」による機械分類で、事業内容の精査は未実施）公式URLはgBizINFO掲載情報ではhttpsで確認できなかったため、公式サイトを個別に確認して採用しています。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "メーカー"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "東京都千代田区",
+ "listed": "東証プライム",
+ "officialUrl": "https://www.pacific-metals.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YDBT.pdf",
+  "https://www.pacific-metals.co.jp/"
+ ],
+ "checkedAt": "2026-12-24"
+},
+{
+ "id": "sec-7715",
+ "name": "長野計器",
+ "industry": "精密機器（EDINET業種）",
+ "rank": null,
+ "salary": 531.8,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体771名（平均年齢42.3歳、平均勤続18.4年、原文5,318,000円＝531.8万円）。算出対象注記（原文）: ２．平均年間給与は、税込給与額であり、時間外手当等の基準外賃金及び賞与を含んでおります。完全網羅工程の機械生成バッチ（EDINET原文CSV由来値を機械照合済み、確認日2026-12-24）。",
+ "overtime": null,
+ "overtimeNote": "未確認（完全網羅工程の機械生成バッチのため未調査）",
+ "locationLabel": "本社：東京都大田区（有価証券報告書の本店所在地に基づく。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "EDINET業種「精密機器」の上場企業（東証プライム、本社東京都大田区）。完全網羅工程の機械生成バッチで追加し、事業内容の精査は未実施（業種・職種軸はEDINET業種からの機械割当）。公式URLはgBizINFO掲載情報ではhttpsで確認できなかったため、公式サイトを個別に確認して採用しています。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "メーカー"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "東京都大田区",
+ "listed": "東証プライム",
+ "officialUrl": "https://www.naganokeiki.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YLAN.pdf",
+  "https://www.naganokeiki.co.jp/"
+ ],
+ "checkedAt": "2026-12-24"
+},
+{
+ "id": "sec-4624",
+ "name": "イサム塗料",
+ "industry": "化学（EDINET業種）",
+ "rank": null,
+ "salary": 673.7,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体206名（平均年齢43.4歳、平均勤続17.2年、原文6,737,000円＝673.7万円）。算出対象注記（原文）: ３平均年間給与は、賞与及び基準外賃金を含んでおります。完全網羅工程の機械生成バッチ（EDINET原文CSV由来値を機械照合済み、確認日2026-12-24）。",
+ "overtime": null,
+ "overtimeNote": "未確認（完全網羅工程の機械生成バッチのため未調査）",
+ "locationLabel": "本社：大阪府大阪市（有価証券報告書の本店所在地に基づく。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "EDINET業種「化学」の上場企業（東証スタンダード、本社大阪府大阪市）。完全網羅工程の機械生成バッチで追加し、事業内容の精査は未実施（業種・職種軸はEDINET業種からの機械割当）。公式URLはgBizINFO掲載情報ではhttpsで確認できなかったため、公式サイトを個別に確認して採用しています。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "メーカー"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "大阪府大阪市",
+ "listed": "東証スタンダード",
+ "officialUrl": "https://www.isamu.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YJCY.pdf",
+  "https://www.isamu.co.jp/"
+ ],
+ "checkedAt": "2026-12-24"
+},
+{
+ "id": "sec-7122",
+ "name": "近畿車輛",
+ "industry": "輸送用機器（EDINET業種）",
+ "rank": null,
+ "salary": 605.2,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体989名（平均年齢45.4歳、平均勤続21.3年、原文6,052,000円＝605.2万円）。算出対象注記（原文）: ２平均年間給与は、賞与及び基準外賃金を含んでおります。完全網羅工程の機械生成バッチ（EDINET原文CSV由来値を機械照合済み、確認日2026-12-24）。",
+ "overtime": null,
+ "overtimeNote": "未確認（完全網羅工程の機械生成バッチのため未調査）",
+ "locationLabel": "本社：大阪府東大阪市（有価証券報告書の本店所在地に基づく。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "鉄道車両製造（事業概要はgBizINFO掲載情報に基づく要約。gBizINFO掲載情報は更新日が古い場合があり、現在の事業内容と異なる可能性があります。EDINET業種「輸送用機器」による機械分類で、事業内容の精査は未実施）",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "メーカー"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "大阪府東大阪市",
+ "listed": "東証スタンダード",
+ "officialUrl": "https://www.kinkisharyo.co.jp",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YI50.pdf",
+  "https://www.kinkisharyo.co.jp"
+ ],
+ "checkedAt": "2026-12-24"
+},
+{
+ "id": "sec-5253",
+ "name": "カバー",
+ "industry": "情報・通信業（EDINET業種）",
+ "rank": null,
+ "salary": 670.0,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体735名（平均年齢34.8歳、平均勤続2.8年、原文6,700,000円＝670.0万円）。算出対象注記（原文）: 2.平均年間給与は、賞与及び基準外賃金を含んでおります。完全網羅工程の機械生成バッチ（EDINET原文CSV由来値を機械照合済み、確認日2026-12-24）。",
+ "overtime": null,
+ "overtimeNote": "未確認（完全網羅工程の機械生成バッチのため未調査）",
+ "locationLabel": "本社：東京都港区（有価証券報告書の本店所在地に基づく。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "EDINET業種「情報・通信業」の上場企業（東証グロース、本社東京都港区）。完全網羅工程の機械生成バッチで追加し、事業内容の精査は未実施（業種・職種軸はEDINET業種からの機械割当）。公式URLはgBizINFO掲載情報ではhttpsで確認できなかったため、公式サイトを個別に確認して採用しています。職種軸は事業実態に合わせて個別上書きしています（理由はtools/BATCH_PIPELINE.md）。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "小売・サービス"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "東京都港区",
+ "listed": "東証グロース",
+ "officialUrl": "https://cover-corp.com/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YGT9.pdf",
+  "https://cover-corp.com/"
+ ],
+ "checkedAt": "2026-12-24"
+},
+{
+ "id": "sec-7897",
+ "name": "ホクシン",
+ "industry": "その他製品（EDINET業種）",
+ "rank": null,
+ "salary": 530.9,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体167名（平均年齢42.6歳、平均勤続17.6年、原文5,309,000円＝530.9万円）。算出対象注記（原文）: ２平均年間給与は、賞与及び基準外賃金を含んでおります。完全網羅工程の機械生成バッチ（EDINET原文CSV由来値を機械照合済み、確認日2026-12-24）。",
+ "overtime": null,
+ "overtimeNote": "未確認（完全網羅工程の機械生成バッチのため未調査）",
+ "locationLabel": "本社：大阪府岸和田市（有価証券報告書の本店所在地に基づく。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "中密度繊維板製造・売買（事業概要はgBizINFO掲載情報に基づく要約。gBizINFO掲載情報は更新日が古い場合があり、現在の事業内容と異なる可能性があります。EDINET業種「その他製品」による機械分類で、事業内容の精査は未実施）",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "メーカー"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "大阪府岸和田市",
+ "listed": "東証スタンダード",
+ "officialUrl": "https://www.hokushinmdf.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YGLJ.pdf",
+  "https://www.hokushinmdf.jp/"
+ ],
+ "checkedAt": "2026-12-24"
+},
+{
+ "id": "sec-9158",
+ "name": "シーユーシー",
+ "industry": "サービス業（EDINET業種）",
+ "rank": null,
+ "salary": 666.1,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体416名（平均年齢39.7歳、平均勤続3.5年、原文6,661,000円＝666.1万円）。算出対象注記（原文）: ２．平均年間給与は、賞与及びライフプラン手当等を含み、通勤手当は除いています。完全網羅工程の機械生成バッチ（EDINET原文CSV由来値を機械照合済み、確認日2026-12-24）。",
+ "overtime": null,
+ "overtimeNote": "未確認（完全網羅工程の機械生成バッチのため未調査）",
+ "locationLabel": "本社：東京都港区（有価証券報告書の本店所在地に基づく。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "EDINET業種「サービス業」の上場企業（東証グロース、本社東京都港区）。完全網羅工程の機械生成バッチで追加し、事業内容の精査は未実施（業種・職種軸はEDINET業種からの機械割当）。公式URLはgBizINFO掲載情報ではhttpsで確認できなかったため、公式サイトを個別に確認して採用しています。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "小売・サービス"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "東京都港区",
+ "listed": "東証グロース",
+ "officialUrl": "https://www.cuc-jpn.com/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YKO7.pdf",
+  "https://www.cuc-jpn.com/"
+ ],
+ "checkedAt": "2026-12-24"
+},
+{
+ "id": "sec-5900",
+ "name": "ダイケン",
+ "industry": "金属製品（EDINET業種）",
+ "rank": null,
+ "salary": 595.4,
+ "salaryNote": "2026年2月期有価証券報告書・提出会社単体331名（平均年齢43.1歳、平均勤続15.3年、原文5,954,000円＝595.4万円）。算出対象注記（原文）: ３平均年間給与は、賞与を含んでおります。完全網羅工程の機械生成バッチ（EDINET原文CSV由来値を機械照合済み、確認日2026-12-24）。",
+ "overtime": null,
+ "overtimeNote": "未確認（完全網羅工程の機械生成バッチのため未調査）",
+ "locationLabel": "本社：大阪府大阪市（有価証券報告書の本店所在地に基づく。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "EDINET業種「金属製品」の上場企業（東証スタンダード、本社大阪府大阪市）。完全網羅工程の機械生成バッチで追加し、事業内容の精査は未実施（業種・職種軸はEDINET業種からの機械割当）。公式URLはgBizINFO掲載情報ではhttpsで確認できなかったため、公式サイトを個別に確認して採用しています。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "メーカー"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "大阪府大阪市",
+ "listed": "東証スタンダード",
+ "officialUrl": "https://www.daiken.ne.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100Y6RH.pdf",
+  "https://www.daiken.ne.jp/"
+ ],
+ "checkedAt": "2026-12-24"
+},
+{
+ "id": "sec-6262",
+ "name": "PEGASUS",
+ "industry": "機械（EDINET業種）",
+ "rank": null,
+ "salary": 563.2,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体231名（平均年齢45.6歳、平均勤続18.8年、原文5,632,000円＝563.2万円）。算出対象注記（原文）: ３平均年間給与は、賞与及び基準外賃金を含んでおります。完全網羅工程の機械生成バッチ（EDINET原文CSV由来値を機械照合済み、確認日2026-12-24）。",
+ "overtime": null,
+ "overtimeNote": "未確認（完全網羅工程の機械生成バッチのため未調査）",
+ "locationLabel": "本社：大阪府大阪市（有価証券報告書の本店所在地に基づく。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "EDINET業種「機械」の上場企業（東証スタンダード、本社大阪府大阪市）。完全網羅工程の機械生成バッチで追加し、事業内容の精査は未実施（業種・職種軸はEDINET業種からの機械割当）。公式URLはgBizINFO掲載情報ではhttpsで確認できなかったため、公式サイトを個別に確認して採用しています。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "メーカー"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "大阪府大阪市",
+ "listed": "東証スタンダード",
+ "officialUrl": "https://www.pegasus.co.jp/ja/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YGO3.pdf",
+  "https://www.pegasus.co.jp/ja/"
+ ],
+ "checkedAt": "2026-12-24"
+},
+{
+ "id": "sec-6770",
+ "name": "アルプスアルパイン",
+ "industry": "電気機器（EDINET業種）",
+ "rank": null,
+ "salary": 691.4,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体6,305名（平均年齢41.7歳、平均勤続16.7年、原文6,914,318円＝691.4万円）。算出対象注記（原文）: ３．平均年間給与は、賞与及び基準外賃金を含んでいます。完全網羅工程の機械生成バッチ（EDINET原文CSV由来値を機械照合済み、確認日2026-12-24）。",
+ "overtime": null,
+ "overtimeNote": "未確認（完全網羅工程の機械生成バッチのため未調査）",
+ "locationLabel": "本社：東京都大田区（有価証券報告書の本店所在地に基づく。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "電子部品製造（事業概要はgBizINFO掲載情報に基づく要約。gBizINFO掲載情報は更新日が古い場合があり、現在の事業内容と異なる可能性があります。EDINET業種「電気機器」による機械分類で、事業内容の精査は未実施）",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "メーカー"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "東京都大田区",
+ "listed": "東証プライム",
+ "officialUrl": "https://www.alpsalpine.com/j/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YB8V.pdf",
+  "https://www.alpsalpine.com/j/"
+ ],
+ "checkedAt": "2026-12-24"
+},
+{
+ "id": "sec-7608",
+ "name": "エスケイジャパン",
+ "industry": "卸売業（EDINET業種）",
+ "rank": null,
+ "salary": 649.4,
+ "salaryNote": "2026年2月期有価証券報告書・提出会社単体141名（平均年齢37.7歳、平均勤続10.4年、原文6,494,350円＝649.4万円）。算出対象注記（原文）: (2）提出会社の状況令和８年２月28日現在従業員数（人）平均年齢（歳）平均勤続年数（年）平均年間給与（円）14137.710.46,494,350（注）平均年間給与は、賞与及び基準外賃金を含んでおります。完全網羅工程の機械生成バッチ（EDINET原文CSV由来値を機械照合済み、確認日2026-12-24）。",
+ "overtime": null,
+ "overtimeNote": "未確認（完全網羅工程の機械生成バッチのため未調査）",
+ "locationLabel": "本社：大阪府大阪市（有価証券報告書の本店所在地に基づく。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "EDINET業種「卸売業」の上場企業（東証スタンダード、本社大阪府大阪市）。完全網羅工程の機械生成バッチで追加し、事業内容の精査は未実施（業種・職種軸はEDINET業種からの機械割当）。公式URLはgBizINFO掲載情報ではhttpsで確認できなかったため、公式サイトを個別に確認して採用しています。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "法人営業・ソリューション営業"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "大阪府大阪市",
+ "listed": "東証スタンダード",
+ "officialUrl": "https://www.sk-japan.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100Y6QH.pdf",
+  "https://www.sk-japan.co.jp/"
+ ],
+ "checkedAt": "2026-12-24"
+},
+{
+ "id": "sec-7863",
+ "name": "平賀",
+ "industry": "その他製品（EDINET業種）",
+ "rank": null,
+ "salary": 550.5,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体305名（平均年齢46.4歳、平均勤続14.83年、原文5,505,000円＝550.5万円）。算出対象注記（原文）: ２平均年間給与は、賞与及び基準外賃金を含んでおります。完全網羅工程の機械生成バッチ（EDINET原文CSV由来値を機械照合済み、確認日2026-12-24）。",
+ "overtime": null,
+ "overtimeNote": "未確認（完全網羅工程の機械生成バッチのため未調査）",
+ "locationLabel": "本社：東京都練馬区（有価証券報告書の本店所在地に基づく。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "・販売促進プロモーション ・販促管理システムの企画・管理 ・WEB及びSNSのデジタル・マーケティング ・総合印刷（事業概要はgBizINFO掲載情報に基づく要約。gBizINFO掲載情報は更新日が古い場合があり、現在の事業内容と異なる可能性があります。EDINET業種「その他製品」による機械分類で、事業内容の精査は未実施）",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "メーカー"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "東京都練馬区",
+ "listed": "東証スタンダード",
+ "officialUrl": "https://www.pp-hiraga.co.jp",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YLE6.pdf",
+  "https://www.pp-hiraga.co.jp"
+ ],
+ "checkedAt": "2026-12-24"
+},
+{
+ "id": "sec-9612",
+ "name": "ラックランド",
+ "industry": "サービス業（EDINET業種）",
+ "rank": null,
+ "salary": 594.1,
+ "salaryNote": "2025年12月期有価証券報告書・提出会社単体954名（平均年齢40.9歳、平均勤続7.1年、原文5,941,000円＝594.1万円）。算出対象注記（原文）: ２．平均年間給与は、賞与及び基準外賃金を含んでおります。完全網羅工程の機械生成バッチ（EDINET原文CSV由来値を機械照合済み、確認日2026-12-24）。",
+ "overtime": null,
+ "overtimeNote": "未確認（完全網羅工程の機械生成バッチのため未調査）",
+ "locationLabel": "本社：東京都新宿区（有価証券報告書の本店所在地に基づく。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "商業施設、ホテル、食品加工工場、物流倉庫等、多岐に渡る「商空間」の企画・デザイン・設計・施工・メンテナンス事業を展開しています。（事業概要はgBizINFO掲載情報に基づく要約。gBizINFO掲載情報は更新日が古い場合があり、現在の事業内容と異なる可能性があります。EDINET業種「サービス業」による機械分類で、事業内容の精査は未実施）職種軸は事業実態に合わせて個別上書きしています（理由はtools/BATCH_PIPELINE.md）。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "建設・不動産"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "東京都新宿区",
+ "listed": "東証プライム",
+ "officialUrl": "https://www.luckland.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XUUG.pdf",
+  "https://www.luckland.co.jp/"
+ ],
+ "checkedAt": "2026-12-24"
+},
+{
+ "id": "sec-6870",
+ "name": "日本フェンオール",
+ "industry": "電気機器（EDINET業種）",
+ "rank": null,
+ "salary": 604.3,
+ "salaryNote": "2025年12月期有価証券報告書・提出会社単体219名（平均年齢43.6歳、平均勤続13.36年、原文6,042,747円＝604.3万円）。算出対象注記（原文）: ２平均年間給与は、賞与及び基準外賃金を含んでおります。完全網羅工程の機械生成バッチ（EDINET原文CSV由来値を機械照合済み、確認日2026-12-24）。",
+ "overtime": null,
+ "overtimeNote": "未確認（完全網羅工程の機械生成バッチのため未調査）",
+ "locationLabel": "本社：東京都千代田区（有価証券報告書の本店所在地に基づく。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "■火災警報システム、消火システム等の開発・製造・販売 ■温度制御機器等の開発・製造・販売 ■人工腎臓透析装置の開発・設計・製造・サービス ■プリント基板の実装組立（事業概要はgBizINFO掲載情報に基づく要約。gBizINFO掲載情報は更新日が古い場合があり、現在の事業内容と異なる可能性があります。EDINET業種「電気機器」による機械分類で、事業内容の精査は未実施）",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "メーカー"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "東京都千代田区",
+ "listed": "東証スタンダード",
+ "officialUrl": "https://www.fenwal.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XU9W.pdf",
+  "https://www.fenwal.co.jp/"
+ ],
+ "checkedAt": "2026-12-24"
+},
+{
+ "id": "sec-7551",
+ "name": "ウェッズ",
+ "industry": "卸売業（EDINET業種）",
+ "rank": null,
+ "salary": 664.0,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体162名（平均年齢44.1歳、平均勤続15.0年、原文6,640,000円＝664.0万円）。算出対象注記（原文）: ２平均年間給与は、賞与及び基準外賃金を含んでおります。完全網羅工程の機械生成バッチ（EDINET原文CSV由来値を機械照合済み、確認日2026-12-24）。",
+ "overtime": null,
+ "overtimeNote": "未確認（完全網羅工程の機械生成バッチのため未調査）",
+ "locationLabel": "本社：東京都大田区（有価証券報告書の本店所在地に基づく。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "自動車用アルミホイール・スチールホイール 及び 自動車部品・用品の販売（事業概要はgBizINFO掲載情報に基づく要約。gBizINFO掲載情報は更新日が古い場合があり、現在の事業内容と異なる可能性があります。EDINET業種「卸売業」による機械分類で、事業内容の精査は未実施）",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "法人営業・ソリューション営業"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "東京都大田区",
+ "listed": "東証スタンダード",
+ "officialUrl": "https://www.weds.co.jp",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YFMB.pdf",
+  "https://www.weds.co.jp"
+ ],
+ "checkedAt": "2026-12-24"
+},
+{
+ "id": "sec-6440",
+ "name": "JUKI",
+ "industry": "機械（EDINET業種）",
+ "rank": null,
+ "salary": 557.2,
+ "salaryNote": "2025年12月期有価証券報告書・提出会社単体848名（平均年齢47.2歳、平均勤続18.4年、原文5,572,000円＝557.2万円）。算出対象注記（原文）: (2)提出会社の状況2025年12月31日現在従業員数(名)平均年齢(歳)平均勤続年数(年)平均年間給与(千円)84847.218.45,5722025年12月31日現在セグメントの名称従業員数(名)縫製事業458産機事業198全社(共通)192合計848(注)１従業員数は、就業人員であり派遣社員は含めておりません。完全網羅工程の機械生成バッチ（EDINET原文CSV由来値を機械照合済み、確認日2026-12-24）。",
+ "overtime": null,
+ "overtimeNote": "未確認（完全網羅工程の機械生成バッチのため未調査）",
+ "locationLabel": "本社：東京都多摩市（有価証券報告書の本店所在地に基づく。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "ミシン・産業装置等の開発・製造・販売（事業概要はgBizINFO掲載情報に基づく要約。gBizINFO掲載情報は更新日が古い場合があり、現在の事業内容と異なる可能性があります。EDINET業種「機械」による機械分類で、事業内容の精査は未実施）",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "メーカー"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "東京都多摩市",
+ "listed": "東証プライム",
+ "officialUrl": "https://www.juki.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XSJU.pdf",
+  "https://www.juki.co.jp/"
+ ],
+ "checkedAt": "2026-12-24"
+},
+{
+ "id": "sec-1787",
+ "name": "ナカボーテック",
+ "industry": "建設業（EDINET業種）",
+ "rank": null,
+ "salary": 938.9,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体282名（平均年齢41.9歳、平均勤続15.9年、原文9,389,000円＝938.9万円）。平均年間給与の算出対象に関する特記注記は抽出証跡で確認できていない（賞与・基準外賃金の含否は未確認）。完全網羅工程の機械生成バッチ（EDINET原文CSV由来値を機械照合済み、確認日2026-12-24）。",
+ "overtime": null,
+ "overtimeNote": "未確認（完全網羅工程の機械生成バッチのため未調査）",
+ "locationLabel": "本社：東京都中央区（有価証券報告書の本店所在地に基づく。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "EDINET業種「建設業」の上場企業（東証スタンダード、本社東京都中央区）。完全網羅工程の機械生成バッチで追加し、事業内容の精査は未実施（業種・職種軸はEDINET業種からの機械割当）。公式URLはgBizINFO掲載情報ではhttpsで確認できなかったため、公式サイトを個別に確認して採用しています。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "建設・不動産"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "東京都中央区",
+ "listed": "東証スタンダード",
+ "officialUrl": "https://www.nakabohtec.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YF2C.pdf",
+  "https://www.nakabohtec.co.jp/"
+ ],
+ "checkedAt": "2026-12-24"
+},
+{
+ "id": "sec-3708",
+ "name": "特種東海製紙",
+ "industry": "パルプ・紙（EDINET業種）",
+ "rank": null,
+ "salary": 715.6,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体429名（平均年齢42.0歳、平均勤続19.0年、原文7,155,768円＝715.6万円）。算出対象注記（原文）: ３平均年間給与は、賞与及び基準外賃金を含んでおります。完全網羅工程の機械生成バッチ（EDINET原文CSV由来値を機械照合済み、確認日2026-12-24）。",
+ "overtime": null,
+ "overtimeNote": "未確認（完全網羅工程の機械生成バッチのため未調査）",
+ "locationLabel": "本社：静岡県島田市（有価証券報告書の本店所在地に基づく。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "紙パルプ製造・販売（事業概要はgBizINFO掲載情報に基づく要約。gBizINFO掲載情報は更新日が古い場合があり、現在の事業内容と異なる可能性があります。EDINET業種「パルプ・紙」による機械分類で、事業内容の精査は未実施）公式URLはgBizINFO掲載情報ではhttpsで確認できなかったため、公式サイトを個別に確認して採用しています。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "メーカー"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "静岡県島田市",
+ "listed": "東証プライム",
+ "officialUrl": "https://www.tt-paper.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YHWR.pdf",
+  "https://www.tt-paper.co.jp/"
+ ],
+ "checkedAt": "2026-12-24"
+},
+{
+ "id": "sec-4118",
+ "name": "カネカ",
+ "industry": "化学（EDINET業種）",
+ "rank": null,
+ "salary": 824.3,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体3,485名（平均年齢41.0歳、平均勤続16.0年、原文8,242,752円＝824.3万円）。算出対象注記（原文）: ２平均年間給与は、賞与及び基準外賃金を含んでおります。完全網羅工程の機械生成バッチ（EDINET原文CSV由来値を機械照合済み、確認日2026-12-24）。",
+ "overtime": null,
+ "overtimeNote": "未確認（完全網羅工程の機械生成バッチのため未調査）",
+ "locationLabel": "本社：大阪府大阪市（有価証券報告書の本店所在地に基づく。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "化成品、機能性樹脂、発泡樹脂製品、食品、医薬品、医療機器、電子材料、合成繊維等の製造及び販売（事業概要はgBizINFO掲載情報に基づく要約。gBizINFO掲載情報は更新日が古い場合があり、現在の事業内容と異なる可能性があります。EDINET業種「化学」による機械分類で、事業内容の精査は未実施）公式URLはgBizINFO掲載情報ではhttpsで確認できなかったため、公式サイトを個別に確認して採用しています。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "メーカー"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "大阪府大阪市",
+ "listed": "東証プライム",
+ "officialUrl": "https://www.kaneka.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YIFD.pdf",
+  "https://www.kaneka.co.jp/"
+ ],
+ "checkedAt": "2026-12-24"
+},
+{
+ "id": "sec-6272",
+ "name": "レオン自動機",
+ "industry": "機械（EDINET業種）",
+ "rank": null,
+ "salary": 717.0,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体661名（平均年齢45.2歳、平均勤続21.4年、原文7,170,225円＝717.0万円）。算出対象注記（原文）: ２平均年間給与は、正社員・嘱託社員・契約社員で算出しております。完全網羅工程の機械生成バッチ（EDINET原文CSV由来値を機械照合済み、確認日2026-12-24）。",
+ "overtime": null,
+ "overtimeNote": "未確認（完全網羅工程の機械生成バッチのため未調査）",
+ "locationLabel": "本社：栃木県宇都宮市（有価証券報告書の本店所在地に基づく。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "EDINET業種「機械」の上場企業（東証プライム、本社栃木県宇都宮市）。完全網羅工程の機械生成バッチで追加し、事業内容の精査は未実施（業種・職種軸はEDINET業種からの機械割当）。公式URLはgBizINFO掲載情報ではhttpsで確認できなかったため、公式サイトを個別に確認して採用しています。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "メーカー"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "栃木県宇都宮市",
+ "listed": "東証プライム",
+ "officialUrl": "https://www.rheon.com/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YFES.pdf",
+  "https://www.rheon.com/"
+ ],
+ "checkedAt": "2026-12-24"
+},
+{
+ "id": "sec-9068",
+ "name": "丸全昭和運輸",
+ "industry": "陸運業（EDINET業種）",
+ "rank": null,
+ "salary": 701.9,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体1,108名（平均年齢40.5歳、平均勤続16.2年、原文7,018,578円＝701.9万円）。算出対象注記（原文）: ２．平均年間給与は、基準外賃金及び賞与を含めています。完全網羅工程の機械生成バッチ（EDINET原文CSV由来値を機械照合済み、確認日2026-12-24）。",
+ "overtime": null,
+ "overtimeNote": "未確認（完全網羅工程の機械生成バッチのため未調査）",
+ "locationLabel": "本社：神奈川県横浜市（有価証券報告書の本店所在地に基づく。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "海・陸・空総合物流企業（事業概要はgBizINFO掲載情報に基づく要約。gBizINFO掲載情報は更新日が古い場合があり、現在の事業内容と異なる可能性があります。EDINET業種「陸運業」による機械分類で、事業内容の精査は未実施）",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "インフラ・交通"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "神奈川県横浜市",
+ "listed": "東証プライム",
+ "officialUrl": "https://www.maruzenshowa.co.jp",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YKCI.pdf",
+  "https://www.maruzenshowa.co.jp"
+ ],
+ "checkedAt": "2026-12-24"
+},
+{
+ "id": "sec-2109",
+ "name": "DM三井製糖",
+ "industry": "食料品（EDINET業種）",
+ "rank": null,
+ "salary": 815.4,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体428名（平均年齢43.4歳、平均勤続18.28年、原文8,154,131円＝815.4万円）。算出対象注記（原文）: ４．平均年間給与は基準内及び基準外賃金の合計額であり賞与を含んでおります。完全網羅工程の機械生成バッチ（EDINET原文CSV由来値を機械照合済み、確認日2026-12-24）。",
+ "overtime": null,
+ "overtimeNote": "未確認（完全網羅工程の機械生成バッチのため未調査）",
+ "locationLabel": "本社：東京都港区（有価証券報告書の本店所在地に基づく。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "EDINET業種「食料品」の上場企業（東証プライム、本社東京都港区）。完全網羅工程の機械生成バッチで追加し、事業内容の精査は未実施（業種・職種軸はEDINET業種からの機械割当）。公式URLはgBizINFO掲載情報ではhttpsで確認できなかったため、公式サイトを個別に確認して採用しています。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "メーカー"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "東京都港区",
+ "listed": "東証プライム",
+ "officialUrl": "https://www.msdm-hd.com/jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YCZI.pdf",
+  "https://www.msdm-hd.com/jp/"
+ ],
+ "checkedAt": "2026-12-24"
+},
+{
+ "id": "sec-7466",
+ "name": "SPK",
+ "industry": "卸売業（EDINET業種）",
+ "rank": null,
+ "salary": 719.2,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体331名（平均年齢42.2歳、平均勤続12.5年、原文7,192,000円＝719.2万円）。算出対象注記（原文）: ２．平均年間給与は、賞与及び基準外賃金を含んでおります。完全網羅工程の機械生成バッチ（EDINET原文CSV由来値を機械照合済み、確認日2026-12-24）。",
+ "overtime": null,
+ "overtimeNote": "未確認（完全網羅工程の機械生成バッチのため未調査）",
+ "locationLabel": "本社：大阪府大阪市（有価証券報告書の本店所在地に基づく。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "自動車部品・産業車両部品 卸売業（事業概要はgBizINFO掲載情報に基づく要約。gBizINFO掲載情報は更新日が古い場合があり、現在の事業内容と異なる可能性があります。EDINET業種「卸売業」による機械分類で、事業内容の精査は未実施）公式URLはgBizINFO掲載情報ではhttpsで確認できなかったため、公式サイトを個別に確認して採用しています。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "法人営業・ソリューション営業"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "大阪府大阪市",
+ "listed": "東証プライム",
+ "officialUrl": "https://www.spk.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YCR6.pdf",
+  "https://www.spk.co.jp/"
+ ],
+ "checkedAt": "2026-12-24"
+},
+{
+ "id": "sec-1793",
+ "name": "大本組",
+ "industry": "建設業（EDINET業種）",
+ "rank": null,
+ "salary": 867.7,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体823名（平均年齢44.3歳、平均勤続19.2年、原文8,677,000円＝867.7万円）。算出対象注記（原文）: ３．平均年間給与は、賞与及び基準外賃金を含んでおります。完全網羅工程の機械生成バッチ（EDINET原文CSV由来値を機械照合済み、確認日2026-12-24）。",
+ "overtime": null,
+ "overtimeNote": "未確認（完全網羅工程の機械生成バッチのため未調査）",
+ "locationLabel": "本社：岡山県岡山市（有価証券報告書の本店所在地に基づく。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "総合建設業（事業概要はgBizINFO掲載情報に基づく要約。gBizINFO掲載情報は更新日が古い場合があり、現在の事業内容と異なる可能性があります。EDINET業種「建設業」による機械分類で、事業内容の精査は未実施）",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "建設・不動産"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "岡山県岡山市",
+ "listed": "東証スタンダード",
+ "officialUrl": "https://www.ohmoto.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YI8J.pdf",
+  "https://www.ohmoto.co.jp/"
+ ],
+ "checkedAt": "2026-12-24"
+},
+{
+ "id": "sec-3467",
+ "name": "アグレ都市デザイン",
+ "industry": "不動産業（EDINET業種）",
+ "rank": null,
+ "salary": 821.6,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体138名（平均年齢37.0歳、平均勤続6.3年、原文8,216,000円＝821.6万円）。算出対象注記（原文）: ３．平均年間給与は、賞与及び基準外賃金を含んでおります。完全網羅工程の機械生成バッチ（EDINET原文CSV由来値を機械照合済み、確認日2026-12-24）。",
+ "overtime": null,
+ "overtimeNote": "未確認（完全網羅工程の機械生成バッチのため未調査）",
+ "locationLabel": "本社：東京都新宿区（有価証券報告書の本店所在地に基づく。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "EDINET業種「不動産業」の上場企業（東証スタンダード、本社東京都新宿区）。完全網羅工程の機械生成バッチで追加し、事業内容の精査は未実施（業種・職種軸はEDINET業種からの機械割当）。公式URLはgBizINFO掲載情報ではhttpsで確認できなかったため、公式サイトを個別に確認して採用しています。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "建設・不動産"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "東京都新宿区",
+ "listed": "東証スタンダード",
+ "officialUrl": "https://about.agr-urban.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YIPZ.pdf",
+  "https://about.agr-urban.co.jp/"
+ ],
+ "checkedAt": "2026-12-24"
+},
+{
+ "id": "sec-4543",
+ "name": "テルモ",
+ "industry": "精密機器（EDINET業種）",
+ "rank": null,
+ "salary": 821.7,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体5,736名（平均年齢40.3歳、平均勤続15.6年、原文8,216,621円＝821.7万円）。算出対象注記（原文）: ２．平均年齢、平均勤続年数及び平均年間給与の算出に際しては、当社正社員分のみで算出しております。完全網羅工程の機械生成バッチ（EDINET原文CSV由来値を機械照合済み、確認日2026-12-24）。",
+ "overtime": null,
+ "overtimeNote": "未確認（完全網羅工程の機械生成バッチのため未調査）",
+ "locationLabel": "本社：東京都渋谷区（有価証券報告書の本店所在地に基づく。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "医薬品・医療機器の製造販売（事業概要はgBizINFO掲載情報に基づく要約。gBizINFO掲載情報は更新日が古い場合があり、現在の事業内容と異なる可能性があります。EDINET業種「精密機器」による機械分類で、事業内容の精査は未実施）",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "メーカー"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "東京都渋谷区",
+ "listed": "東証プライム",
+ "officialUrl": "https://www.terumo.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YGMG.pdf",
+  "https://www.terumo.co.jp/"
+ ],
+ "checkedAt": "2026-12-24"
+},
+{
+ "id": "sec-5232",
+ "name": "住友大阪セメント",
+ "industry": "ガラス・土石製品（EDINET業種）",
+ "rank": null,
+ "salary": 733.9,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体1,364名（平均年齢42.9歳、平均勤続18.1年、原文7,338,702円＝733.9万円）。算出対象注記（原文）: ２.平均年間給与は、賞与及び基準外賃金を含んでおります。完全網羅工程の機械生成バッチ（EDINET原文CSV由来値を機械照合済み、確認日2026-12-24）。",
+ "overtime": null,
+ "overtimeNote": "未確認（完全網羅工程の機械生成バッチのため未調査）",
+ "locationLabel": "本社：東京都港区（有価証券報告書の本店所在地に基づく。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "セメント製造・販売他（事業概要はgBizINFO掲載情報に基づく要約。gBizINFO掲載情報は更新日が古い場合があり、現在の事業内容と異なる可能性があります。EDINET業種「ガラス・土石製品」による機械分類で、事業内容の精査は未実施）公式URLはgBizINFO掲載情報ではhttpsで確認できなかったため、公式サイトを個別に確認して採用しています。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "メーカー"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "東京都港区",
+ "listed": "東証プライム",
+ "officialUrl": "https://www.soc.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YH1Y.pdf",
+  "https://www.soc.co.jp/"
+ ],
+ "checkedAt": "2026-12-24"
+},
+{
+ "id": "sec-6845",
+ "name": "アズビル",
+ "industry": "電気機器（EDINET業種）",
+ "rank": null,
+ "salary": 918.2,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体5,143名（平均年齢46.0歳、平均勤続19.8年、原文9,182,109円＝918.2万円）。算出対象注記（原文）: ３．平均年間給与は、賞与及び基準外賃金を含んでおります。完全網羅工程の機械生成バッチ（EDINET原文CSV由来値を機械照合済み、確認日2026-12-24）。",
+ "overtime": null,
+ "overtimeNote": "未確認（完全網羅工程の機械生成バッチのため未調査）",
+ "locationLabel": "本社：東京都千代田区（有価証券報告書の本店所在地に基づく。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "アズビルグループの中核として、”計測と制御”の技術をもとに、「人を中心としたオートメーション」を追及し、建物市場、工業市場、およびライフラインや環境管理などの生活に密着した市場において、ビルディングオートメーション事業、アドバンスオートメーション事業、ライフオートメーション事業を展開しています。（事業概要はgBizINFO掲載情報に基づく要約。gBizINFO掲載情報は更新日が古い場合があり、現在の事業内容と異なる可能性があります。EDINET業種「電気機器」による機械分類で、事業内容の精査は未実施）公式URLはgBizINFO掲載情報ではhttpsで確認できなかったため、公式サイトを個別に確認して採用しています。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "メーカー"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "東京都千代田区",
+ "listed": "東証プライム",
+ "officialUrl": "https://www.azbil.com/jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YEE5.pdf",
+  "https://www.azbil.com/jp/"
+ ],
+ "checkedAt": "2026-12-24"
+},
+{
+ "id": "sec-7033",
+ "name": "マネジメントソリューションズ",
+ "industry": "サービス業（EDINET業種）",
+ "rank": null,
+ "salary": 702.3,
+ "salaryNote": "2025年12月期有価証券報告書・提出会社単体1,369名（平均年齢37.4歳、平均勤続2.7年、原文7,023,000円＝702.3万円）。平均年間給与の算出対象に関する特記注記は抽出証跡で確認できていない（賞与・基準外賃金の含否は未確認）。完全網羅工程の機械生成バッチ（EDINET原文CSV由来値を機械照合済み、確認日2026-12-24）。",
+ "overtime": null,
+ "overtimeNote": "未確認（完全網羅工程の機械生成バッチのため未調査）",
+ "locationLabel": "本社：東京都港区（有価証券報告書の本店所在地に基づく。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "EDINET業種「サービス業」の上場企業（東証プライム、本社東京都港区）。完全網羅工程の機械生成バッチで追加し、事業内容の精査は未実施（業種・職種軸はEDINET業種からの機械割当）。公式URLはgBizINFO掲載情報ではhttpsで確認できなかったため、公式サイトを個別に確認して採用しています。職種軸は事業実態に合わせて個別上書きしています（理由はtools/BATCH_PIPELINE.md）。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "コンサル"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "東京都港区",
+ "listed": "東証プライム",
+ "officialUrl": "https://www.msols.com/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XT2O.pdf",
+  "https://www.msols.com/"
+ ],
+ "checkedAt": "2026-12-24"
+},
+{
+ "id": "sec-9173",
+ "name": "東海汽船",
+ "industry": "海運業（EDINET業種）",
+ "rank": null,
+ "salary": 874.8,
+ "salaryNote": "2025年12月期有価証券報告書・提出会社単体195名（平均年齢42.5歳、平均勤続15.7年、原文8,748,246円＝874.8万円）。算出対象注記（原文）: ２平均年間給与は、賞与及び基準外賃金を含んでおります。完全網羅工程の機械生成バッチ（EDINET原文CSV由来値を機械照合済み、確認日2026-12-24）。",
+ "overtime": null,
+ "overtimeNote": "未確認（完全網羅工程の機械生成バッチのため未調査）",
+ "locationLabel": "本社：東京都港区（有価証券報告書の本店所在地に基づく。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "海運業（事業概要はgBizINFO掲載情報に基づく要約。gBizINFO掲載情報は更新日が古い場合があり、現在の事業内容と異なる可能性があります。EDINET業種「海運業」による機械分類で、事業内容の精査は未実施）公式URLはgBizINFO掲載情報ではhttpsで確認できなかったため、公式サイトを個別に確認して採用しています。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "インフラ・交通"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "東京都港区",
+ "listed": "東証スタンダード",
+ "officialUrl": "https://www.tokaikisen.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XTPA.pdf",
+  "https://www.tokaikisen.co.jp/"
+ ],
+ "checkedAt": "2026-12-24"
+},
+{
+ "id": "sec-2117",
+ "name": "ウェルネオシュガー",
+ "industry": "食料品（EDINET業種）",
+ "rank": null,
+ "salary": 793.4,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体450名（平均年齢42.3歳、平均勤続17.8年、原文7,934,417円＝793.4万円）。算出対象注記（原文）: ３．平均年間給与は、賞与および基準外賃金を含んでいます。完全網羅工程の機械生成バッチ（EDINET原文CSV由来値を機械照合済み、確認日2026-12-24）。",
+ "overtime": null,
+ "overtimeNote": "未確認（完全網羅工程の機械生成バッチのため未調査）",
+ "locationLabel": "本社：東京都中央区（有価証券報告書の本店所在地に基づく。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "EDINET業種「食料品」の上場企業（東証プライム、本社東京都中央区）。完全網羅工程の機械生成バッチで追加し、事業内容の精査は未実施（業種・職種軸はEDINET業種からの機械割当）。公式URLはgBizINFO掲載情報ではhttpsで確認できなかったため、公式サイトを個別に確認して採用しています。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "メーカー"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "東京都中央区",
+ "listed": "東証プライム",
+ "officialUrl": "https://www.wellneo-sugar.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YIPK.pdf",
+  "https://www.wellneo-sugar.co.jp/"
+ ],
+ "checkedAt": "2026-12-24"
+},
+{
+ "id": "sec-4004",
+ "name": "レゾナック・ホールディングス",
+ "industry": "化学（EDINET業種）",
+ "rank": null,
+ "salary": 1131.9,
+ "salaryNote": "2025年12月期有価証券報告書・提出会社単体346名（平均年齢46.3歳、平均勤続16.2年、原文11,319,076円＝1131.9万円）。算出対象注記（原文）: (2）提出会社の状況2025年12月31日現在従業員数（名）平均年齢（歳）平均勤続年数（年）平均年間給与（円）346(25)46.316.211,319,076（注）１従業員数は就業人員であり、社外への出向者を除き、社外から受け入れた出向者を含みます。完全網羅工程の機械生成バッチ（EDINET原文CSV由来値を機械照合済み、確認日2026-12-24）。",
+ "overtime": null,
+ "overtimeNote": "未確認（完全網羅工程の機械生成バッチのため未調査）",
+ "locationLabel": "本社：東京都港区（有価証券報告書の本店所在地に基づく。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "EDINET業種「化学」の上場企業（東証プライム、本社東京都港区）。完全網羅工程の機械生成バッチで追加し、事業内容の精査は未実施（業種・職種軸はEDINET業種からの機械割当）。公式URLはgBizINFO掲載情報ではhttpsで確認できなかったため、公式サイトを個別に確認して採用しています。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "メーカー"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "東京都港区",
+ "listed": "東証プライム",
+ "officialUrl": "https://www.resonac.com/jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XTT8.pdf",
+  "https://www.resonac.com/jp/"
+ ],
+ "checkedAt": "2026-12-24"
+},
+{
+ "id": "sec-6361",
+ "name": "荏原製作所",
+ "industry": "機械（EDINET業種）",
+ "rank": null,
+ "salary": 980.2,
+ "salaryNote": "2025年12月期有価証券報告書・提出会社単体5,489名（平均年齢43.1歳、平均勤続14.4年、原文9,801,912円＝980.2万円）。算出対象注記（原文）: ２．平均年間給与は、賞与及び基準外賃金を含んでいます。完全網羅工程の機械生成バッチ（EDINET原文CSV由来値を機械照合済み、確認日2026-12-24）。",
+ "overtime": null,
+ "overtimeNote": "未確認（完全網羅工程の機械生成バッチのため未調査）",
+ "locationLabel": "本社：東京都大田区（有価証券報告書の本店所在地に基づく。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "一般機器具製造業（事業概要はgBizINFO掲載情報に基づく要約。gBizINFO掲載情報は更新日が古い場合があり、現在の事業内容と異なる可能性があります。EDINET業種「機械」による機械分類で、事業内容の精査は未実施）公式URLはgBizINFO掲載情報ではhttpsで確認できなかったため、公式サイトを個別に確認して採用しています。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "メーカー"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "東京都大田区",
+ "listed": "東証プライム",
+ "officialUrl": "https://www.ebara.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XS6E.pdf",
+  "https://www.ebara.co.jp/"
+ ],
+ "checkedAt": "2026-12-24"
+},
+{
+ "id": "sec-6952",
+ "name": "カシオ計算機",
+ "industry": "電気機器（EDINET業種）",
+ "rank": null,
+ "salary": 838.4,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体2,053名（平均年齢44.6歳、平均勤続15.7年、原文8,384,000円＝838.4万円）。算出対象注記（原文）: ２平均年間給与は、賞与及び基準外賃金を含んでおります。完全網羅工程の機械生成バッチ（EDINET原文CSV由来値を機械照合済み、確認日2026-12-24）。",
+ "overtime": null,
+ "overtimeNote": "未確認（完全網羅工程の機械生成バッチのため未調査）",
+ "locationLabel": "本社：東京都渋谷区（有価証券報告書の本店所在地に基づく。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "電卓、電子文具、電子時計、電子楽器、デジタルカメラ、通信機器、システム機器、電子デバイスなどの開発および販売（事業概要はgBizINFO掲載情報に基づく要約。gBizINFO掲載情報は更新日が古い場合があり、現在の事業内容と異なる可能性があります。EDINET業種「電気機器」による機械分類で、事業内容の精査は未実施）公式URLはgBizINFO掲載情報ではhttpsで確認できなかったため、公式サイトを個別に確認して採用しています。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "メーカー"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "東京都渋谷区",
+ "listed": "東証プライム",
+ "officialUrl": "https://www.casio.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YJ1H.pdf",
+  "https://www.casio.co.jp/"
+ ],
+ "checkedAt": "2026-12-24"
+},
+{
+ "id": "sec-9074",
+ "name": "日本石油輸送",
+ "industry": "陸運業（EDINET業種）",
+ "rank": null,
+ "salary": 715.1,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体161名（平均年齢40.7歳、平均勤続14.8年、原文7,151,000円＝715.1万円）。算出対象注記（原文）: ２平均年間給与は、賞与および基準外賃金を含んでおります。完全網羅工程の機械生成バッチ（EDINET原文CSV由来値を機械照合済み、確認日2026-12-24）。",
+ "overtime": null,
+ "overtimeNote": "未確認（完全網羅工程の機械生成バッチのため未調査）",
+ "locationLabel": "本社：東京都品川区（有価証券報告書の本店所在地に基づく。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "■石油製品（ガソリン・灯油等）の鉄道タンク車輸送・貨物自動車輸送 ■高圧ガス（LNG等）の鉄道コンテナ輸送・貨物自動車輸送および複合一貫輸送 ■石油化学製品等の鉄道コンテナ輸送・貨物自動車輸送ならびに国内および国際複合一貫輸送、各種コンテナのリース ■鉄道用冷蔵・冷凍コンテナ等のレンタル・リース ■不動産賃貸 ■太陽光…（事業概要はgBizINFO掲載情報に基づく要約。gBizINFO掲載情報は更新日が古い場合があり、現在の事業内容と異なる可能性があります。EDINET業種「陸運業」による機械分類で、事業内容の精査は未実施）公式URLはgBizINFO掲載情報ではhttpsで確認できなかったため、公式サイトを個別に確認して採用しています。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "インフラ・交通"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "東京都品川区",
+ "listed": "東証スタンダード",
+ "officialUrl": "https://www.jot.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YC3A.pdf",
+  "https://www.jot.co.jp/"
+ ],
+ "checkedAt": "2026-12-24"
+},
+{
+ "id": "sec-9960",
+ "name": "東テク",
+ "industry": "卸売業（EDINET業種）",
+ "rank": null,
+ "salary": 918.4,
+ "salaryNote": "2026年3月期有価証券報告書・提出会社単体1,171名（平均年齢41.0歳、平均勤続11.0年、原文9,184,178円＝918.4万円）。算出対象注記（原文）: ２．平均年間給与は、基準外賃金及び賞与を含んでおります。完全網羅工程の機械生成バッチ（EDINET原文CSV由来値を機械照合済み、確認日2026-12-24）。",
+ "overtime": null,
+ "overtimeNote": "未確認（完全網羅工程の機械生成バッチのため未調査）",
+ "locationLabel": "本社：東京都中央区（有価証券報告書の本店所在地に基づく。勤務地・配属は未確認）",
+ "englishLabel": "未確認",
+ "transferLabel": "未確認",
+ "scores": {
+  "location": null,
+  "english": null,
+  "transfer": null,
+  "fit": null
+ },
+ "note": "EDINET業種「卸売業」の上場企業（東証プライム、本社東京都中央区）。完全網羅工程の機械生成バッチで追加し、事業内容の精査は未実施（業種・職種軸はEDINET業種からの機械割当）。公式URLはgBizINFO掲載情報ではhttpsで確認できなかったため、公式サイトを個別に確認して採用しています。",
+ "unconfirmed": [
+  "勤務地・配属",
+  "転勤・海外駐在",
+  "残業",
+  "英語要件",
+  "裁量・成長環境",
+  "29卒要項"
+ ],
+ "jobAxes": [
+  "法人営業・ソリューション営業"
+ ],
+ "locationCat": "unknown",
+ "transferCat": "unknown",
+ "englishCat": "unknown",
+ "discretion": {
+  "level": "unknown",
+  "note": "若手裁量・成長環境の公式情報は未確認"
+ },
+ "qualLinks": {},
+ "recruit29": {
+  "status": "未確認",
+  "deadline": null,
+  "englishRequirement": null,
+  "locationCourse": null,
+  "sourceUrl": null,
+  "confirmedAt": null
+ },
+ "hq": "東京都中央区",
+ "listed": "東証プライム",
+ "officialUrl": "https://www.totech.co.jp/",
+ "sourceUrls": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YGTS.pdf",
+  "https://www.totech.co.jp/"
  ],
  "checkedAt": "2026-12-24"
 }
