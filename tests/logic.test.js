@@ -3025,6 +3025,15 @@ ok("完全網羅工程第16回50社バッチ（v0.49.0）", () => {
   assert.strictEqual(batch.filter((c) => c.hq.startsWith("大阪府")).length, 9);
   assert.ok(!companies.some((c) => c.id === "sec-4615"), "株式交換で上場廃止予定の神東塗料は収録しない");
   assert.ok(!companies.some((c) => c.id === "sec-6727"), "監理銘柄（確認中）のワコムは収録しない");
+  // 監査必須修正・低指摘（集計・数値は不変）
+  const byId16 = (id) => companies.find((c) => c.id === id);
+  assert.ok(byId16("sec-5357").note.includes("改善期間中（2027年3月まで）") && byId16("sec-5357").note.includes("34.2%") && byId16("sec-5357").note.includes("2027-10-01上場廃止の可能性") && byId16("sec-5357").note.includes("2027年3月時点で再確認が必要"));
+  assert.ok(byId16("sec-5357").sourceUrls.includes("https://www.release.tdnet.info/inbs/140120260629582856.pdf"));
+  assert.ok(byId16("sec-5969").salaryNote.includes("84名") && byId16("sec-5969").salaryNote.includes("代表性は限られる"));
+  assert.ok(byId16("sec-5952").salaryNote.includes("87名") && byId16("sec-5952").salaryNote.includes("代表性は限られる"));
+  assert.ok(byId16("sec-7128").salaryNote.includes("従業員数の算出方法を一部変更") && byId16("sec-7128").salaryNote.includes("兼務者を除外"));
+  assert.ok(byId16("sec-8190").note.includes("岡谷不動産") && byId16("sec-8190").note.includes("10.002%") && byId16("sec-8190").sourceUrls.includes("https://www.release.tdnet.info/inbs/140120260817522045.pdf"));
+  assert.ok(byId16("sec-3088").salaryNote.includes("最大人員会社はココカラファインヘルスケアであり、マツモトキヨシではない"));
   for (const c of batch) {
     assert.ok(c.salary >= 450 && c.salaryNote && c.hq && c.listed, c.id);
     assert.ok(/^https:\/\//.test(c.officialUrl), c.id);
