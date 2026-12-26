@@ -206,7 +206,7 @@ ok("収録450万円以上・初期表示700万円", () => {
 
 ok("パイロット追加企業: 公式出典・450万円以上・未評価", () => {
   const pilot = companies.filter((c) => c.rank === null);
-  assert.strictEqual(pilot.length, 1672, "パイロット第1〜第24バッチ＋完全網羅第1〜第23回50社バッチ計1622社: " + pilot.length);
+  assert.strictEqual(pilot.length, 1672, "パイロット第1〜第24バッチ＋完全網羅第1〜第24回50社バッチ計1672社: " + pilot.length);
   for (const c of pilot) {
     assert.ok(c.salary >= 450, c.id + " salary=" + c.salary);
     assert.ok(c.salaryNote, c.id + " salaryNote");
