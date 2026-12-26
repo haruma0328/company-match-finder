@@ -3755,7 +3755,21 @@ ok("完全網羅工程第28回50社バッチ（v0.61.0）", () => {
   assert.strictEqual(meta.tool, "company-match-finder v0.61.0");
   assert.strictEqual(meta.changelog[0].version, "0.61.0");
   assert.ok(meta.changelog[0].change.includes("第28回50社バッチ"));
-  assert.ok(meta.changelog[0].change.includes("監査・保存・公開待ち"));
+  assert.ok(meta.changelog[0].change.includes("監査条件付きPASSの必須修正2件"));
+  assert.ok(meta.changelog[0].change.includes("公式URLは48社"));
+  // 監査必須修正・低指摘の反映
+  for (const id of ["sec-9896", "sec-9929"]) {
+    assert.ok(byId28(id).salaryNote.includes("公式URLは監査時・2026-12-27再確認時とも直接到達できず未確認"), id);
+    assert.ok(byId28(id).salaryNote.includes("リンク切れとは断定しない"), id);
+  }
+  assert.ok(!byId28("sec-4448").salaryNote.includes("注記（原文）:注記（原文）"));
+  assert.strictEqual(byId28("sec-3537").hq, "大阪府大阪市中央区");
+  assert.ok(byId28("sec-9401").salaryNote.includes("448.6万円で、収録下限450万円を下回る"));
+  assert.ok(byId28("sec-5707").salaryNote.includes("2026年6月の定時株主総会で承認済み"));
+  assert.ok(byId28("sec-5707").salaryNote.includes("2027年4月1日"));
+  assert.ok(byId28("sec-5707").sourceUrls.includes("https://www.toho-zinc.co.jp/eng/company/"));
+  assert.ok(byId28("sec-4448").sourceUrls.some((u) => u.includes("houjin-bangou.nta.go.jp")));
+  assert.ok(byId28("sec-2737").sourceUrls.some((u) => u.includes("houjin-bangou.nta.go.jp")));
   assert.strictEqual(meta.changelog[1].version, "0.60.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
   assert.ok(indexHtml.includes("v0.61.0") && indexHtml.includes("企業1900社を収録"));
