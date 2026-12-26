@@ -3349,6 +3349,12 @@ ok("完全網羅工程第23回50社バッチ（v0.56.0）", () => {
     assert.ok(c.unconfirmed.includes("29卒要項"), c.id);
     assert.ok(c.locationLabel.includes("勤務地・配属は未確認"), c.id);
   }
+  assert.ok(byId23("sec-8018").salaryNote.includes("通勤手当を含んでおりません"), "三共生興 注記4完結");
+  assert.ok(byId23("sec-8018").salaryNote.includes("従業員数が43名増加") && byId23("sec-8018").salaryNote.includes("三共生興アパレルファッション株式会社を吸収合併"), "三共生興 注記5併記");
+  assert.strictEqual(byId23("sec-5184").hq, "兵庫県神戸市中央区", "ニチリン hq維持");
+  assert.ok(byId23("sec-5184").locationLabel.includes("登記上の本店所在地") && byId23("sec-5184").locationLabel.includes("姫路市別所町佐土1118番地"), "ニチリン 登記本店・連絡場所併記");
+  assert.ok(byId23("sec-9708").note.includes("流通株式比率は26.11%"), "帝国ホテル 流通株式比率note");
+  assert.ok(byId23("sec-2445").note.includes("2026年3月30日付で東証プライム市場からスタンダード市場へ"), "タカミヤ 市場区分変更note");
   assert.strictEqual(meta.dataVersion, "0.56.0");
   assert.strictEqual(meta.changelog[0].version, "0.56.0");
   assert.ok(meta.changelog[0].change.includes("第23回50社バッチ"));
