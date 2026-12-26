@@ -3829,6 +3829,22 @@ ok("完全網羅工程第29回50社バッチ（v0.62.0）", () => {
   assert.ok(byId29("sec-7085").salaryNote.includes("442.2万円"));
   assert.ok(byId29("sec-3035").salaryNote.includes("算出対象注記"));
   assert.ok(byId29("sec-6228").salaryNote.includes("特別調査委員会"));
+  // 監査必須修正3件・低指摘
+  assert.ok(byId29("sec-6228").salaryNote.includes("再審査に係る猶予期間入り（2026年6月18日〜2027年6月18日"));
+  assert.ok(byId29("sec-6228").salaryNote.includes("適合しない場合は上場廃止"));
+  assert.ok(byId29("sec-6228").sourceUrls.includes("https://www.jpx.co.jp/news/1023/20260618-12.html"));
+  assert.ok(byId29("sec-3159").salaryNote.includes("流通株式比率24.9%"));
+  assert.ok(byId29("sec-3159").salaryNote.includes("改善期間入り"));
+  assert.ok(byId29("sec-3159").salaryNote.includes("2027年8月1日に上場廃止"));
+  assert.ok(byId29("sec-3159").sourceUrls.some((u) => u.includes("140120260407599225")));
+  for (const id of ["sec-8070", "sec-3802"]) {
+    assert.ok(byId29(id).salaryNote.includes("公式URLは監査実測で直接到達できず未確認"), id);
+    assert.ok(byId29(id).salaryNote.includes("リンク切れとは断定しない"), id);
+  }
+  assert.strictEqual((byId29("sec-3035").salaryNote.match(/算出対象注記なし/g) || []).length, 1);
+  assert.ok(byId29("sec-485a").locationLabel.includes("赤坂九丁目7番1号ミッドタウン・タワー43階"));
+  assert.ok(byId29("sec-7368").locationLabel.includes("東京本社は東京都港区"));
+  assert.ok(byId29("sec-3156").salaryNote.includes("契約社員・嘱託社員を従業員に含める"));
   for (const c of batch) {
     assert.ok(c.salary >= 450 && c.salaryNote && c.hq && c.listed, c.id);
     assert.ok(/^https:\/\//.test(c.officialUrl), c.id);
@@ -3843,7 +3859,7 @@ ok("完全網羅工程第29回50社バッチ（v0.62.0）", () => {
   assert.strictEqual(meta.tool, "company-match-finder v0.62.0");
   assert.strictEqual(meta.changelog[0].version, "0.62.0");
   assert.ok(meta.changelog[0].change.includes("第29回50社バッチ"));
-  assert.ok(meta.changelog[0].change.includes("公式URLは8社"));
+  assert.ok(meta.changelog[0].change.includes("公式URLは監査実測で48社"));
   assert.strictEqual(meta.changelog[1].version, "0.61.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
   assert.ok(indexHtml.includes("v0.62.0") && indexHtml.includes("企業1950社を収録"));
