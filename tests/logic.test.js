@@ -163,7 +163,7 @@ ok("B→A書き出し: 共通仕様 schemaVersion 1 の形式", () => {
   assert.strictEqual(payload.companies.length, 2);
   const nri = payload.companies.find((c) => c.id === "nri");
   assert.deepStrictEqual(Object.keys(nri),
-    ["id", "name", "industry", "axes", "summary", "avgSalaryManYen", "salaryNote", "hq", "listed", "officialUrl", "sourceUrls", "checkedAt", "confidence"]);
+    ["id", "name", "industry", "axes", "summary", "avgSalaryManYen", "salaryNote", "hq", "listed", "officialUrl", "sourceUrls", "checkedAt", "confidence", "employees", "avgAge", "avgTenureYears", "deadlines"]);
   assert.ok(nri.salaryNote.includes("2026年3月期有報・提出会社単体"), nri.salaryNote);
   assert.strictEqual(JSON.stringify(nri.axes), JSON.stringify(["ITコンサル・上流SIer"])); // vm経由配列のためJSON比較
   assert.strictEqual(nri.avgSalaryManYen, 1332.6);
@@ -2443,7 +2443,7 @@ ok("第24バッチ: 20社追加で500社・450〜700万円帯10社・東京比�
   assert.ok(!indexHtml.includes("changelogBody") && !indexHtml.includes("更新履歴"), "indexに更新履歴表示なし");
   assert.ok(!appJs.includes("changelogBody") && !appJs.includes("meta.changelog"), "app.jsに更新履歴描画なし");
   assert.ok(!styleCss.includes(".changelog"), "cssに更新履歴用スタイルなし");
-  assert.ok(indexHtml.includes("v0.65.0") && indexHtml.includes('id="sourceLine"'), "バージョン表記と出典行は維持");
+  assert.ok(indexHtml.includes("v0.66.0") && indexHtml.includes('id="sourceLine"'), "バージョン表記と出典行は維持");
 });
 
 
@@ -2567,7 +2567,7 @@ ok("v0.34.0完全網羅初回50社バッチ: 機械生成50社追加で550社・
   assert.ok(meta.changelog[31].change.includes("初回50社バッチ"));
   assert.ok(meta.changelog[31].change.includes("450〜700万円帯27社／700万円以上23社"));
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.65.0") && indexHtml.includes("企業2100社を収録"));
+  assert.ok(indexHtml.includes("v0.66.0") && indexHtml.includes("企業2100社を収録"));
   assert.ok(!indexHtml.includes("更新履歴"), "更新履歴は表示しない");
   assert.ok(indexHtml.includes("機械生成バッチ分（業種が「○○（EDINET業種）」表記の企業）は、職種軸をEDINET業種から粗く割り当てており、事業実態と異なる場合があります"),
     "職種軸フィルター欄に機械割当の粗さを明記");
@@ -2632,7 +2632,7 @@ ok("v0.35.0完全網羅第2回50社バッチ: 機械生成50社追加で600社�
   assert.ok(meta.changelog[13].change.includes("450〜700万円帯25社:"));
   assert.strictEqual(meta.changelog[29].version, "0.36.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.65.0") && indexHtml.includes("企業2100社を収録"));
+  assert.ok(indexHtml.includes("v0.66.0") && indexHtml.includes("企業2100社を収録"));
 });
 
 ok("v0.36.0完全網羅第3回50社バッチ: 要確認層目視処理を経て50社追加で650社・帯域27/23・補正値・未評価", () => {
@@ -2668,7 +2668,7 @@ ok("v0.36.0完全網羅第3回50社バッチ: 要確認層目視処理を経て5
   assert.ok(meta.changelog[13].change.includes("第19回50社バッチ"));
   assert.strictEqual(meta.changelog[29].version, "0.36.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.65.0") && indexHtml.includes("企業2100社を収録"));
+  assert.ok(indexHtml.includes("v0.66.0") && indexHtml.includes("企業2100社を収録"));
 });
 
 ok("v0.37.0完全網羅第4回50社バッチ: APIなし手作業選定38社＋プール残候補12社で700社・帯域25/25・未評価", () => {
@@ -2694,7 +2694,7 @@ ok("v0.37.0完全網羅第4回50社バッチ: APIなし手作業選定38社＋�
   assert.ok(meta.changelog[13].change.includes("第19回50社バッチ"));
   assert.strictEqual(meta.changelog[29].version, "0.36.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.65.0") && indexHtml.includes("企業2100社を収録"));
+  assert.ok(indexHtml.includes("v0.66.0") && indexHtml.includes("企業2100社を収録"));
 });
 
 ok("v0.38.0完全網羅第5回50社バッチ: APIなし手作業選定50社で750社・帯域25/25・未評価", () => {
@@ -2723,7 +2723,7 @@ ok("v0.38.0完全網羅第5回50社バッチ: APIなし手作業選定50社で75
   assert.ok(meta.changelog[13].change.includes("第19回50社バッチ"));
   assert.strictEqual(meta.changelog[28].version, "0.37.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.65.0") && indexHtml.includes("企業2100社を収録"));
+  assert.ok(indexHtml.includes("v0.66.0") && indexHtml.includes("企業2100社を収録"));
 });
 
 ok("v0.39.0完全網羅第6回50社バッチ: APIなし手作業選定50社で800社・帯域25/25・未評価", () => {
@@ -2751,7 +2751,7 @@ ok("v0.39.0完全網羅第6回50社バッチ: APIなし手作業選定50社で80
   assert.ok(meta.changelog[13].change.includes("第19回50社バッチ"));
   assert.strictEqual(meta.changelog[26].version, "0.39.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.65.0") && indexHtml.includes("企業2100社を収録"));
+  assert.ok(indexHtml.includes("v0.66.0") && indexHtml.includes("企業2100社を収録"));
 });
 
 ok("完全網羅工程第7回50社バッチ（v0.40.0）", () => {
@@ -2779,7 +2779,7 @@ ok("完全網羅工程第7回50社バッチ（v0.40.0）", () => {
   assert.ok(meta.changelog[13].change.includes("第19回50社バッチ"));
   assert.strictEqual(meta.changelog[26].version, "0.39.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.65.0") && indexHtml.includes("企業2100社を収録"));
+  assert.ok(indexHtml.includes("v0.66.0") && indexHtml.includes("企業2100社を収録"));
 });
 
 ok("完全網羅工程第8回50社バッチ（v0.41.0）", () => {
@@ -2806,7 +2806,7 @@ ok("完全網羅工程第8回50社バッチ（v0.41.0）", () => {
   assert.ok(meta.changelog[13].change.includes("第19回50社バッチ"));
   assert.strictEqual(meta.changelog[25].version, "0.40.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.65.0") && indexHtml.includes("企業2100社を収録"));
+  assert.ok(indexHtml.includes("v0.66.0") && indexHtml.includes("企業2100社を収録"));
 });
 
 ok("完全網羅工程第9回50社バッチ（v0.42.0）", () => {
@@ -2833,7 +2833,7 @@ ok("完全網羅工程第9回50社バッチ（v0.42.0）", () => {
   assert.ok(meta.changelog[13].change.includes("第19回50社バッチ"));
   assert.strictEqual(meta.changelog[24].version, "0.41.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.65.0") && indexHtml.includes("企業2100社を収録"));
+  assert.ok(indexHtml.includes("v0.66.0") && indexHtml.includes("企業2100社を収録"));
 });
 
 ok("完全網羅工程第10回50社バッチ（v0.43.0）", () => {
@@ -2863,7 +2863,7 @@ ok("完全網羅工程第10回50社バッチ（v0.43.0）", () => {
   assert.ok(meta.changelog[13].change.includes("第19回50社バッチ"));
   assert.strictEqual(meta.changelog[23].version, "0.42.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.65.0") && indexHtml.includes("企業2100社を収録"));
+  assert.ok(indexHtml.includes("v0.66.0") && indexHtml.includes("企業2100社を収録"));
 });
 
 ok("完全網羅工程第11回50社バッチ（v0.44.0）", () => {
@@ -2888,7 +2888,7 @@ ok("完全網羅工程第11回50社バッチ（v0.44.0）", () => {
   assert.ok(meta.changelog[13].change.includes("第19回50社バッチ"));
   assert.strictEqual(meta.changelog[22].version, "0.43.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.65.0") && indexHtml.includes("企業2100社を収録"));
+  assert.ok(indexHtml.includes("v0.66.0") && indexHtml.includes("企業2100社を収録"));
 });
 
 ok("完全網羅工程第12回50社バッチ（v0.45.0）", () => {
@@ -2926,7 +2926,7 @@ ok("完全網羅工程第12回50社バッチ（v0.45.0）", () => {
   assert.ok(meta.changelog[13].change.includes("第19回50社バッチ"));
   assert.strictEqual(meta.changelog[21].version, "0.44.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.65.0") && indexHtml.includes("企業2100社を収録"));
+  assert.ok(indexHtml.includes("v0.66.0") && indexHtml.includes("企業2100社を収録"));
 });
 
 ok("完全網羅工程第13回50社バッチ（v0.46.0）", () => {
@@ -2954,7 +2954,7 @@ ok("完全網羅工程第13回50社バッチ（v0.46.0）", () => {
   assert.ok(meta.changelog[13].change.includes("第19回50社バッチ"));
   assert.strictEqual(meta.changelog[20].version, "0.45.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.65.0") && indexHtml.includes("企業2100社を収録"));
+  assert.ok(indexHtml.includes("v0.66.0") && indexHtml.includes("企業2100社を収録"));
 });
 
 ok("完全網羅工程第14回50社バッチ（v0.47.0）", () => {
@@ -2983,7 +2983,7 @@ ok("完全網羅工程第14回50社バッチ（v0.47.0）", () => {
   assert.ok(meta.changelog[13].change.includes("第19回50社バッチ"));
   assert.strictEqual(meta.changelog[19].version, "0.46.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.65.0") && indexHtml.includes("企業2100社を収録"));
+  assert.ok(indexHtml.includes("v0.66.0") && indexHtml.includes("企業2100社を収録"));
 });
 
 ok("完全網羅工程第15回50社バッチ（v0.48.0）", () => {
@@ -3011,7 +3011,7 @@ ok("完全網羅工程第15回50社バッチ（v0.48.0）", () => {
   assert.ok(meta.changelog[13].change.includes("第19回50社バッチ"));
   assert.strictEqual(meta.changelog[15].version, "0.50.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.65.0") && indexHtml.includes("企業2100社を収録"));
+  assert.ok(indexHtml.includes("v0.66.0") && indexHtml.includes("企業2100社を収録"));
 });
 
 ok("完全網羅工程第16回50社バッチ（v0.49.0）", () => {
@@ -3049,7 +3049,7 @@ ok("完全網羅工程第16回50社バッチ（v0.49.0）", () => {
   assert.ok(meta.changelog[13].change.includes("第19回50社バッチ"));
   assert.strictEqual(meta.changelog[15].version, "0.50.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.65.0") && indexHtml.includes("企業2100社を収録"));
+  assert.ok(indexHtml.includes("v0.66.0") && indexHtml.includes("企業2100社を収録"));
 });
 
 
@@ -3083,7 +3083,7 @@ ok("完全網羅工程第17回50社バッチ（v0.50.0）", () => {
   assert.ok(meta.changelog[13].change.includes("第19回50社バッチ"));
   assert.strictEqual(meta.changelog[13].version, "0.52.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.65.0") && indexHtml.includes("企業2100社を収録"));
+  assert.ok(indexHtml.includes("v0.66.0") && indexHtml.includes("企業2100社を収録"));
 });
 
 ok("完全網羅工程第18回50社バッチ（v0.51.0）", () => {
@@ -3117,7 +3117,7 @@ ok("完全網羅工程第18回50社バッチ（v0.51.0）", () => {
   assert.ok(meta.changelog[13].change.includes("第19回50社バッチ"));
   assert.strictEqual(meta.changelog[13].version, "0.52.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.65.0") && indexHtml.includes("企業2100社を収録"));
+  assert.ok(indexHtml.includes("v0.66.0") && indexHtml.includes("企業2100社を収録"));
 });
 
 ok("完全網羅工程第19回50社バッチ（v0.52.0）", () => {
@@ -3161,7 +3161,7 @@ ok("完全網羅工程第19回50社バッチ（v0.52.0）", () => {
   assert.ok(meta.changelog[13].change.includes("第19回50社バッチ"));
   assert.strictEqual(meta.changelog[13].version, "0.52.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.65.0") && indexHtml.includes("企業2100社を収録"));
+  assert.ok(indexHtml.includes("v0.66.0") && indexHtml.includes("企業2100社を収録"));
 });
 
 ok("完全網羅工程第20回50社バッチ（v0.53.0）", () => {
@@ -3224,7 +3224,7 @@ ok("完全網羅工程第20回50社バッチ（v0.53.0）", () => {
   assert.ok(meta.changelog[12].change.includes("第20回50社バッチ"));
   assert.strictEqual(meta.changelog[13].version, "0.52.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.65.0") && indexHtml.includes("企業2100社を収録"));
+  assert.ok(indexHtml.includes("v0.66.0") && indexHtml.includes("企業2100社を収録"));
 });
 
 
@@ -3259,7 +3259,7 @@ ok("完全網羅工程第21回50社バッチ（v0.54.0）", () => {
   assert.ok(meta.changelog[11].change.includes("第21回50社バッチ"));
   assert.strictEqual(meta.changelog[12].version, "0.53.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.65.0") && indexHtml.includes("企業2100社を収録"));
+  assert.ok(indexHtml.includes("v0.66.0") && indexHtml.includes("企業2100社を収録"));
 });
 
 
@@ -3298,7 +3298,7 @@ ok("完全網羅工程第22回50社バッチ（v0.55.0）", () => {
   assert.ok(meta.changelog[10].change.includes("第22回50社バッチ"));
   assert.strictEqual(meta.changelog[11].version, "0.54.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.65.0") && indexHtml.includes("企業2100社を収録"));
+  assert.ok(indexHtml.includes("v0.66.0") && indexHtml.includes("企業2100社を収録"));
 });
 
 
@@ -3360,7 +3360,7 @@ ok("完全網羅工程第23回50社バッチ（v0.56.0）", () => {
   assert.ok(meta.changelog[9].change.includes("第23回50社バッチ"));
   assert.strictEqual(meta.changelog[10].version, "0.55.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.65.0") && indexHtml.includes("企業2100社を収録"));
+  assert.ok(indexHtml.includes("v0.66.0") && indexHtml.includes("企業2100社を収録"));
 });
 
 ok("完全網羅工程第24回50社バッチ（v0.57.0）", () => {
@@ -3426,7 +3426,7 @@ ok("完全網羅工程第24回50社バッチ（v0.57.0）", () => {
   assert.ok(meta.changelog[8].change.includes("第24回50社バッチ"));
   assert.strictEqual(meta.changelog[9].version, "0.56.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.65.0") && indexHtml.includes("企業2100社を収録"));
+  assert.ok(indexHtml.includes("v0.66.0") && indexHtml.includes("企業2100社を収録"));
 });
 
 ok("完全網羅工程第25回50社バッチ（v0.58.0）", () => {
@@ -3527,7 +3527,7 @@ ok("完全網羅工程第25回50社バッチ（v0.58.0）", () => {
   assert.ok(meta.changelog[7].change.includes("第25回50社バッチ"));
   assert.strictEqual(meta.changelog[8].version, "0.57.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.65.0") && indexHtml.includes("企業2100社を収録"));
+  assert.ok(indexHtml.includes("v0.66.0") && indexHtml.includes("企業2100社を収録"));
 });
 
 
@@ -3603,7 +3603,7 @@ ok("完全網羅工程第26回50社バッチ（v0.59.0）", () => {
   assert.ok(meta.changelog[5].change.includes("第27回50社バッチ"));
   assert.strictEqual(meta.changelog[7].version, "0.58.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.65.0") && indexHtml.includes("企業2100社を収録"));
+  assert.ok(indexHtml.includes("v0.66.0") && indexHtml.includes("企業2100社を収録"));
 });
 
 ok("完全網羅工程第27回50社バッチ（v0.60.0）", () => {
@@ -3683,7 +3683,7 @@ ok("完全網羅工程第27回50社バッチ（v0.60.0）", () => {
   assert.ok(meta.changelog[4].change.includes("第28回50社バッチ"));
   assert.strictEqual(meta.changelog[5].version, "0.60.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.65.0") && indexHtml.includes("企業2100社を収録"));
+  assert.ok(indexHtml.includes("v0.66.0") && indexHtml.includes("企業2100社を収録"));
 });
 
 
@@ -3772,7 +3772,7 @@ ok("完全網羅工程第28回50社バッチ（v0.61.0）", () => {
   assert.ok(byId28("sec-2737").sourceUrls.some((u) => u.includes("houjin-bangou.nta.go.jp")));
   assert.strictEqual(meta.changelog[5].version, "0.60.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.65.0") && indexHtml.includes("企業2100社を収録"));
+  assert.ok(indexHtml.includes("v0.66.0") && indexHtml.includes("企業2100社を収録"));
 });
 
 ok("完全網羅工程第29回50社バッチ（v0.62.0）", () => {
@@ -3862,7 +3862,7 @@ ok("完全網羅工程第29回50社バッチ（v0.62.0）", () => {
   assert.ok(meta.changelog[3].change.includes("公式URLは監査実測で48社"));
   assert.strictEqual(meta.changelog[4].version, "0.61.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.65.0") && indexHtml.includes("企業2100社を収録"));
+  assert.ok(indexHtml.includes("v0.66.0") && indexHtml.includes("企業2100社を収録"));
 });
 
 ok("完全網羅工程第30回50社バッチ（v0.63.0）", () => {
@@ -3953,7 +3953,7 @@ ok("完全網羅工程第31回50社バッチ（v0.64.0）", () => {
   assert.strictEqual(meta.changelog[2].version, "0.63.0");
   assert.strictEqual(meta.changelog[3].version, "0.62.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.65.0") && indexHtml.includes("企業2100社を収録"));
+  assert.ok(indexHtml.includes("v0.66.0") && indexHtml.includes("企業2100社を収録"));
 });
 
 ok("完全網羅工程第32回50社バッチ（v0.65.0）", () => {
@@ -4008,7 +4008,77 @@ ok("完全網羅工程第32回50社バッチ（v0.65.0）", () => {
   assert.ok(meta.changelog[0].change.includes("第32回50社バッチ"));
   assert.strictEqual(meta.changelog[1].version, "0.64.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.65.0") && indexHtml.includes("企業2100社を収録"));
+  assert.ok(indexHtml.includes("v0.66.0") && indexHtml.includes("企業2100社を収録"));
 });
+
+ok("フェーズ1: 指標構造化（metrics.js）と絞り込み・並び替え", () => {
+  vm.runInContext(fs.readFileSync(path.join(__dirname, "../js/metrics.js"), "utf8"), sandbox);
+  const metrics = sandbox.window.COMPANY_METRICS;
+  const mmeta = sandbox.window.COMPANY_METRICS_META;
+  assert.strictEqual(mmeta.total, companies.length);
+  assert.ok(mmeta.coverage.employees >= 2000, "従業員数カバー率");
+  assert.ok(mmeta.coverage.avgTenureYears >= 2000, "平均勤続カバー率");
+  const withM = L.attachMetrics(companies, metrics);
+  assert.ok(!("employees" in companies[0]), "元の企業レコードは変更しない");
+  const nri = withM.find((c) => c.id === "nri");
+  assert.strictEqual(nri.employees, 7982);
+  assert.strictEqual(nri.avgAge, 39.7);
+  const ab = withM.find((c) => c.id === "abeam");
+  assert.strictEqual(ab.employees, null, "未確認はnull");
+  // 監査必須修正: 「2026人事データ」の2026を人数と誤認しない（正しくは9,876名）
+  assert.strictEqual(withM.find((c) => c.id === "docomo").employees, 9876, "ドコモ従業員数");
+  // 監査必須修正: 平均年齢「才」表記の取りこぼし防止
+  assert.strictEqual(mmeta.coverage.avgAge, 2071, "平均年齢カバー率（才表記7社含む）");
+  for (const id of ["yamaha", "sec-9890", "sec-7414", "sec-5857", "sec-4886", "sec-4816", "sec-7521"]) {
+    assert.ok(metrics[id].avgAge != null, id + " 平均年齢（才表記）");
+  }
+  const r = L.filterCompanies(withM, { salaryMin: 450, tenureMin: 15, includeUnknown: true });
+  assert.ok(r.length > 0 && r.every((x) => x.company.avgTenureYears == null || x.company.avgTenureYears >= 15));
+  const sorted = L.sortConditionResults(
+    L.filterCompanies(withM, { salaryMin: 450, includeUnknown: true }), "tenure");
+  assert.ok(sorted[0].company.avgTenureYears >= sorted[1].company.avgTenureYears);
+  assert.strictEqual(sorted[sorted.length - 1].company.avgTenureYears, null, "未確認は末尾");
+  const norm = L.normalizePrefs(withM, { tenureMin: 10, employeesMin: 1000, sortBy: "deadline" });
+  assert.strictEqual(norm.tenureMin, 10);
+  assert.strictEqual(norm.employeesMin, 1000);
+  assert.strictEqual(norm.sortBy, "deadline");
+});
+
+ok("フェーズ1: 締切スキーマ（終了判定・要再確認・締切順・後方互換）", () => {
+  const sample = { id: "sample", name: "サンプル", deadlines: [
+    { type: "インターン", date: "2027-01-10", sourceUrl: "https://example.com/", confirmedAt: "2026-12-20" },
+    { type: "本選考", date: "2026-12-01", sourceUrl: "javascript:alert(1)", confirmedAt: "2026-10-01" },
+  ]};
+  const ds = L.normalizeDeadlines(sample);
+  assert.strictEqual(ds.length, 2);
+  assert.strictEqual(ds[0].date, "2026-12-01", "日付順");
+  assert.strictEqual(ds[0].sourceUrl, null, "http/https以外は除去");
+  assert.strictEqual(L.deadlineStatus(ds[0], "2026-12-27").state, "ended");
+  assert.strictEqual(L.deadlineStatus(ds[0], "2026-12-27").stale, true, "確認日から30日超は要再確認");
+  assert.strictEqual(L.deadlineStatus(ds[1], "2026-12-27").daysLeft, 14);
+  assert.strictEqual(L.nearestDeadline(sample, "2026-12-27").date, "2027-01-10", "終了は除く");
+  // 既存recruit29.deadlineの後方互換
+  const legacy = { recruit29: { deadline: "2027-02-01", sourceUrl: "https://example.com/", confirmedAt: "2026-12-25" } };
+  assert.strictEqual(L.normalizeDeadlines(legacy)[0].type, "本選考");
+  assert.deepStrictEqual(L.normalizeDeadlines({ recruit29: { deadline: null } }), []);
+  // 締切順: 未確認は末尾
+  const mk = (id, date) => ({ company: { id, name: id, deadlines: date ? [{ type: "本選考", date }] : [] },
+    evaluation: { matchRate: null, coverage: 100 } });
+  const sorted = L.sortConditionResults([mk("b", null), mk("a", "2027-03-01"), mk("c", "2027-01-01")], "deadline");
+  assert.deepStrictEqual(sorted.map((x) => x.company.id), ["c", "a", "b"]);
+  // 本番データに架空締切が入っていない
+  assert.ok(companies.every((c) => !c.deadlines || c.deadlines.length === 0));
+});
+
+ok("フェーズ1: B→A書き出しに指標・締切の任意項目が入る（schemaVersion 1維持）", () => {
+  const payload = L.buildExportPayload(
+    [{ id: "x", name: "X社", jobAxes: [], employees: 100, avgAge: 40.1, avgTenureYears: 12.3,
+       deadlines: [{ type: "本選考", date: "2027-01-10", sourceUrl: "https://example.com/", confirmedAt: "2026-12-20" }] }],
+    { exportedAt: "2026-12-27" });
+  assert.strictEqual(payload.schemaVersion, 1);
+  assert.strictEqual(payload.companies[0].employees, 100);
+  assert.strictEqual(payload.companies[0].deadlines[0].date, "2027-01-10");
+});
+
 
 console.log(`\n${passed} tests passed`);

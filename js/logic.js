@@ -89,6 +89,17 @@
       }
     }
 
+    if (prefs.tenureMin != null) {
+      var tv = company.avgTenureYears;
+      checks.push(check("tenure", "平均勤続年数", tv == null ? "unknown" : tv >= prefs.tenureMin ? "pass" : "fail",
+        tv == null ? "平均勤続年数は未確認" : "平均勤続 " + tv + "年（平均年収と同じ対象）／下限 " + prefs.tenureMin + "年"));
+    }
+    if (prefs.employeesMin != null) {
+      var ev2 = company.employees;
+      checks.push(check("employees", "従業員数", ev2 == null ? "unknown" : ev2 >= prefs.employeesMin ? "pass" : "fail",
+        ev2 == null ? "従業員数は未確認" : "従業員 " + ev2.toLocaleString() + "人（平均年収と同じ対象）／下限 " + prefs.employeesMin.toLocaleString() + "人"));
+    }
+
     if (prefs.englishPref === "none-confirmed") {
       var ec = company.englishCat;
       var est = ec === "none-confirmed" ? "pass" : ec === "none-found" ? "partial" : "unknown";
@@ -317,7 +328,7 @@
   // ---------- 並び替え（v0.20.0 で拡充） ----------
   // 既定は従来どおり条件マッチ度順。保存済みの旧値 "salary" は平均年収の高い順として引き継ぐ。
   // 平均年収が未確認の企業（3社）は、年収順（高い順・低い順とも）では末尾に置く。
-  var SORT_VALUES = ["match", "coverage", "salary", "salary-asc", "name", "rank"];
+  var SORT_VALUES = ["match", "coverage", "salary", "salary-asc", "tenure", "employees", "deadline", "name", "rank"];
   function normalizeSortBy(sortBy) {
     return SORT_VALUES.indexOf(sortBy) !== -1 ? sortBy : "match";
   }
@@ -341,6 +352,21 @@
         var diff = sortBy === "salary" ? sb - sa : sa - sb;
         return diff !== 0 ? diff : byName(a, b);
       }
+      if (sortBy === "tenure" || sortBy === "employees") {
+        var key = sortBy === "tenure" ? "avgTenureYears" : "employees";
+        var va = a.company[key], vb = b.company[key];
+        if (va == null && vb == null) return byName(a, b);
+        if (va == null) return 1;
+        if (vb == null) return -1;
+        return vb - va !== 0 ? vb - va : byName(a, b);
+      }
+      if (sortBy === "deadline") {
+        var da = nearestDeadline(a.company), db = nearestDeadline(b.company);
+        if (!da && !db) return byName(a, b);
+        if (!da) return 1; // 締切未確認・終了のみは末尾
+        if (!db) return -1;
+        return da.date < db.date ? -1 : da.date > db.date ? 1 : byName(a, b);
+      }
       if (sortBy === "name") return byName(a, b);
       if (sortBy === "rank") return byRank(a, b);
       if (sortBy === "coverage") {
@@ -363,6 +389,67 @@
     return (companies || []).filter(function (c) { return c.salary != null && c.salary < salaryMin; }).length;
   }
 
+  // ---------- 指標の構造化（フェーズ1） ----------
+  // js/metrics.js の値を企業オブジェクトへ付ける（元の企業レコードは変更しない）。
+  function attachMetrics(companies, metrics) {
+    return (companies || []).map(function (c) {
+      var m = (metrics || {})[c.id] || {};
+      return Object.assign({}, c, {
+        employees: m.employees == null ? null : m.employees,
+        avgAge: m.avgAge == null ? null : m.avgAge,
+        avgTenureYears: m.avgTenureYears == null ? null : m.avgTenureYears,
+      });
+    });
+  }
+
+  // ---------- 締切スキーマ（フェーズ1: 枠のみ、データ投入はフェーズ2） ----------
+  // company.deadlines: [{type:"本選考"|"インターン"|"説明会", date:"YYYY-MM-DD",
+  //   target, sourceUrl（公式採用ページ）, confirmedAt, note}]
+  // 既存 recruit29.deadline（単一）も後方互換で読み取る。
+  var DEADLINE_TYPES = ["本選考", "インターン", "説明会"];
+  var DEADLINE_STALE_DAYS = 30;
+  function normalizeDeadlines(company) {
+    var list = [];
+    ((company && company.deadlines) || []).forEach(function (d) {
+      if (!d || parseDateOnly(d.date) == null) return;
+      list.push({
+        type: DEADLINE_TYPES.indexOf(d.type) !== -1 ? d.type : "本選考",
+        date: String(d.date).slice(0, 10),
+        target: d.target || null,
+        sourceUrl: /^https?:\/\//.test(d.sourceUrl || "") ? d.sourceUrl : null,
+        confirmedAt: parseDateOnly(d.confirmedAt) == null ? null : String(d.confirmedAt).slice(0, 10),
+        note: d.note || null,
+      });
+    });
+    var r29 = (company && company.recruit29) || {};
+    if (!list.length && parseDateOnly(r29.deadline) != null) {
+      list.push({ type: "本選考", date: String(r29.deadline).slice(0, 10), target: null,
+        sourceUrl: /^https?:\/\//.test(r29.sourceUrl || "") ? r29.sourceUrl : null,
+        confirmedAt: parseDateOnly(r29.confirmedAt) == null ? null : String(r29.confirmedAt).slice(0, 10),
+        note: null });
+    }
+    return list.sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+  }
+  // 締切1件の状態: ended（終了）/ today / upcoming。要再確認は確認日から30日超。
+  function deadlineStatus(deadline, today) {
+    var to = parseDateOnly(today == null ? new Date() : today);
+    var at = parseDateOnly(deadline && deadline.date);
+    if (at == null || to == null) return { state: "unknown", daysLeft: null, stale: false };
+    var daysLeft = Math.round((at - to) / 86400000);
+    var conf = parseDateOnly(deadline.confirmedAt);
+    return {
+      state: daysLeft < 0 ? "ended" : daysLeft === 0 ? "today" : "upcoming",
+      daysLeft: daysLeft,
+      stale: conf == null || Math.round((to - conf) / 86400000) > DEADLINE_STALE_DAYS,
+    };
+  }
+  function nearestDeadline(company, today) {
+    var list = normalizeDeadlines(company).filter(function (d) {
+      return deadlineStatus(d, today).state !== "ended";
+    });
+    return list.length ? list[0] : null;
+  }
+
   // B→A連携エクスポート（company-search-suite/INTEGRATION.md, schemaVersion 1）
   // 既存データに無い hq / listed / officialUrl は推測せず null。confidence は
   // B側の浅い情報として "shallow"（A側の深い検証済み項目を上書きしないため）。
@@ -381,6 +468,10 @@
       sourceUrls: (company.sourceUrls || []).slice(),
       checkedAt: company.checkedAt || checkedAt || null,
       confidence: "shallow",
+      employees: company.employees == null ? null : company.employees,
+      avgAge: company.avgAge == null ? null : company.avgAge,
+      avgTenureYears: company.avgTenureYears == null ? null : company.avgTenureYears,
+      deadlines: normalizeDeadlines(company),
     };
   }
 
@@ -514,6 +605,7 @@
       keyword: "", jobAxes: [], industries: [], ranks: [], hqPrefectures: [],
       transferPref: "any", overtimeMax: null, salaryMin: INITIAL_SALARY_MIN,
       englishPref: "any", discretionPref: "any", includeUnknown: true, sortBy: "match",
+      tenureMin: null, employeesMin: null,
     };
   }
   function pickEnum(value, allowed, fallback) {
@@ -551,6 +643,8 @@
     out.discretionPref = pickEnum(src.discretionPref, ["any", "medium", "high"], "any");
     out.includeUnknown = src.includeUnknown !== false;
     out.sortBy = normalizeSortBy(src.sortBy);
+    out.tenureMin = src.tenureMin == null ? null : pickNumber(src.tenureMin, 0, 45, null);
+    out.employeesMin = src.employeesMin == null ? null : pickNumber(src.employeesMin, 0, 500000, null);
     return out;
   }
   function normalizeQualStatus(qualStatus, qualIds) {
@@ -780,6 +874,10 @@
     toeicAssessment: toeicAssessment, qualificationPickup: qualificationPickup,
     SORT_VALUES: SORT_VALUES, normalizeSortBy: normalizeSortBy,
     sortConditionResults: sortConditionResults,
+    attachMetrics: attachMetrics,
+    DEADLINE_TYPES: DEADLINE_TYPES, DEADLINE_STALE_DAYS: DEADLINE_STALE_DAYS,
+    normalizeDeadlines: normalizeDeadlines, deadlineStatus: deadlineStatus,
+    nearestDeadline: nearestDeadline,
     toExportCompany: toExportCompany, buildExportPayload: buildExportPayload,
     parseViewHash: parseViewHash, toggleFavoriteId: toggleFavoriteId,
     COMPARE_LIMIT: COMPARE_LIMIT, normalizeCompareIds: normalizeCompareIds,

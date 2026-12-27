@@ -3,7 +3,7 @@
 (function () {
   "use strict";
   var L = window.MatchLogic;
-  var companies = window.COMPANIES;
+  var companies = L.attachMetrics(window.COMPANIES, window.COMPANY_METRICS || {});
   var meta = window.COMPANY_DATA_META;
   var qualifications = window.QUALIFICATIONS;
   // 保存キーの接頭辞。通常は本番キー（company-match-finder-*）。
@@ -287,6 +287,8 @@
   bindSelect("sortBy", "sortBy");
   bindSelect("overtimeMax", "overtimeMax", function (v) { return v === "" ? null : Number(v); });
   bindSelect("salaryMin", "salaryMin", function (v) { return v === "" ? null : Number(v); });
+  bindSelect("tenureMin", "tenureMin", function (v) { return v === "" ? null : Number(v); });
+  bindSelect("employeesMin", "employeesMin", function (v) { return v === "" ? null : Number(v); });
   // キーワード検索は条件フィルターと結果一覧の両方から使える（同じ検索語を共有し、他条件とAND）
   $("keyword").addEventListener("input", function () {
     state.prefs.keyword = this.value;
@@ -552,6 +554,8 @@
     $("sortBy").value = p.sortBy;
     $("overtimeMax").value = p.overtimeMax == null ? "" : String(p.overtimeMax);
     $("salaryMin").value = p.salaryMin == null ? "" : String(p.salaryMin);
+    $("tenureMin").value = p.tenureMin == null ? "" : String(p.tenureMin);
+    $("employeesMin").value = p.employeesMin == null ? "" : String(p.employeesMin);
     $("includeUnknown").checked = !!p.includeUnknown;
     $("toeicScore").value = state.toeicScore;
     $("toeicValue").textContent = state.toeicScore;
@@ -571,6 +575,17 @@
     if (r29.deadline) r29Text += "／締切 " + r29.deadline;
     if (r29.englishRequirement) r29Text += "／英語要件 " + r29.englishRequirement;
     if (r29.locationCourse) r29Text += "／勤務地コース " + r29.locationCourse;
+    var metricsText = "従業員 " + (c.employees == null ? "未確認" : c.employees.toLocaleString() + "人") +
+      "／平均年齢 " + (c.avgAge == null ? "未確認" : c.avgAge + "歳") +
+      "／平均勤続 " + (c.avgTenureYears == null ? "未確認" : c.avgTenureYears + "年") +
+      "（平均年収と同じ対象）";
+    var deadlines = L.normalizeDeadlines(c);
+    var deadlineText = deadlines.length ? deadlines.map(function (d) {
+        var st = L.deadlineStatus(d, todayString());
+        var label = st.state === "ended" ? "終了" : st.state === "today" ? "本日締切" : "あと" + st.daysLeft + "日";
+        return d.type + " " + d.date + "（" + label + (st.stale ? "・要再確認" : "") + "）" +
+          (d.target ? "／" + d.target : "") + (d.confirmedAt ? "／確認日 " + d.confirmedAt : "");
+      }).join("、") : "未確認（公式採用ページで確認してください）";
     var hqRow = c.hq ? "<dt>本社</dt><dd>" + esc(c.hq) + (c.listed ? "／" + esc(c.listed) : "") + "</dd>" : "";
     return '<dl class="detail-grid">' + hqRow +
       "<dt>勤務地</dt><dd>" + esc(c.locationLabel) + "</dd>" +
@@ -579,7 +594,9 @@
       "<dt>平均年収</dt><dd>" + esc(salary) + "（" + esc(c.salaryNote) + "）</dd>" +
       "<dt>英語</dt><dd>" + esc(c.englishLabel) + "</dd>" +
       "<dt>裁量・成長</dt><dd>" + esc(c.discretion.note) + "</dd>" +
+      "<dt>従業員・年齢・勤続</dt><dd>" + esc(metricsText) + "</dd>" +
       "<dt>29卒要項</dt><dd>" + esc(r29Text) + "</dd>" +
+      "<dt>締切（本選考・インターン）</dt><dd>" + esc(deadlineText) + "</dd>" +
       "</dl>";
   }
 
@@ -913,6 +930,19 @@
         return c.salary == null
           ? "未確認<br><span class=\"compare-note\">" + esc(c.salaryNote) + "</span>"
           : "<strong>" + c.salary.toLocaleString() + "万円</strong><br><span class=\"compare-note\">" + esc(c.salaryNote) + "</span>";
+      }],
+      ["従業員数（平均年収と同じ対象）", function (c) {
+        return c.employees == null ? "未確認" : c.employees.toLocaleString() + "人";
+      }],
+      ["平均年齢", function (c) { return c.avgAge == null ? "未確認" : c.avgAge + "歳"; }],
+      ["平均勤続年数", function (c) { return c.avgTenureYears == null ? "未確認" : c.avgTenureYears + "年"; }],
+      ["締切（本選考・インターン）", function (c) {
+        var ds = L.normalizeDeadlines(c);
+        if (!ds.length) return "未確認";
+        return ds.map(function (d) {
+          var st = L.deadlineStatus(d, todayString());
+          return esc(d.type + " " + d.date + (st.state === "ended" ? "（終了）" : st.state === "today" ? "（本日締切）" : "（あと" + st.daysLeft + "日）") + (st.stale ? "・要再確認" : ""));
+        }).join("<br>");
       }],
       ["業種", function (c) { return esc(c.industry); }],
       ["職種軸", function (c) { return esc(c.jobAxes.join("／")); }],

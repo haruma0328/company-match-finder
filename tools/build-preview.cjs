@@ -32,6 +32,8 @@ html = mustReplace(html, '<link rel="stylesheet" href="css/style.css">',
   '<style>\n' + read('css/style.css') + '\n</style>', 'CSS');
 html = mustReplace(html, '<script src="js/data.js"></script>',
   '<script>\n' + inlineJs(read('js/data.js')) + '\n</script>', 'data.js');
+html = mustReplace(html, '<script src="js/metrics.js"></script>',
+  '<script>\n' + inlineJs(read('js/metrics.js')) + '\n</script>', 'metrics.js');
 html = mustReplace(html, '<script src="js/logic.js"></script>',
   '<script>\n' + inlineJs(read('js/logic.js')) + '\n</script>', 'logic.js');
 // 保存キー隔離: app.js より前にプレビュー専用接頭辞を注入する
