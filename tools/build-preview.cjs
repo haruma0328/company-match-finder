@@ -34,7 +34,7 @@ html = mustReplace(html, '<script src="js/data.js"></script>',
   '<script>\n' + inlineJs(read('js/data.js')) + '\n</script>', 'data.js');
 html = mustReplace(html, '<script src="js/metrics.js"></script>',
   '<script>\n' + inlineJs(read('js/metrics.js')) + '\n</script>', 'metrics.js');
-for (const rel of ['js/deadlines.js', 'js/financials.js', 'js/industry-guide.js']) {
+for (const rel of ['js/deadlines.js', 'js/financials.js', 'js/industry-guide.js', 'js/deep-dive.js']) {
   html = mustReplace(html, '<script src="' + rel + '"></script>',
     '<script>\n' + inlineJs(read(rel)) + '\n</script>', rel);
 }

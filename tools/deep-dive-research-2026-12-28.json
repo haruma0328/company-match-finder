@@ -1,0 +1,507 @@
+{
+  "checkedAt": "2026-12-28",
+  "note": "深掘り13社。公式一次情報のみ。離職率・定着率は定義・対象・期間・出典併記で順位付け・単純比較に使わない。採用実績校は公式公開分のみで学歴フィルターに使わない。確認できない項目は未確認とし第三者情報で補わない。",
+  "companies": {
+    "nri": {
+      "checkedAt": "2026-12-28",
+      "retention": {
+        "status": "confirmed",
+        "label": "離職率",
+        "value": "3.6%",
+        "definition": "定年退職者、継続雇用の期間満了者、他社からの出向者の受入解除者を含まない。自己都合のみとは明記されていない",
+        "scope": "「NRI籍」（NRI本体採用のグループ会社社員等を含む。連結全体ではない）",
+        "period": "2026年3月期",
+        "sourceUrl": "https://ir.nri.com/jp/ir/library/financial/main/00/teaserItems1/01116/linkList/0/link/20261029_financialresultspresentation.pdf",
+        "note": null
+      },
+      "schools": {
+        "status": "unconfirmed",
+        "schools": [],
+        "scope": null,
+        "sourceUrl": null,
+        "note": "公式採用ページで学校名一覧の公開を確認できなかった。第三者集計では補わない。"
+      },
+      "reportNotes": [
+        {
+          "text": "2026年3月期は売上収益814,708百万円（前期比6.5%増）の一方、豪州・北米事業ののれん等の減損損失97,586百万円を計上し、営業利益は58,273百万円（同56.8%減）。減損等を除く参考値として会社が示す営業利益は1,566億円。",
+          "sourceUrl": "https://ir.nri.com/jp/ir/finance/ifrs_highlight.html"
+        }
+      ],
+      "analysis": {
+        "text": "コンサルティング、金融IT、産業IT、IT基盤サービスの4セグメント構成で、金融ITが最大。金融業向けにシステムコンサルティングから開発・運用、共同利用型システムまで一体で提供する体制が公式に説明されている。一方、海外事業では2026年3月期に大型減損が発生し、国内と海外で業績の動きが大きく異なる点に注意。",
+        "sourceUrls": [
+          "https://ir.nri.com/jp/ir/news/auto_20261113150700_S100ZHNL/pdfFile.pdf",
+          "https://ir.nri.com/jp/ir/library/financial/main/00/teaserItems1/01116/linkList/0/link/20261029_financialresultspresentation.pdf"
+        ]
+      }
+    },
+    "nttdata": {
+      "checkedAt": "2026-12-28",
+      "retention": {
+        "status": "unconfirmed",
+        "label": null,
+        "value": null,
+        "definition": null,
+        "scope": null,
+        "period": null,
+        "sourceUrl": null,
+        "note": "公式サステナビリティレポート本文を直接開いて指標名・定義・対象範囲を裏取ることができなかったため、第三者引用の数値は採用しない。"
+      },
+      "schools": {
+        "status": "unconfirmed",
+        "schools": [],
+        "scope": null,
+        "sourceUrl": null,
+        "note": "公式採用ページで学校名一覧の公開を確認できなかった。第三者集計では補わない。"
+      },
+      "reportNotes": [
+        {
+          "text": "持株会社NTTデータグループはNTTによる完全子会社化に伴い2025年9月26日に東証プライム市場を上場廃止し、2025年9月30日に完全子会社化された。2025年3月期有価証券報告書が上場会社としての最後の有報となる。",
+          "sourceUrl": "https://www.jpx.co.jp/english/news/1023/20250829-12.html"
+        }
+      ],
+      "analysis": {
+        "text": "国内事業は公共・社会基盤、金融、法人の3分野が柱で、官公庁・金融機関等の社会基盤システムを長期に担う事業基盤がある。ただし新卒の配属先である国内事業会社と、連結業績・人的資本データを開示する持株会社の範囲が異なるため、数値の引用時は範囲の明記が必須。上場廃止後は有報による定点観測ができなくなっている。",
+        "sourceUrls": [
+          "https://group.ntt/jp/ir/library/presentation/2025/pdf/251217.pdf"
+        ]
+      }
+    },
+    "kddi": {
+      "checkedAt": "2026-12-28",
+      "retention": {
+        "status": "confirmed",
+        "label": "離職率（男性／女性）",
+        "value": "男性2.39%、女性1.92%",
+        "definition": "算定定義（自己都合のみか、定年退職を含むか等）は出典表で確認できなかった",
+        "scope": "KDDI単体（法人部門のみではない全社開示）",
+        "period": "2026年3月期",
+        "sourceUrl": "https://www.kddi.com/extlib/files/corporate/ir/ir-library/sustainability-integrated-report/pdf/kddi_sir2026_j07_Fyu0ZS.pdf",
+        "note": null
+      },
+      "schools": {
+        "status": "unconfirmed",
+        "schools": [],
+        "scope": null,
+        "sourceUrl": null,
+        "note": "公式採用ページで学校名一覧の公開を確認できなかった。第三者集計では補わない。"
+      },
+      "reportNotes": [
+        {
+          "text": "連結子会社ビッグローブ等で架空循環取引が認められ、2026年3月31日付で過年度の有価証券報告書等が訂正された。売上高の取消しは累計2,461億円、のれん等の減損損失は2023年3月期〜2025年3月期の3か年で累計646億円。2026年6月2日に東証へ改善報告書が提出されている。",
+          "sourceUrl": "https://www.kddi.com/extlib/files/corporate/ir/library/yuka_shoken/pdf/yuho_2025_r_vq0TAn.pdf"
+        },
+        {
+          "text": "2026年3月期の連結業績は売上高6兆719億円（前期比4.1%増）、営業利益1兆991億円（同1.1%増）。23.3期〜25.3期の数値は訂正後の数字で開示されている。",
+          "sourceUrl": "https://www.kddi.com/extlib/files/corporate/ir/ir-library/sustainability-integrated-report/pdf/kddi_sir2026_j07_Fyu0ZS.pdf"
+        }
+      ],
+      "analysis": {
+        "text": "報告セグメントはパーソナルとビジネスの2つで、ビジネスは法人向けにデバイス、ネットワーク、クラウド等のソリューションとデータセンターサービスを提供する。通信を軸にIoT・DXソリューションをパートナー連携で展開する体制が公式に説明されている。子会社の架空循環取引による過年度訂正と改善報告書提出というガバナンス面の重大な開示事項が直近にあり、法人部門の事業内容と全社事項は分けて読む必要がある。",
+        "sourceUrls": [
+          "https://www.kddi.com/extlib/files/corporate/ir/library/yuka_shoken/pdf/yuho_2026_c1bt2n.pdf"
+        ]
+      }
+    },
+    "orix": {
+      "checkedAt": "2026-12-28",
+      "retention": {
+        "status": "confirmed",
+        "label": "離職率",
+        "value": "5.4%",
+        "definition": "定年退職者、グループ内転籍者を含む。自己都合のみの数値ではない",
+        "scope": "オリックス単体（グループ全体ではない。単体社員数は連結社員数の約8%）",
+        "period": "2026年3月期",
+        "sourceUrl": "https://www.orix.co.jp/grp/pdf/company/ir/library/annual_report/AR2026_04J.pdf",
+        "note": null
+      },
+      "schools": {
+        "status": "unconfirmed",
+        "schools": [],
+        "scope": null,
+        "sourceUrl": null,
+        "note": "公式採用ページで学校名一覧の公開を確認できなかった。第三者集計では補わない。"
+      },
+      "reportNotes": [
+        {
+          "text": "2026年3月期は営業収益3,330,831百万円（前期比16%増）、当社株主に帰属する当期純利益447,265百万円（同27%増）。米国子会社におけるファンド評価益やGreenko Energy Holdingsの株式譲渡による評価益の計上等が増収要因として開示されている。",
+          "sourceUrl": "https://www.orix.co.jp/grp/pdf/company/ir/library/securities_report/2026_4QJ.pdf"
+        }
+      ],
+      "analysis": {
+        "text": "リースを起点に法人金融、産業／ICT機器、環境エネルギー、自動車、不動産、事業投資、公共インフラ、生命保険などへ多角化したグループで、「金融」「事業」「投資」の3分類で資産の価値創出と回転により収益を上げるモデルが公式に説明されている。投資売却益・評価益の有無で年度ごとの利益水準が大きく変動し、単体指標をグループ全体の実態として読むことはできない点に注意。",
+        "sourceUrls": [
+          "https://www.orix.co.jp/grp/pdf/company/ir/integrated_report/financial_strategy.pdf",
+          "https://www.orix.co.jp/grp/pdf/company/ir/library/annual_report/AR2026_04J.pdf"
+        ]
+      }
+    },
+    "nssol": {
+      "checkedAt": "2026-12-28",
+      "retention": {
+        "status": "confirmed",
+        "label": "自己都合離職率（合計／男性／女性）",
+        "value": "合計3.1%（男性3.0%、女性3.5%）",
+        "definition": "自己都合離職率と明記されている",
+        "scope": "公式人事関連データ表に掲載。対象範囲（単体／連結）の明示は同表上で確認できなかった",
+        "period": "2025年度",
+        "sourceUrl": "https://www.nssol.nipponsteel.com/sustainability/pdf/nssol-jinjikanren-2026.pdf",
+        "note": null
+      },
+      "schools": {
+        "status": "unconfirmed",
+        "schools": [],
+        "scope": null,
+        "sourceUrl": null,
+        "note": "公式採用ページで学校名一覧の公開を確認できなかった。第三者集計では補わない。"
+      },
+      "reportNotes": [
+        {
+          "text": "2025年7月1日にインフォコム株式会社の全株式を取得し連結子会社化した（取得対価55,088百万円、ITサービス事業のみ）。2026年3月期は売上収益381,340百万円（前期比12.7%増）、営業利益44,242百万円（同14.9%増）で、増収にはインフォコムの新規連結影響も含まれる。",
+          "sourceUrl": "https://www.nssol.nipponsteel.com/ir/report/pdf/2026_03_all.pdf"
+        }
+      ],
+      "analysis": {
+        "text": "ビジネスソリューションとコンサルティング＆デジタルサービスを柱とし、コンサルティングから設計、開発、運用・保守まで一貫したサービスを提供する情報サービス単一セグメント。製造・流通・金融・公共・通信など幅広い業種向けの専門性が公式に説明されている。親会社は日本製鉄で、インフォコム連結により連結従業員数・売上規模が一段大きくなっているため、過去数値との比較時は連結範囲の変更に注意。",
+        "sourceUrls": [
+          "https://www.nssol.nipponsteel.com/ss/",
+          "https://www.nssol.nipponsteel.com/sustainability/pdf/nssol-jinjikanren-2026.pdf"
+        ]
+      }
+    },
+    "nomura": {
+      "checkedAt": "2026-12-28",
+      "retention": {
+        "status": "confirmed",
+        "label": "退職率（自己都合退職率）",
+        "value": "6.3%（2025年3月期は6.5%）",
+        "definition": "自己都合退職率と注記されている。算定式の詳細は有報に開示なし",
+        "scope": "野村ホールディングスおよび連結子会社（野村證券単体の数値ではない）",
+        "period": "2026年3月期",
+        "sourceUrl": "https://www.nomuraholdings.com/jp/investor/download/2026/main/0/teaserItems1/0/tableContents/012/multiFileUpload60/link/122_full_jsec.pdf",
+        "note": null
+      },
+      "schools": {
+        "status": "unconfirmed",
+        "schools": [],
+        "scope": null,
+        "sourceUrl": null,
+        "note": "公式採用サイト内で学校名一覧の公開を確認できなかった（社員インタビューの学部表記のみ）。"
+      },
+      "reportNotes": [
+        {
+          "text": "連結・当社株主に帰属する当期純利益は2023年3月期92,786百万円から2026年3月期362,129百万円（ROE10.09%）へ水準が変化した。2025年12月1日にMacquarie Groupの米国・欧州パブリック・アセットマネジメント事業を2,888億円で取得し連結子会社化、のれん150,976百万円・無形資産118,201百万円を計上した。",
+          "sourceUrl": "https://www.nomuraholdings.com/jp/investor/download/2026/main/0/teaserItems1/0/tableContents/012/multiFileUpload60/link/122_full_jsec.pdf"
+        }
+      ],
+      "analysis": {
+        "text": "ウェルス・マネジメント部門がストック型ビジネスへ転換し、2026年3月期はストック収入費用カバー率72%、部門税引前当期純利益2,040億円で部門設立以来の過去最高と有報に明記されている。一方、事業等のリスクとして金融市場・経済情勢の低迷時に仲介手数料やアセット・マネジメント収入が減少する可能性、Macquarie買収で期待される利益を実現できない可能性が明記されている。",
+        "sourceUrls": [
+          "https://www.nomuraholdings.com/jp/investor/download/2026/main/0/teaserItems1/0/tableContents/012/multiFileUpload60/link/122_full_jsec.pdf"
+        ]
+      }
+    },
+    "dbj": {
+      "checkedAt": "2026-12-28",
+      "retention": {
+        "status": "unconfirmed",
+        "label": null,
+        "value": null,
+        "definition": null,
+        "scope": null,
+        "period": null,
+        "sourceUrl": "https://www.dbj.jp/ir/pdf/a-s-report18.pdf",
+        "note": "第18期有価証券報告書と統合報告書2026の人的資本ページを確認したが、離職率・退職率・定着率の開示はなかった。"
+      },
+      "schools": {
+        "status": "unconfirmed",
+        "schools": [],
+        "scope": null,
+        "sourceUrl": null,
+        "note": "公式採用ページ内で採用実績校・出身大学一覧の公開を確認できなかった。"
+      },
+      "reportNotes": [
+        {
+          "text": "連結・親会社株主に帰属する当期純利益は2025年3月期83,752百万円から2026年3月期149,619百万円へ増加した。中期経営計画2030で示す「実力水準」は当期純利益900億円程度・ROE3%程度であり、単年度実績との乖離がある。2025年5月のDBJ法改正で特定投資業務が延長され、2026年3月末時点の投融資決定累計は1兆5,627億円（288件）。",
+          "sourceUrl": "https://www.dbj.jp/ir/pdf/a-s-report18.pdf"
+        }
+      ],
+      "analysis": {
+        "text": "融資・投資・アドバイザリーを一体で提供する体制と、長期性・中立性・パブリックマインド・信頼性の「4つのDNA」が公式に掲げられ、特定の企業グループに属さない中立性が特徴として明記されている。通常の民間銀行と異なる制度的枠組みで、政府の株式保有義務や民業の補完・奨励への配慮が法令上求められる点が注意点。",
+        "sourceUrls": [
+          "https://www.dbj.jp/ir/disclosure/pdf/DBJIntegratedReport2026_pdf17.pdf",
+          "https://www.dbj.jp/ir/pdf/a-s-report18.pdf"
+        ]
+      }
+    },
+    "sojitz": {
+      "checkedAt": "2026-12-28",
+      "retention": {
+        "status": "confirmed",
+        "label": "離職率（自発的離職のみ、単体）",
+        "value": "2.8%（離職者69名）",
+        "definition": "自己都合による離職者割合。期間中の離職者数を離職者数と期末時点従業員数の合計で除して算出。2023年度から関係会社転籍者数、2024年度から配偶者帯同・介護事由者数を控除する定義変更あり",
+        "scope": "双日単体",
+        "period": "2026年3月期",
+        "sourceUrl": "https://www.sojitz.com/jp/sustainability/esg-s-data/",
+        "note": null
+      },
+      "schools": {
+        "status": "unconfirmed",
+        "schools": [],
+        "scope": null,
+        "sourceUrl": null,
+        "note": "公式採用ページに採用実績数の公開はあるが、採用実績校・出身大学一覧の公開は確認できなかった。"
+      },
+      "reportNotes": [
+        {
+          "text": "連結・親会社の所有者に帰属する当期純利益は2025年3月期110,636百万円から2026年3月期103,611百万円（前期比6.3%減、ROE10.1%）で、収益は増収だったが減益。2026年3月期に豪州原料炭炭鉱に関する固定資産の減損損失16,174百万円、豪州中古車事業に関するのれんの減損損失6,190百万円を計上した。",
+          "sourceUrl": "https://s3-ap-northeast-1.amazonaws.com/sojitz-doc/pdf/jp/ir_202405/reports/vsecurity/20260609.pdf"
+        }
+      ],
+      "analysis": {
+        "text": "2030年の目指す姿「事業や人材を創造し続ける総合商社」を掲げ、既存事業の「点」をつなぐ「カタマリ」構築を中期経営計画2026の核に置く。定量目標は3ヶ年平均ROE12%超・当期利益1,200億円超。資源や自動車など個別事業の減損が全体利益に大きく表れる構造で、2026年3月期は通期見通しを下回る着地となった点に注意。",
+        "sourceUrls": [
+          "https://www.sojitz.com/pdf/jp/ir/reports/2026_j_01_07_Investors'_Guide.pdf",
+          "https://s3-ap-northeast-1.amazonaws.com/sojitz-doc/pdf/jp/ir_202405/reports/vsecurity/20260609.pdf"
+        ]
+      }
+    },
+    "tokyocentury": {
+      "checkedAt": "2026-12-28",
+      "retention": {
+        "status": "confirmed",
+        "label": "離職率（合計）",
+        "value": "5.8%",
+        "definition": "算定式はデータブックに開示なし。男女別数値は合計の内訳構成であり性別内離職率ではない",
+        "scope": "東京センチュリー単体（嘱託社員・派遣社員を除く）",
+        "period": "2025年度",
+        "sourceUrl": "https://www.tokyocentury.co.jp/jp/ir/library/pdf/2026_jp_databook.pdf",
+        "note": null
+      },
+      "schools": {
+        "status": "confirmed",
+        "schools": [
+          "北海道大学",
+          "小樽商科大学",
+          "北海学園大学",
+          "弘前大学",
+          "国際教養大学",
+          "福島大学",
+          "筑波大学",
+          "茨城大学",
+          "群馬大学",
+          "埼玉大学",
+          "東京大学",
+          "一橋大学",
+          "東京都立大学",
+          "国際基督教大学",
+          "津田塾大学",
+          "千葉大学",
+          "横浜国立大学",
+          "横浜市立大学",
+          "青山学院大学",
+          "大妻女子大学",
+          "学習院大学",
+          "神奈川大学",
+          "慶應義塾大学",
+          "早稲田大学",
+          "駒澤大学",
+          "上智大学",
+          "成蹊大学",
+          "成城大学",
+          "専修大学",
+          "東洋大学",
+          "玉川大学",
+          "中央大学",
+          "東海大学",
+          "東京理科大学",
+          "獨協大学",
+          "日本大学",
+          "日本女子大学",
+          "フェリス女学院大学",
+          "法政大学",
+          "武蔵大学",
+          "明治大学",
+          "明治学院大学",
+          "立教大学",
+          "帝京大学",
+          "静岡大学",
+          "名古屋大学",
+          "南山大学",
+          "信州大学",
+          "大阪大学",
+          "大阪公立大学",
+          "関西大学",
+          "関西学院大学",
+          "京都大学",
+          "京都産業大学",
+          "近畿大学",
+          "甲南大学",
+          "龍谷大学",
+          "神戸大学",
+          "滋賀大学",
+          "同志社大学",
+          "立命館大学",
+          "香川大学",
+          "高知大学",
+          "広島大学",
+          "山口大学",
+          "下関市立大学",
+          "西南学院大学",
+          "福岡大学",
+          "立命館アジア太平洋大学",
+          "佐賀大学",
+          "長崎大学",
+          "等"
+        ],
+        "scope": "公式新卒採用募集要項ページの「先輩の出身校」として列挙。「全国国公立私立大学 約250校」と公表",
+        "sourceUrl": "https://www.tokyocentury.co.jp/recruit/information/guideline/",
+        "note": null
+      },
+      "reportNotes": [
+        {
+          "text": "連結・親会社株主に帰属する当期純利益は2023年3月期4,765百万円、2025年3月期85,279百万円、2026年3月期111,299百万円（ROE10.4%）と振れが大きい。2026年3月期は特別利益にロシア関連保険和解金82,440百万円、特別損失に減損損失86,925百万円を同年度に計上した。",
+          "sourceUrl": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YDRI.pdf"
+        }
+      ],
+      "analysis": {
+        "text": "「金融×サービス×事業」を融合する事業モデルと、パートナーとの「共創力」・「モノ価値の目利き力」を公式に掲げ、2026年4月から6部門体制へ移行した。一過性の特別損益の規模が大きく、年度・セグメントごとの利益の振れが大きいため、単年度の純利益だけで収益力を判断しにくい構造である点に注意。",
+        "sourceUrls": [
+          "https://www.tokyocentury.co.jp/jp/ir/library/pdf/2026_jp_databook.pdf",
+          "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YDRI.pdf"
+        ]
+      }
+    },
+    "mri": {
+      "checkedAt": "2026-12-28",
+      "retention": {
+        "status": "unconfirmed",
+        "label": null,
+        "value": null,
+        "definition": null,
+        "scope": null,
+        "period": null,
+        "sourceUrl": "https://www.mri.co.jp/en/sustainability/management/sustainability-data.html",
+        "note": "公式ESGデータブック2025の掲載ページは確認できたが、公式PDF本文を直接開いて数値を裏取ることができなかったため、検索索引経由の数値は採用しない。"
+      },
+      "schools": {
+        "status": "unconfirmed",
+        "schools": [],
+        "scope": null,
+        "sourceUrl": null,
+        "note": "公式採用ページで学校名一覧の公開を確認できなかった。第三者集計では補わない。"
+      },
+      "reportNotes": [
+        {
+          "text": "2026年9月期は連結売上高126,059百万円（前期比3.8%増）、経常利益9,741百万円（同0.1%増）。シンクタンク・コンサルティングは増収増益の一方、ITサービスは売上高72,679百万円（同2.3%減）・経常利益2,691百万円（同33.3%減）で、有報にはITサービスで中計期間中に2期連続で不採算案件が発生したと明記されている。",
+          "sourceUrl": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100ZNAP.pdf"
+        }
+      ],
+      "analysis": {
+        "text": "政策・一般事業の調査研究／コンサルティングと、ソフトウェア開発・運用・保守／アウトソーシングの2セグメント構成。官公庁向けに政策・制度知見を活かす調査研究・コンサルティングが特徴として開示されている。ITサービス側の不採算案件が2期連続で発生し経常利益が大きく減った期がある点に注意。",
+        "sourceUrls": [
+          "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100ZNAP.pdf"
+        ]
+      }
+    },
+    "docomo": {
+      "checkedAt": "2026-12-28",
+      "retention": {
+        "status": "confirmed",
+        "label": "離職率（自己都合退職のみ）",
+        "value": "2.00%（離職者440名）",
+        "definition": "自己都合退職のみ。算出式の明記は確認できなかった",
+        "scope": "NTTドコモ単体・全社（法人部門単独の数値ではない）。参考としてドコモグループ全体は2.47%",
+        "period": "2025年度",
+        "sourceUrl": "https://www.docomo.ne.jp/binary/pdf/corporate/csr/report/csr2026w_007.pdf?ver=1790755220",
+        "note": null
+      },
+      "schools": {
+        "status": "unconfirmed",
+        "schools": [],
+        "scope": null,
+        "sourceUrl": null,
+        "note": "公式採用ページで学校名一覧の公開を確認できなかった。第三者集計では補わない。"
+      },
+      "reportNotes": [
+        {
+          "text": "NTTドコモ単体の有価証券報告書はなく、親会社NTTの有報で総合ICT事業として開示される。2026年3月期は総合ICT営業収益6兆4,581億円（前期比3.9%増）、営業利益9,421億円（同7.7%減）。内訳は法人2兆246億円（同6.4%増）、スマートライフ1兆4,327億円（同16.7%増）、コンシューマ通信3兆2,846億円（同2.1%減）。",
+          "sourceUrl": "https://group.ntt/jp/ir/library/yuho/2025/pdf/41yuho.pdf"
+        }
+      ],
+      "analysis": {
+        "text": "主な事業はコンシューマ通信、スマートライフ、その他の事業（法人通信など）で、法人事業の営業収益は2026年3月期に伸長した一方、コンシューマ通信は減収、総合ICT営業利益は減益の期だった。法人部門志望でも配属・事業範囲が全社開示と一致しない点は明記が必要。",
+        "sourceUrls": [
+          "https://www.docomo.ne.jp/corporate/about/",
+          "https://group.ntt/jp/ir/library/yuho/2025/pdf/41yuho.pdf"
+        ]
+      }
+    },
+    "abeam": {
+      "checkedAt": "2026-12-28",
+      "retention": {
+        "status": "confirmed",
+        "label": "全従業員の退職率",
+        "value": "8.2%",
+        "definition": "算出式の明記は確認できなかった。併記の「自主退職率95.8%」は定義を本文で確認できなかったため解釈を付けない",
+        "scope": "単体・全従業員",
+        "period": "2024年4月1日〜2025年3月31日",
+        "sourceUrl": "https://www.abeam.com/content/dam/abeam/jp/ja/about/sustainability/abeam_sustainability_report_2025_web.pdf",
+        "note": null
+      },
+      "schools": {
+        "status": "unconfirmed",
+        "schools": [],
+        "scope": null,
+        "sourceUrl": null,
+        "note": "公式採用ページで学校名一覧の公開を確認できなかった。第三者集計では補わない。"
+      },
+      "reportNotes": [
+        {
+          "text": "非上場のため単体の有価証券報告書はない。公式開示の連結売上高は2023年3月期1,217億円、2024年3月期1,408億円、2025年3月期1,598億円、公式会社概要では2026年3月期1,796億円。利益額の公式開示は確認できなかった。",
+          "sourceUrl": "https://www.abeam.com/jp/en/about/company/"
+        }
+      ],
+      "analysis": {
+        "text": "戦略立案・構想策定から業務改革・設計、システム開発・導入まで全領域を手がける総合系コンサルティングファームと自社説明され、日本・アジア・欧州・米州に拠点を持つ。非上場で有報がなく、部門別売上・利益等の開示範囲は上場企業より限られ、退職率の定義詳細も未確認である点に注意。",
+        "sourceUrls": [
+          "https://www.abeam.com/content/dam/abeam/jp/ja/about/sustainability/abeam_sustainability_report_2025_web.pdf"
+        ]
+      }
+    },
+    "sansan": {
+      "checkedAt": "2026-12-28",
+      "retention": {
+        "status": "confirmed",
+        "label": "退職率",
+        "value": "14.9%（男性14.8%、女性14.5%）",
+        "definition": "算出式の明記は確認できなかった",
+        "scope": "原則として当社及び全ての海外子会社の正社員（国内子会社を除く）",
+        "period": "2026年5月期",
+        "sourceUrl": "https://jp.corp-sansan.com/sustainability/esgdata/",
+        "note": null
+      },
+      "schools": {
+        "status": "unconfirmed",
+        "schools": [],
+        "scope": null,
+        "sourceUrl": null,
+        "note": "公式採用ページで学校名一覧の公開を確認できなかった。第三者集計では補わない。"
+      },
+      "reportNotes": [
+        {
+          "text": "2026年5月期は売上高53,761百万円（前期比24.4%増）、調整後営業利益8,427百万円（同137.0%増）、経常利益8,170百万円（同197.8%増）。2025年5月期はUnipos関連で株式売却契約損失引当金繰入額2,301百万円を特別損失に計上し、純利益は424百万円（同55.5%減）だった。",
+          "sourceUrl": "https://info.gbiz.go.jp/hojin/edinetDownload?docId=S100YXFQ"
+        }
+      ],
+      "analysis": {
+        "text": "名刺・請求書・契約書などアナログ情報をデータ化するAXサービスを展開し、課金はサブスクリプション中心で主要サービスの月次解約率は直近12か月平均1%未満と有報に記載されている。個人情報をはじめ重要な情報資産を多く取り扱うため情報管理体制の継続的強化が課題と明記され、退職率は2024年5月期9.9%から2026年5月期14.9%へ上昇推移している点に注意。",
+        "sourceUrls": [
+          "https://info.gbiz.go.jp/hojin/edinetDownload?docId=S100YXFQ",
+          "https://jp.corp-sansan.com/sustainability/esgdata/"
+        ]
+      }
+    }
+  }
+}

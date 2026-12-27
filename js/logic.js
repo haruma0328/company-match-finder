@@ -511,6 +511,56 @@
     return { rank: rank, total: peers.length, salesLabel: fin.salesLabel };
   }
 
+  // ---------- 深掘り情報（フェーズ3） ----------
+  // js/deep-dive.js: {companyId: {checkedAt, retention, schools, reportNotes, analysis}}
+  // 離職率・定着率は定義ゆれが大きいため、順位付け・並び替え・フィルターには使わない。
+  // 採用実績校は公式公開分のみで、学歴フィルターには使わない。
+  function safeUrl(u) { return /^https?:\/\//.test(u || "") ? u : null; }
+  function normalizeDeepDive(dd) {
+    if (!dd || typeof dd !== "object") return null;
+    var ret = dd.retention && typeof dd.retention === "object" ? dd.retention : {};
+    var sch = dd.schools && typeof dd.schools === "object" ? dd.schools : {};
+    var notes = (Array.isArray(dd.reportNotes) ? dd.reportNotes : [])
+      .filter(function (n) { return n && n.text; })
+      .map(function (n) { return { text: String(n.text), sourceUrl: safeUrl(n.sourceUrl) }; });
+    var ana = dd.analysis && typeof dd.analysis === "object" ? dd.analysis : {};
+    return {
+      checkedAt: parseDateOnly(dd.checkedAt) == null ? null : String(dd.checkedAt).slice(0, 10),
+      retention: {
+        status: ret.status === "confirmed" && ret.value ? "confirmed" : "unconfirmed",
+        label: ret.label || null,
+        value: ret.status === "confirmed" && ret.value ? String(ret.value) : null,
+        definition: ret.definition || null,
+        scope: ret.scope || null,
+        period: ret.period || null,
+        sourceUrl: safeUrl(ret.sourceUrl),
+        note: ret.note || null,
+      },
+      schools: {
+        status: sch.status === "confirmed" && Array.isArray(sch.schools) && sch.schools.length
+          ? "confirmed" : "unconfirmed",
+        schools: sch.status === "confirmed" && Array.isArray(sch.schools)
+          ? sch.schools.filter(Boolean).map(String) : [],
+        scope: sch.scope || null,
+        sourceUrl: safeUrl(sch.sourceUrl),
+        note: sch.note || null,
+      },
+      reportNotes: notes,
+      analysis: {
+        text: ana.text ? String(ana.text) : null,
+        sourceUrls: (Array.isArray(ana.sourceUrls) ? ana.sourceUrls : [])
+          .map(safeUrl).filter(Boolean),
+      },
+    };
+  }
+  function attachDeepDive(companies, deepDiveData) {
+    return (companies || []).map(function (c) {
+      return Object.assign({}, c, {
+        deepDive: normalizeDeepDive((deepDiveData || {})[c.id]),
+      });
+    });
+  }
+
   // B→A連携エクスポート（company-search-suite/INTEGRATION.md, schemaVersion 1）
   // 既存データに無い hq / listed / officialUrl は推測せず null。confidence は
   // B側の浅い情報として "shallow"（A側の深い検証済み項目を上書きしないため）。
@@ -533,6 +583,7 @@
       avgAge: company.avgAge == null ? null : company.avgAge,
       avgTenureYears: company.avgTenureYears == null ? null : company.avgTenureYears,
       deadlines: normalizeDeadlines(company),
+      deepDive: normalizeDeepDive(company.deepDive),
     };
   }
 
@@ -942,6 +993,7 @@
     attachDeadlines: attachDeadlines, attachFinancials: attachFinancials,
     normalizeFinancials: normalizeFinancials,
     financialRelativePosition: financialRelativePosition,
+    normalizeDeepDive: normalizeDeepDive, attachDeepDive: attachDeepDive,
     toExportCompany: toExportCompany, buildExportPayload: buildExportPayload,
     parseViewHash: parseViewHash, toggleFavoriteId: toggleFavoriteId,
     COMPARE_LIMIT: COMPARE_LIMIT, normalizeCompareIds: normalizeCompareIds,

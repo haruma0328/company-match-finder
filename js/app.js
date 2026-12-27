@@ -3,11 +3,13 @@
 (function () {
   "use strict";
   var L = window.MatchLogic;
-  var companies = L.attachFinancials(
-    L.attachDeadlines(
-      L.attachMetrics(window.COMPANIES, window.COMPANY_METRICS || {}),
-      window.COMPANY_DEADLINES || {}),
-    window.COMPANY_FINANCIALS || {});
+  var companies = L.attachDeepDive(
+    L.attachFinancials(
+      L.attachDeadlines(
+        L.attachMetrics(window.COMPANIES, window.COMPANY_METRICS || {}),
+        window.COMPANY_DEADLINES || {}),
+      window.COMPANY_FINANCIALS || {}),
+    window.COMPANY_DEEP_DIVE || {});
   var meta = window.COMPANY_DATA_META;
   var qualifications = window.QUALIFICATIONS;
   // 保存キーの接頭辞。通常は本番キー（company-match-finder-*）。
@@ -598,6 +600,62 @@
       (fin.checkedAt ? "／確認日 " + esc(fin.checkedAt) : "");
   }
 
+  // 深掘り情報（フェーズ3）: 優先対象のみ。離職率・定着率は定義・対象・期間・出典を
+  // 必ず併記し、順位付けや単純比較には使わない。採用実績校は公式公開分のみで
+  // 学歴フィルターには使わない。それ以外の企業はお気に入り遅延深掘りの対象。
+  function sourceLinkHTML(url, label) {
+    return url ? ' <a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' +
+      esc(label || "公式出典") + "</a>" : "";
+  }
+  function deepDiveHTML(c) {
+    var dd = c.deepDive;
+    var head = '<section class="panel deep-dive"><h3>深掘り情報（優先対象のみ）</h3>';
+    if (!dd) {
+      return head + '<p class="hint">この企業はまだ深掘り対象に入っていません。' +
+        "離職率・定着率、過去有報の特質メモ、採用実績校（公式公開分）、編集分析は、" +
+        "お気に入りに登録して個人用ツールへ送り、深掘りを依頼した企業だけに" +
+        "出典・確認日付きで後から反映されます（お気に入り登録の瞬間に自動で深掘りされるわけではありません）。</p></section>";
+    }
+    var ret = dd.retention;
+    var retHTML = ret.status === "confirmed"
+      ? esc((ret.label || "離職率・定着率") + " " + ret.value) +
+        (ret.definition ? "／定義: " + esc(ret.definition) : "") +
+        (ret.scope ? "／対象: " + esc(ret.scope) : "") +
+        (ret.period ? "／期間: " + esc(ret.period) : "") +
+        sourceLinkHTML(ret.sourceUrl) +
+        '<br><span class="compare-note">定義・対象が会社ごとに異なるため、会社間の順位付けや単純比較には使っていません。</span>'
+      : "未確認（公式開示で定義・対象・期間まで確認できる離職率・定着率は確認できませんでした）" +
+        (ret.note ? "／" + esc(ret.note) : "") + sourceLinkHTML(ret.sourceUrl);
+    var sch = dd.schools;
+    var schHTML = sch.status === "confirmed"
+      ? esc(sch.schools.join("、")) +
+        (sch.scope ? "（" + esc(sch.scope) + "）" : "") + sourceLinkHTML(sch.sourceUrl, "公式採用ページ") +
+        '<br><span class="compare-note">公式に公開されている採用実績校のみを事実として表示しています。学歴フィルター（絞り込み条件）には使っていません。</span>'
+      : "未確認（公式採用ページで採用実績校の公開を確認できませんでした）" +
+        (sch.note ? "／" + esc(sch.note) : "") + sourceLinkHTML(sch.sourceUrl, "公式採用ページ");
+    var notesHTML = dd.reportNotes.length
+      ? dd.reportNotes.map(function (n) {
+          return esc(n.text) + sourceLinkHTML(n.sourceUrl);
+        }).join("<br>")
+      : "未確認（特記すべき開示事実を確認できませんでした）";
+    var anaHTML = dd.analysis.text
+      ? esc(dd.analysis.text) + dd.analysis.sourceUrls.map(function (u) {
+          return sourceLinkHTML(u);
+        }).join("")
+      : "未確認";
+    return head +
+      '<dl class="detail-grid">' +
+      "<dt>離職率・定着率</dt><dd>" + retHTML + "</dd>" +
+      "<dt>過去有報の特質メモ</dt><dd>" + notesHTML + "</dd>" +
+      "<dt>採用実績校（公式公開分）</dt><dd>" + schHTML + "</dd>" +
+      "<dt>編集分析</dt><dd>" + anaHTML + "</dd>" +
+      "</dl>" +
+      '<p class="hint">確認日 ' + esc(dd.checkedAt || "未確認") +
+      "。深掘り情報は優先対象（深掘り13社など）にのみ入れており、それ以外の企業は" +
+      "お気に入り遅延深掘り（依頼した企業だけに後から反映）の対象です。" +
+      "合否・適性を断定するものではありません。</p></section>";
+  }
+
   function detailGrid(c) {
     var salary = c.salary == null ? "未確認" : "全社員平均 " + c.salary.toLocaleString() + "万円";
     var overtime = c.overtime == null ? "未確認" : "月平均 " + c.overtime + "時間";
@@ -1108,7 +1166,7 @@
           var m = STATUS_MARK[ch.status];
           return '<li><span class="st ' + m[1] + '">' + m[0] + " " + esc(ch.label) + "</span>" + esc(ch.detail) + "</li>";
         }).join("") + "</ul>";
-    box.innerHTML = cardHTML(c, extra, { hideDetailLink: true }) + checklistHTML(c);
+    box.innerHTML = cardHTML(c, extra, { hideDetailLink: true }) + deepDiveHTML(c) + checklistHTML(c);
   }
 
   function renderProfileChrome() {
