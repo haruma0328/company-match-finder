@@ -403,10 +403,10 @@
   }
 
   // ---------- 締切スキーマ（フェーズ1: 枠のみ、データ投入はフェーズ2） ----------
-  // company.deadlines: [{type:"本選考"|"インターン"|"説明会", date:"YYYY-MM-DD",
+  // company.deadlines: [{type:"本選考"|"インターン"|"説明会"|"イベント申込", date:"YYYY-MM-DD",
   //   target, sourceUrl（公式採用ページ）, confirmedAt, note}]
   // 既存 recruit29.deadline（単一）も後方互換で読み取る。
-  var DEADLINE_TYPES = ["本選考", "インターン", "説明会"];
+  var DEADLINE_TYPES = ["本選考", "インターン", "説明会", "イベント申込"];
   var DEADLINE_STALE_DAYS = 30;
   function normalizeDeadlines(company) {
     var list = [];

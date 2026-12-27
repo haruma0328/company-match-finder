@@ -8,7 +8,7 @@ const path = require('path');
 const root = path.join(__dirname, '..');
 const input = process.argv[2]
   ? path.resolve(process.argv[2])
-  : path.join(root, 'tools', 'deadline-research-2026-12-27.json');
+  : path.join(root, 'tools', 'deadline-research-2026-12-28.json');
 const research = JSON.parse(fs.readFileSync(input, 'utf8'));
 const checkedAt = research.researchedAt || null;
 
@@ -22,8 +22,8 @@ for (const c of research.companies || []) {
   out[c.id] = {
     status: c.status || null,
     recruitPageUrl: /^https?:\/\//.test(c.recruitPageUrl || '') ? c.recruitPageUrl : null,
-    deadlines,
-    confirmedAt: checkedAt,
+    deadlines: deadlines.map((d) => ({ ...d, confirmedAt: d.confirmedAt || c.confirmedAt || checkedAt })),
+    confirmedAt: c.confirmedAt || checkedAt,
     note: c.note || null,
   };
 }

@@ -651,7 +651,7 @@
       "<dt>編集分析</dt><dd>" + anaHTML + "</dd>" +
       "</dl>" +
       '<p class="hint">確認日 ' + esc(dd.checkedAt || "未確認") +
-      "。深掘り情報は優先対象（深掘り13社など）にのみ入れており、それ以外の企業は" +
+      "。深掘り情報は優先対象（深掘り13社＋優先275社拡大第1弾24社の37社など）にのみ入れており、それ以外の企業は" +
       "お気に入り遅延深掘り（依頼した企業だけに後から反映）の対象です。" +
       "合否・適性を断定するものではありません。</p></section>";
   }
@@ -694,7 +694,7 @@
       "<dt>裁量・成長</dt><dd>" + esc(c.discretion.note) + "</dd>" +
       "<dt>従業員・年齢・勤続</dt><dd>" + esc(metricsText) + "</dd>" +
       "<dt>29卒要項</dt><dd>" + esc(r29Text) + "</dd>" +
-      "<dt>締切（本選考・インターン）</dt><dd>" + deadlineHTML + "</dd>" +
+      "<dt>締切（本選考・インターン・イベント等）</dt><dd>" + deadlineHTML + "</dd>" +
       "<dt>業績推移</dt><dd>" + financialHTML + "</dd>" +
       "</dl>";
   }
@@ -1068,7 +1068,7 @@
       }],
       ["平均年齢", function (c) { return c.avgAge == null ? "未確認" : c.avgAge + "歳"; }],
       ["平均勤続年数", function (c) { return c.avgTenureYears == null ? "未確認" : c.avgTenureYears + "年"; }],
-      ["締切（本選考・インターン）", function (c) {
+      ["締切（本選考・インターン・イベント等）", function (c) {
         var ds = L.normalizeDeadlines(c);
         if (!ds.length) {
           var ri = c.recruitInfo;

@@ -502,6 +502,776 @@
           "https://jp.corp-sansan.com/sustainability/esgdata/"
         ]
       }
+    },
+    "mitsubishi-corp": {
+      "checkedAt": "2026-12-28",
+      "retention": {
+        "status": "confirmed",
+        "label": "自己都合退職者の比率（単体）",
+        "value": "0.75%",
+        "definition": "ESGデータ2026の項目名による。分母等の詳細な定義は抽出範囲で未確認。",
+        "scope": "三菱商事単体",
+        "period": "2025年度",
+        "sourceUrl": "https://www.mitsubishicorp.com/jp/ja/sustainability/esg-data/files/ja_esg_index_2026.xlsx",
+        "note": "公式ESGデータ2026で2025年度0.75%（2024年度0.98%、2023年度0.87%）を確認。定義の詳細は未確認のため他社と単純比較しない。"
+      },
+      "schools": {
+        "status": "unconfirmed",
+        "schools": [],
+        "scope": null,
+        "sourceUrl": null,
+        "note": "公式新卒採用ページで採用実績校の大学名一覧の公開を確認できなかったため未確認。第三者集計は採用していない。"
+      },
+      "reportNotes": [
+        {
+          "text": "公式ESGデータ2026では、2025年度の総合職・新卒採用者数は139名、キャリア採用は44名、人的資本投資額は37.1億円と開示されている。",
+          "sourceUrl": "https://www.mitsubishicorp.com/jp/ja/sustainability/esg-data/files/ja_esg_index_2026.xlsx"
+        }
+      ],
+      "analysis": {
+        "text": "公式情報では、グローバル研修生制度により原則として入社8年目までに全職員へ海外経験の機会を用意するなど、海外事業・事業投資を担う人材育成が明示されている。選考は総合職とバックオフィス職で分かれ併願不可のため、職種の違いを公式ページで確認する必要がある。",
+        "sourceUrls": [
+          "https://www.mitsubishicorp.com/jp/ja/sustainability/social/humanresourcedevelopment/004.html",
+          "https://www.career-mc.com/newgraduate/recruit/process.html"
+        ]
+      }
+    },
+    "mitsui-co": {
+      "checkedAt": "2026-12-28",
+      "retention": {
+        "status": "confirmed",
+        "label": "自発的離職率",
+        "value": "1.11%",
+        "definition": "人事データブックの項目名による。「当社定義」欄は空欄で詳細な定義は未確認。",
+        "scope": "三井物産単体（特段の注記がない場合は総合職＝直接雇用・期間の定めのない従業員）",
+        "period": "26/3期",
+        "sourceUrl": "https://www.mitsui.com/jp/ja/company/outline/human_resource_management/performance_data/index.html",
+        "note": "公式人事データブックで26/3期の自発的離職率1.11%（25/3期0.96%）を確認。あわせて離職率（全社）4.51%も開示されている。定義詳細が未確認のため他社と単純比較しない。"
+      },
+      "schools": {
+        "status": "unconfirmed",
+        "schools": [],
+        "scope": null,
+        "sourceUrl": null,
+        "note": "公式採用ポータルで採用実績校の大学名一覧の公開を確認できなかったため未確認。第三者集計は採用していない。"
+      },
+      "reportNotes": [
+        {
+          "text": "公式人事データブックでは、26/3期の単体平均勤続年数は17.4年、新卒採用は142名と開示されている。",
+          "sourceUrl": "https://www.mitsui.com/jp/ja/company/outline/human_resource_management/performance_data/index.html"
+        }
+      ],
+      "analysis": {
+        "text": "公式選考情報では、インターンシップを選考プロセスに組み込み、参加せずに入社することはできないと明示されている。提出物には自分史と録画提出が含まれ、初期配属と紐づくインターンも一部実施されるため、職務グループ（BD/BI/CE）の理解が重要になる。",
+        "sourceUrls": [
+          "https://career.mitsui.com/recruit/internship/",
+          "https://career.mitsui.com/company/about/"
+        ]
+      }
+    },
+    "sumitomo-corp": {
+      "checkedAt": "2026-12-28",
+      "retention": {
+        "status": "unconfirmed",
+        "label": null,
+        "value": null,
+        "definition": null,
+        "scope": null,
+        "period": null,
+        "sourceUrl": null,
+        "note": "公式サステナビリティディスクロージャーサイトの社会関連データを確認したが、取得したテキストでは表の項目ラベルが欠落し、離職率の数値行と項目名・定義・対象の対応を公式ページ上で確定できなかったため未確認。検索スニペットや第三者情報では補完していない。"
+      },
+      "schools": {
+        "status": "unconfirmed",
+        "schools": [],
+        "scope": null,
+        "sourceUrl": null,
+        "note": "公式新卒採用ページで採用実績校の大学名一覧の公開を確認できなかったため未確認。第三者集計は採用していない。"
+      },
+      "reportNotes": [
+        {
+          "text": "統合報告書2026のパフォーマンスデータでは、2025年度の当期利益（親会社の所有者に帰属）は6,003億円、ROEは12.9%、連結従業員数は82,488名、単体従業員数は5,056名と開示されている。",
+          "sourceUrl": "https://www.sumitomocorp.com/-/media/Files/hq/ir/report/investors-guide/2026/ar2026jp_performanceData.pdf"
+        }
+      ],
+      "analysis": {
+        "text": "公式採用ページでは、初期配属を保証するWILL選考と、配属先を限定しないOPEN選考の2方式が示されている。事業は10の営業グループに分かれるため、志望する事業領域と選考方式の関係を公式情報で確認する必要がある。",
+        "sourceUrls": [
+          "https://sumitomocorp-recruiting.com/recruit/new-graduate/",
+          "https://www.sumitomocorp.com/-/media/Files/hq/ir/report/investors-guide/2026/ar2026jp_performanceData.pdf"
+        ]
+      }
+    },
+    "marubeni": {
+      "checkedAt": "2026-12-28",
+      "retention": {
+        "status": "confirmed",
+        "label": "自己都合離職率",
+        "value": "1.3%",
+        "definition": "丸紅単体。一般社員（嘱託社員を含まない）に占める50歳未満の自己都合離職者の割合（公式注記）。",
+        "scope": "丸紅単体",
+        "period": "2026年3月期",
+        "sourceUrl": "https://marubeni.disclosure.site/ja/themes/28/",
+        "note": "公式社会データで2026年3月期の自己都合離職率1.3%を確認。あわせて離職率4.9%（第三者保証対象）も開示されているが、対象・定義が異なるため他社と単純比較しない。"
+      },
+      "schools": {
+        "status": "unconfirmed",
+        "schools": [],
+        "scope": null,
+        "sourceUrl": null,
+        "note": "公式新卒採用ページで採用実績校の大学名一覧の公開を確認できなかったため未確認。第三者集計は採用していない。"
+      },
+      "reportNotes": [
+        {
+          "text": "公式社会データでは、2026年3月期の単体従業員数は4,225名、連結従業員数は52,658名、平均勤続年数は17.8年、新卒採用は104名と開示されている。",
+          "sourceUrl": "https://marubeni.disclosure.site/ja/themes/28/"
+        }
+      ],
+      "analysis": {
+        "text": "公式募集要項では、Career Vision採用は配属可能性のある部署を明示して募集する方式で、部署ごとに必須要件（専攻等）が設定される場合がある。オープン採用との違いと部署別要件を公式ページで確認する必要がある。",
+        "sourceUrls": [
+          "https://www.marubeni-recruit.com/new-graduate/career-vision/nextgen-social-infrastructure",
+          "https://marubeni.disclosure.site/ja/themes/28/"
+        ]
+      }
+    },
+    "daiwa-securities-group": {
+      "checkedAt": "2026-12-28",
+      "retention": {
+        "status": "confirmed",
+        "label": "自己都合離職率",
+        "value": "3.2%",
+        "definition": "統合報告書2026主要非財務データの項目名による。詳細な定義は未確認。",
+        "scope": "グループ全体（持分法適用関連会社を除く）",
+        "period": "2025年度",
+        "sourceUrl": "https://www.daiwa-grp.jp/ir/toolkit/annualreport/pdf/ar2026/ar2026j_all_49.pdf",
+        "note": "公式統合報告書2026で2025年度の自己都合離職率3.2%、離職率3.5%を確認。対象はグループ全体で単体開示の他社とは範囲が異なるため単純比較しない。"
+      },
+      "schools": {
+        "status": "unconfirmed",
+        "schools": [],
+        "scope": null,
+        "sourceUrl": null,
+        "note": "公式新卒採用ページで採用実績校の大学名一覧の公開を確認できなかったため未確認。第三者集計は採用していない。"
+      },
+      "reportNotes": [
+        {
+          "text": "統合報告書2026の主要非財務データでは、2025年度の連結社員数は14,984名、新卒採用は556名（大和証券・大和アセットマネジメント・大和総研・大和証券ビジネスセンター）、女性管理職比率は22.0%（連結）と開示されている。",
+          "sourceUrl": "https://www.daiwa-grp.jp/ir/toolkit/annualreport/pdf/ar2026/ar2026j_all_49.pdf"
+        }
+      ],
+      "analysis": {
+        "text": "公式募集要項では、総合コース（初期配属はウェルスマネジメント部門）、部門別コース、コンタクトセンターの3コースが示されている。コースごとに職種・初期配属が異なるため、応募前に公式要項で確認する必要がある。",
+        "sourceUrls": [
+          "https://www.daiwa-grp-recruit.jp/recruit/requirements.html",
+          "https://www.daiwa-grp.jp/ir/toolkit/annualreport/pdf/ar2026/ar2026j_all_49.pdf"
+        ]
+      }
+    },
+    "tokio-marine-hd": {
+      "checkedAt": "2026-12-28",
+      "retention": {
+        "status": "unconfirmed",
+        "label": null,
+        "value": null,
+        "definition": null,
+        "scope": null,
+        "period": null,
+        "sourceUrl": null,
+        "note": "公式Human Capital Report 2025のPDFへの直接アクセスが404となり、離職率の数値・定義・対象（HD単体／東京海上日動／グループ連結）を公式一次情報で確定できなかったため未確認。検索スニペットや第三者情報では補完していない。"
+      },
+      "schools": {
+        "status": "unconfirmed",
+        "schools": [],
+        "scope": null,
+        "sourceUrl": null,
+        "note": "公式採用ページで採用実績校の大学名一覧の公開を確認できなかったため未確認。第三者集計は採用していない。"
+      },
+      "reportNotes": [
+        {
+          "text": "公式キャリアページでは、将来の経営人材育成を目的に2023年4月にTokio Marine Group Leadership Institute（TLI）を設立したと開示されている。",
+          "sourceUrl": "https://www.tokiomarinehd.com/careers/"
+        }
+      ],
+      "analysis": {
+        "text": "公式情報では、ホールディングスと東京海上日動などグループ会社で採用主体が分かれる。東京海上日動ではエリア総合職を廃止して総合職へ一本化し、転居転勤の同意有無を毎年選択する新人事制度が導入されているため、応募先の法人と制度を公式ページで確認する必要がある。",
+        "sourceUrls": [
+          "https://www.tokiomarinehd.com/careers/",
+          "https://www.saiyou.tokiomarine-nichido.co.jp/information/jinjikaitei/"
+        ]
+      }
+    },
+    "baycurrent": {
+      "checkedAt": "2026-12-28",
+      "retention": {
+        "status": "unconfirmed",
+        "label": null,
+        "value": null,
+        "definition": null,
+        "scope": null,
+        "period": null,
+        "sourceUrl": null,
+        "note": "公式開示で離職率・定着率の数値・期間・出典を確認できなかったため未確認。"
+      },
+      "schools": {
+        "status": "unconfirmed",
+        "schools": [],
+        "scope": null,
+        "sourceUrl": null,
+        "note": "公式新卒採用ページで採用実績校の一覧公開を確認できなかったため未確認（第三者サイトの大学別データは採用しない）。"
+      },
+      "reportNotes": [],
+      "analysis": {
+        "text": "28卒募集ではコンサルタント、システムコンサルタント、サイバーセキュリティ、ビジネスサポートと入口が分かれ、戦略立案から企画・実行支援、ITによる経営課題解決、セキュリティの戦略・リスク評価等まで扱う構成が公式採用ページに示されている。",
+        "sourceUrls": [
+          "https://www.baycurrent.co.jp/careers/newgraduate/newgraduate28/",
+          "https://www.baycurrent.co.jp/careers/"
+        ]
+      }
+    },
+    "smfg": {
+      "checkedAt": "2026-12-28",
+      "retention": {
+        "status": "confirmed",
+        "label": "自己都合退職率",
+        "value": "3%",
+        "definition": "未確認（SMBC GROUP HUMAN CAPITAL STORY 2026の該当表で算出定義を確認できなかった）",
+        "scope": "グループ合算",
+        "period": "2024年度",
+        "sourceUrl": "https://www.smfg.co.jp/company/organization/pdf/group_human_capital_story_j.pdf",
+        "note": "同表では2021年度3%、2022年度4%、2023年度3%、2024年度3%、2025年度は未掲載（ー）。定義が未確認のため順位付けはしない。"
+      },
+      "schools": {
+        "status": "unconfirmed",
+        "schools": [],
+        "scope": null,
+        "sourceUrl": null,
+        "note": "公式新卒採用ページで採用実績校の一覧公開を確認できなかったため未確認（第三者サイトの大学別データは採用しない）。"
+      },
+      "reportNotes": [
+        {
+          "text": "SMBC GROUP HUMAN CAPITAL STORY 2026では、新卒採用人数（グループ合算）は2025年度1,464人、2026年4月入社は1,823名と開示されている。",
+          "sourceUrl": "https://www.smfg.co.jp/company/organization/pdf/group_human_capital_story_j.pdf"
+        }
+      ],
+      "analysis": {
+        "text": "本選考はオープンと専門コースに分かれ初期配属が確約されるコース制で、29卒インターンも営業・リテール・ITデジタル・マーケット・ガバナンス・不動産・クオンツ・データサイエンス・セキュリティ・リスク等に細分化されている点が公式採用ページに示されている。",
+        "sourceUrls": [
+          "https://www.smbc-freshers.com/internship",
+          "https://www.smbc-freshers.com/job"
+        ]
+      }
+    },
+    "mufg": {
+      "checkedAt": "2026-12-28",
+      "retention": {
+        "status": "unconfirmed",
+        "label": null,
+        "value": null,
+        "definition": null,
+        "scope": null,
+        "period": null,
+        "sourceUrl": null,
+        "note": "公式開示で離職率・定着率の数値・期間・出典を確認できなかったため未確認。"
+      },
+      "schools": {
+        "status": "unconfirmed",
+        "schools": [],
+        "scope": null,
+        "sourceUrl": null,
+        "note": "公式新卒採用ページで採用実績校の一覧公開を確認できなかったため未確認（第三者サイトの大学別データは採用しない）。"
+      },
+      "reportNotes": [],
+      "analysis": {
+        "text": "公式FAQではプロフェッショナル職の職種別併願は不可とされ、勤務地区分（全国グローバル、国内ブロック・本部、転居を伴う異動なし等）の選択や、エントリーにエントリーシート・2種類のWEB適性テスト・履修履歴・顔写真が必要な点が示されている。",
+        "sourceUrls": [
+          "https://www.saiyo.bk.mufg.jp/qa/"
+        ]
+      }
+    },
+    "mizuho-fg": {
+      "checkedAt": "2026-12-28",
+      "retention": {
+        "status": "unconfirmed",
+        "label": null,
+        "value": null,
+        "definition": null,
+        "scope": null,
+        "period": null,
+        "sourceUrl": null,
+        "note": "公式開示で離職率・定着率の数値・期間・出典を確認できなかったため未確認。"
+      },
+      "schools": {
+        "status": "unconfirmed",
+        "schools": [],
+        "scope": null,
+        "sourceUrl": null,
+        "note": "公式新卒採用ページで採用実績校の一覧公開を確認できなかったため未確認（第三者サイトの大学別データは採用しない）。"
+      },
+      "reportNotes": [],
+      "analysis": {
+        "text": "みずほFG・みずほ銀行・みずほ信託銀行・みずほ証券の4社合同採用で、入口がグループオープン型、キャリア特定型、オーダーメイド型の3種類に分かれる点が公式採用ページに示されている。",
+        "sourceUrls": [
+          "https://www.mizuho-fg.co.jp/saiyou/group/recruit/index.html"
+        ]
+      }
+    },
+    "obic": {
+      "checkedAt": "2026-12-28",
+      "retention": {
+        "status": "confirmed",
+        "label": "離職率（5年平均）",
+        "value": "4%",
+        "definition": "未確認（統合報告書2023の該当箇所で算出定義を確認できなかった）",
+        "scope": "未確認（統合報告書2023の該当箇所で対象範囲を確認できなかった）",
+        "period": "統合報告書2023掲載の5年平均（対象年次は未確認）",
+        "sourceUrl": "https://www.obic.co.jp/ir/assets/pdf/ir2023.pdf",
+        "note": "定義・対象範囲・正確な対象年次が未確認のため順位付けはしない。"
+      },
+      "schools": {
+        "status": "unconfirmed",
+        "schools": [],
+        "scope": null,
+        "sourceUrl": null,
+        "note": "公式新卒採用ページで採用実績校の一覧公開を確認できなかったため未確認（第三者サイトの大学別データは採用しない）。"
+      },
+      "reportNotes": [
+        {
+          "text": "統合報告書2023では「当社の社員は、新卒採用のみ」と明記され、2023年3月期の営業利益率は62.4%、営業利益は29期連続増益と開示されている。",
+          "sourceUrl": "https://www.obic.co.jp/ir/assets/pdf/ir2023.pdf"
+        }
+      ],
+      "analysis": {
+        "text": "新卒採用のみで社員を育てる方針が公式統合報告書に示され、インターンシップでも経営者への課題解決提案を体験させるビジネス体験型プログラムが公式採用ページに掲載されている。",
+        "sourceUrls": [
+          "https://www.obic.co.jp/ir/assets/pdf/ir2023.pdf",
+          "https://www.obic.co.jp/recruit/internship/"
+        ]
+      }
+    },
+    "fujitsu": {
+      "checkedAt": "2026-12-28",
+      "retention": {
+        "status": "confirmed",
+        "label": "離職率",
+        "value": "2.50%",
+        "definition": "未確認（サステナビリティデータブック2024の該当表で算出定義を確認できなかった）",
+        "scope": "未確認（サステナビリティデータブック2024の該当表で対象範囲を確認できなかった）",
+        "period": "2023年度",
+        "sourceUrl": "https://global.fujitsu/-/media/Project/Fujitsu/Fujitsu-HQ/sustainability/reports/2024/fujitsudatabook2024-0502-jp.pdf?sc_lang=ja-JP",
+        "note": "同表では2021年度2.94%、2022年度2.60%、2023年度2.50%。定義・対象範囲が未確認のため順位付けはしない。"
+      },
+      "schools": {
+        "status": "unconfirmed",
+        "schools": [],
+        "scope": null,
+        "sourceUrl": null,
+        "note": "公式新卒採用ページで採用実績校の一覧公開を確認できなかったため未確認（第三者サイトの大学別データは採用しない）。"
+      },
+      "reportNotes": [
+        {
+          "text": "サステナビリティデータブック2026では、2025年度の富士通グループ従業員数は99,203人、富士通単体の平均勤続年数は17.6年、新規採用者数は1,187人と開示されている。",
+          "sourceUrl": "https://global.fujitsu/-/media/Project/Fujitsu/Fujitsu-HQ/sustainability/databook-2026/fujitsudatabook2026-06-jp.pdf?sc_lang=ja-JP"
+        }
+      ],
+      "analysis": {
+        "text": "29卒プレエントリーと29-30卒向けSE仕事体験イベントが既に用意され、入口段階からICT業界とSEの仕事理解を促す形が公式採用ページに示されている。グループ従業員数は2025年度99,203人と開示されている。",
+        "sourceUrls": [
+          "https://fujitsu.recruiting.jp.fujitsu.com/event/stoe/",
+          "https://fujitsu.recruiting.jp.fujitsu.com/recruit/entry/",
+          "https://global.fujitsu/-/media/Project/Fujitsu/Fujitsu-HQ/sustainability/databook-2026/fujitsudatabook2026-06-jp.pdf?sc_lang=ja-JP"
+        ]
+      }
+    },
+    "nec": {
+      "checkedAt": "2026-12-28",
+      "retention": {
+        "status": "confirmed",
+        "label": "離職率",
+        "value": "4.3%",
+        "definition": "退職数÷当該年度期末従業員数（期中の入社・退職も1人としてカウント）。定年退職・関係会社への移籍を含む。執行役・臨時従業員・他社への出向者・出向受け入れを除く",
+        "scope": "日本電気（株）単体（注釈がない場合の対象範囲）",
+        "period": "2025年度",
+        "sourceUrl": "https://group.nec/global/ja/about/sustainability/guidelines/data",
+        "note": "自己都合離職率は同年度3.0%。順位付けはしない。"
+      },
+      "schools": {
+        "status": "unconfirmed",
+        "schools": [],
+        "scope": null,
+        "sourceUrl": null,
+        "note": "公式新卒採用ページで採用実績校の一覧公開を確認できなかったため未確認（第三者サイトの大学別データは採用しない）。"
+      },
+      "reportNotes": [
+        {
+          "text": "公式データ集では2025年度の新卒採用3年後定着率は96.5%で、2023年4月1日新卒入社者の3年後（2026年4月1日）の在籍割合と定義されている。",
+          "sourceUrl": "https://group.nec/global/ja/about/sustainability/guidelines/data"
+        }
+      ],
+      "analysis": {
+        "text": "エントリー段階で挑戦したい領域・部門・職種を選ぶジョブマッチング採用を公式に掲げ、部門×職種別に募集している点が入口の特徴。離職率・定着率は定義と対象が明記された公式データで確認できる。",
+        "sourceUrls": [
+          "https://jpn.nec.com/recruit/newgraduate/matching/department/",
+          "https://group.nec/global/ja/about/sustainability/guidelines/data"
+        ]
+      }
+    },
+    "sbi-holdings": {
+      "checkedAt": "2026-12-28",
+      "retention": {
+        "status": "confirmed",
+        "label": "Turnover rate（離職率）",
+        "value": "8.2%",
+        "definition": "算出定義（分子・分母、自己都合か否か）は確認した公式ESGデータ表では未確認",
+        "scope": "SBI Group Domestic Consolidated（国内連結）",
+        "period": "FY2025",
+        "sourceUrl": "https://www.sbigroup.co.jp/english/investors/library/annualreport/pdf/2026ar_e-62.pdf",
+        "note": "統合報告書2026のESGデータ。FY2023 13.6%、FY2024 13.0%も併記。定義・対象の詳細が未確認のため他社と単純比較しない。"
+      },
+      "schools": {
+        "status": "unconfirmed",
+        "schools": [],
+        "scope": null,
+        "sourceUrl": null,
+        "note": "公式新卒採用ページで採用実績校の一覧公開を確認できなかったため未確認。"
+      },
+      "reportNotes": [
+        {
+          "text": "統合報告書2026のESGデータでは、SBIホールディングス単体の管理職に占める中途採用社員の割合はFY2025で88.7%と開示されている。",
+          "sourceUrl": "https://www.sbigroup.co.jp/english/investors/library/annualreport/pdf/2026ar_e-62.pdf"
+        }
+      ],
+      "analysis": {
+        "text": "総合職のグループ採用で配属会社・部署は適性を考慮して決めると公式募集要項にあり、入社時期も卒業・帰国時期に応じて柔軟に調整する設計。国内連結の離職率は開示があるが定義は未確認。",
+        "sourceUrls": [
+          "https://www.sbigroup.co.jp/company/recruit/fresh/guideline.html",
+          "https://www.sbigroup.co.jp/english/investors/library/annualreport/pdf/2026ar_e-62.pdf"
+        ]
+      }
+    },
+    "jpx": {
+      "checkedAt": "2026-12-28",
+      "retention": {
+        "status": "confirmed",
+        "label": "自己都合退職者数（離職率）",
+        "value": "1.0%（13人）",
+        "definition": "自己都合退職者数に付記された離職率。算出式の詳細は確認した公式ページでは未確認",
+        "scope": "日本取引所グループ及び中核子会社（外部への出向者・派遣社員等を除き、受入れ出向者・嘱託・育産休者含む）",
+        "period": "2025年度",
+        "sourceUrl": "https://www.jpx.co.jp/corporate/sustainability/jpx-esg/employee/",
+        "note": "全社員1,252人（2025年度）。順位付けはしない。"
+      },
+      "schools": {
+        "status": "unconfirmed",
+        "schools": [],
+        "scope": null,
+        "sourceUrl": null,
+        "note": "公式新卒採用ページで採用実績校の一覧公開を確認できなかったため未確認。募集要項では全学部全学科・外国人留学生の採用実績ありと記載。"
+      },
+      "reportNotes": [
+        {
+          "text": "公式ESG情報の従業員データでは2025年度の平均勤続年数は全社員17.8年、新卒採用は28人と開示されている。",
+          "sourceUrl": "https://www.jpx.co.jp/corporate/sustainability/jpx-esg/employee/"
+        }
+      ],
+      "analysis": {
+        "text": "スタッフ職にGS・DS・SSの3コースを設け、転勤の有無など勤務条件がコースで異なる点が公式募集要項で明確。採用予定45名程度と少数で、公共性・信頼性の確保を企業理念に掲げる。",
+        "sourceUrls": [
+          "https://www.jpx-recruit.jp/recruit/requirements/",
+          "https://www.jpx.co.jp/corporate/sustainability/jpx-esg/employee/"
+        ]
+      }
+    },
+    "hakuhodo-dy-holdings": {
+      "checkedAt": "2026-12-28",
+      "retention": {
+        "status": "confirmed",
+        "label": "離職率",
+        "value": "7.7%",
+        "definition": "正社員の離職率。算出式の詳細は確認したESGデータブックでは未確認",
+        "scope": "国内主要事業会社（2024年度は8社：博報堂、大広、読売広告社、アイレップ、ソウルドアウト、博報堂DYメディアパートナーズ、デジタル・アドバタイジング・コンソーシアム、博報堂テクノロジーズ）。外国籍者は大広を除く",
+        "period": "2024年度",
+        "sourceUrl": "https://www.hakuhodody-holdings.co.jp/assets/pdf/csr/2025/esg_databook_2025.pdf",
+        "note": "持株会社単体ではなく国内主要事業会社の数値。順位付けはしない。"
+      },
+      "schools": {
+        "status": "unconfirmed",
+        "schools": [],
+        "scope": null,
+        "sourceUrl": null,
+        "note": "公式新卒採用サイトで採用実績校の一覧公開を確認できなかったため未確認。"
+      },
+      "reportNotes": [
+        {
+          "text": "ESGデータブック2025では国内主要事業会社の新卒採用3年後定着率は2024年度85.2%と開示されている。",
+          "sourceUrl": "https://www.hakuhodody-holdings.co.jp/assets/pdf/csr/2025/esg_databook_2025.pdf"
+        }
+      ],
+      "analysis": {
+        "text": "持株会社傘下の博報堂が新卒採用の入口で、公式サイトは個性や経験の裏にある思いを重視する姿勢を示す。離職率等の人的資本データは持株会社単体でなく国内主要事業会社の範囲で開示される点に注意が必要。",
+        "sourceUrls": [
+          "https://hakusuku.jp/recruit/",
+          "https://www.hakuhodody-holdings.co.jp/assets/pdf/csr/2025/esg_databook_2025.pdf"
+        ]
+      }
+    },
+    "sec-4324": {
+      "checkedAt": "2026-12-28",
+      "retention": {
+        "status": "unconfirmed",
+        "label": null,
+        "value": null,
+        "definition": null,
+        "scope": null,
+        "period": null,
+        "sourceUrl": null,
+        "note": "公式統合レポート2026（確認した範囲）で離職率の数値・期間・定義を確認できなかった。非財務データブック2026（Excel）は取得できず未確認のため、推測で数値を採用しない。"
+      },
+      "schools": {
+        "status": "unconfirmed",
+        "schools": [],
+        "scope": null,
+        "sourceUrl": null,
+        "note": "公式新卒採用サイトで採用実績校の一覧公開を確認できなかったため未確認。公式Q&Aでは学歴フィルターはないと説明されているが、実績校一覧ではない。"
+      },
+      "reportNotes": [
+        {
+          "text": "統合レポート2026では2025年度の売上総利益11,975億円、従業員数約67,000人、エンゲージメントスコア66/100と開示されている。",
+          "sourceUrl": "https://www.group.dentsu.com/jp/sustainability/common/pdf/integrated-report2026_01.pdf"
+        }
+      ],
+      "analysis": {
+        "text": "電通の新卒採用は総合職（冬・春の年2回）に加えデジタルクリエイティブ枠・アート枠があり併願可能と公式に案内される。グループはグローバルに約67,000人の従業員を抱え、国内事業と海外事業の両面を見る必要がある。",
+        "sourceUrls": [
+          "https://www.career.dentsu.jp/recruit/2028/recruit/entry.html",
+          "https://www.group.dentsu.com/jp/sustainability/common/pdf/integrated-report2026_01.pdf"
+        ]
+      }
+    },
+    "nagase": {
+      "checkedAt": "2026-12-28",
+      "retention": {
+        "status": "confirmed",
+        "label": "自己都合離職率（フルタイム従業員の自発的な離職率）",
+        "value": "2.57%",
+        "definition": "離職者数÷社員数（完全出向および本務発令が出向の社員も含む）",
+        "scope": "長瀬産業株式会社単体",
+        "period": "2025年度",
+        "sourceUrl": "https://www.nagase.co.jp/sustainability/data/",
+        "note": "2023年度3.61%、2024年度3.80%も併記。順位付けはしない。"
+      },
+      "schools": {
+        "status": "unconfirmed",
+        "schools": [],
+        "scope": null,
+        "sourceUrl": null,
+        "note": "公式新卒採用ページで採用実績校の一覧公開を確認できなかったため未確認。募集学部・学科は全学部全学科と記載。"
+      },
+      "reportNotes": [
+        {
+          "text": "公式サステナビリティデータ集では単体の新卒採用3年後在籍率は2025年度97.9%（入社3年後4月1日時点）と開示されている。",
+          "sourceUrl": "https://www.nagase.co.jp/sustainability/data/"
+        }
+      ],
+      "analysis": {
+        "text": "総合職は通常採用と初期配属を確約するコース別採用があり併願不可、事務職も別枠で募集する設計が公式募集要項で示される。人的資本データは単体範囲で定義付きに開示されている。",
+        "sourceUrls": [
+          "https://www.nagase.co.jp/recruit/recruit-info/guideline.html",
+          "https://www.nagase.co.jp/sustainability/data/"
+        ]
+      }
+    },
+    "chori": {
+      "analysis": {
+        "sourceUrls": [
+          "https://www.chori.co.jp/sustainability/data/esg.html",
+          "https://www.chori.co.jp/saiyo/recruit.html"
+        ],
+        "text": "繊維・化学品・機械を扱う専門商社であり、単体従業員数は数百人規模と小さい一方で連結では1,444人と開示されている。少人数の単体組織で海外取引等に関わる働き方になる点は公式数値から読み取れる範囲である。"
+      },
+      "checkedAt": "2026-12-28",
+      "reportNotes": [
+        {
+          "sourceUrl": "https://www.chori.co.jp/sustainability/data/esg.html",
+          "text": "公式ESGデータ集では2026/3期の従業員数が単体391人、連結1,444人と開示され、単体規模に対して連結子会社を含む人員構成であることが分かる。"
+        }
+      ],
+      "retention": {
+        "definition": "自己都合離職者数 ÷ 蝶理単体従業員数（他社への出向者を含む）",
+        "label": "自発的離職率",
+        "note": "公式ESGデータ集の定義に基づく自発的離職率。順位付けはしない。",
+        "period": "2026/3期（事業年度）",
+        "scope": "蝶理単体（他社への出向者を含む）",
+        "sourceUrl": "https://www.chori.co.jp/sustainability/data/esg.html",
+        "status": "confirmed",
+        "value": "2.8%"
+      },
+      "schools": {
+        "note": "公式採用ページで採用実績校一覧の公開を確認できなかった。第三者就活サイト掲載の学校名は採用しない。",
+        "schools": [],
+        "scope": null,
+        "sourceUrl": null,
+        "status": "unconfirmed"
+      }
+    },
+    "iwatani": {
+      "analysis": {
+        "sourceUrls": [
+          "https://www.iwatani.co.jp/jpn/recruit/new-graduate/recruitment/index.html",
+          "https://www.iwatani.co.jp/jpn/ir/pdf/integrated_report_06.pdf"
+        ],
+        "text": "総合コースに加え、入社後3年間は中央研究所・岩谷水素技術研究所でキャリア形成する研究所コースや、技術・エンジニアリング本部で3年間過ごすエンジニアコースなど、初期配属を約束するコース設計が公式募集要項の特徴である。"
+      },
+      "checkedAt": "2026-12-28",
+      "reportNotes": [
+        {
+          "sourceUrl": "https://www.iwatani.co.jp/jpn/ir/pdf/integrated_report_06.pdf",
+          "text": "統合報告書2026では2026年3月31日時点で従業員数1,384名、連結従業員数12,113名、連結子会社100社と開示されている。"
+        }
+      ],
+      "retention": {
+        "definition": "統合報告書2026のESGデータに岩谷産業単体の自己都合退職率全体4.3%（男性3.6%、女性6.1%）と記載。算出式の詳細は確認範囲では未確認。",
+        "label": "自己都合退職率（全体）",
+        "note": "自己都合退職率であり全体離職率ではない。順位付けはしない。",
+        "period": "2025年度",
+        "scope": "岩谷産業単体",
+        "sourceUrl": "https://www.iwatani.co.jp/jpn/ir/pdf/integrated_report_06.pdf",
+        "status": "confirmed",
+        "value": "4.3%"
+      },
+      "schools": {
+        "note": "公式新卒採用ページで採用実績校一覧の公開を確認できなかった。",
+        "schools": [],
+        "scope": null,
+        "sourceUrl": null,
+        "status": "unconfirmed"
+      }
+    },
+    "mitsubishi-hc-capital": {
+      "analysis": {
+        "sourceUrls": [
+          "https://www.mhcrecruit.com/person/persons-05/",
+          "https://www.mitsubishi-hc-capital.com/investors/library/integrated/pdf/cr_jp_65.pdf"
+        ],
+        "text": "ロジスティクス、航空、不動産、モビリティ、環境エネルギー、インフラなど多岐にわたるアセットビジネスを公式採用サイトで紹介しており、配属分野により身につく専門性が分かれる構造である。"
+      },
+      "checkedAt": "2026-12-28",
+      "reportNotes": [
+        {
+          "sourceUrl": "https://www.mitsubishi-hc-capital.com/investors/library/integrated/pdf/cr_jp_65.pdf",
+          "text": "統合報告書2026では単体の新卒採用人数が2025年度84人、キャリア採用比率47.5%と開示されている。"
+        }
+      ],
+      "retention": {
+        "definition": "統合報告書2026の非財務情報に「離職率（自己都合）（％）（単体）」として2025年度1.7と記載。算出式の詳細は同資料の確認範囲では未確認。",
+        "label": "離職率（自己都合）",
+        "note": "自己都合離職率であり全体離職率ではない。順位付けはしない。",
+        "period": "2025年度",
+        "scope": "単体",
+        "sourceUrl": "https://www.mitsubishi-hc-capital.com/investors/library/integrated/pdf/cr_jp_65.pdf",
+        "status": "confirmed",
+        "value": "1.7%"
+      },
+      "schools": {
+        "note": "公式採用ページで採用実績校一覧の公開を確認できなかった。",
+        "schools": [],
+        "scope": null,
+        "sourceUrl": null,
+        "status": "unconfirmed"
+      }
+    },
+    "ms-ad-hd": {
+      "analysis": {
+        "sourceUrls": [
+          "https://www.ms-ad-hd.com/"
+        ],
+        "text": "保険持株会社であり、実際の新卒採用は三井住友海上・あいおいニッセイ同和損保などグループ各社単位が中心となるため、ホールディングス名だけでなく入社する事業会社を確認する必要がある。傘下損保2社の合併・共同採用の動きは公式発表で確認できた範囲に留める。"
+      },
+      "checkedAt": "2026-12-28",
+      "reportNotes": [],
+      "retention": {
+        "definition": null,
+        "label": null,
+        "note": "公式一次情報で数値・期間・定義・対象範囲を確認できる離職率／定着率開示に到達できなかったため未確認とする。",
+        "period": null,
+        "scope": null,
+        "sourceUrl": null,
+        "status": "unconfirmed",
+        "value": null
+      },
+      "schools": {
+        "note": "公式採用ページで採用実績校一覧の公開を確認できなかった。",
+        "schools": [],
+        "scope": null,
+        "sourceUrl": null,
+        "status": "unconfirmed"
+      }
+    },
+    "otsuka-shokai": {
+      "analysis": {
+        "sourceUrls": [
+          "https://jinzai.otsuka-shokai.co.jp/shinsotsu/recruit/",
+          "https://jinzai.otsuka-shokai.co.jp/career/faq/"
+        ],
+        "text": "「適職主義」のもと職種別採用を行い、仕事内容を理解して納得したうえで会社を選ぶことを公式に掲げている。応募職種の選択が入社後のキャリアに直結しやすい点を確認しておく必要がある。"
+      },
+      "checkedAt": "2026-12-28",
+      "reportNotes": [
+        {
+          "sourceUrl": "https://jinzai.otsuka-shokai.co.jp/career/faq/",
+          "text": "公式採用FAQでは、職種別採用のため原則として職種変更は行っていないが、社の政策や適性判断による変更、自己申告制度・社内公募制度によるジョブローテーションの可能性が説明されている。"
+        }
+      ],
+      "retention": {
+        "definition": "公式採用FAQに「当社の離職率は3.0%です（2025年実績）」と記載。算出定義・対象範囲の詳細は同ページで未確認。",
+        "label": "離職率",
+        "note": "定義・対象が未確認のため他社との単純比較・順位付けはしない。",
+        "period": "2025年実績",
+        "scope": "大塚商会（詳細な対象範囲は未確認）",
+        "sourceUrl": "https://jinzai.otsuka-shokai.co.jp/career/faq/",
+        "status": "confirmed",
+        "value": "3.0%"
+      },
+      "schools": {
+        "note": "公式新卒採用ページで採用実績校一覧の公開を確認できなかった。第三者サイトの大学名は採用しない。",
+        "schools": [],
+        "scope": null,
+        "sourceUrl": null,
+        "status": "unconfirmed"
+      }
+    },
+    "sompo-hd": {
+      "analysis": {
+        "sourceUrls": [
+          "https://www.sompo-hd.com/recruit/",
+          "https://www.sompo-hd.com/csr/esg/data/?device=smp"
+        ],
+        "text": "国内損害保険を中心に国内生命保険、介護・シニア、海外保険等を展開するグループであり、採用はグループ各社ごとに行われるため、志望する事業会社単位で募集内容を確認する必要がある。"
+      },
+      "checkedAt": "2026-12-28",
+      "reportNotes": [
+        {
+          "sourceUrl": "https://www.sompo-hd.com/csr/esg/data/?device=smp",
+          "text": "公式ESGデータでは2025年度の年間離職率が全体11.3%に対し介護事業のみ15.4%、介護事業を除く8.8%と事業別に分けて開示されている。"
+        }
+      ],
+      "retention": {
+        "definition": "公式ESGデータに年間離職率全体11.3%（2025年度）、うち自己都合8.9%、介護事業を除く全体8.8%・うち自己都合5.3%と開示。算出式の詳細は確認範囲では未確認。",
+        "label": "年間離職率（全体）",
+        "note": "介護事業を含むグループ全体の数値であり、損保ジャパン単体や新卒定着率ではない。順位付けはしない。",
+        "period": "2025年度（原則2025年4月～2026年3月、海外は2025年1月～12月）",
+        "scope": "損保ジャパン、その他国内グループ会社、海外連結会社を含む対象範囲",
+        "sourceUrl": "https://www.sompo-hd.com/csr/esg/data/?device=smp",
+        "status": "confirmed",
+        "value": "11.3%"
+      },
+      "schools": {
+        "note": "ホールディングス公式採用ページで採用実績校一覧の公開を確認できなかった。グループ各社ごとに確認が必要。",
+        "schools": [],
+        "scope": null,
+        "sourceUrl": null,
+        "status": "unconfirmed"
+      }
     }
   }
 }
