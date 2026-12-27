@@ -3,7 +3,11 @@
 (function () {
   "use strict";
   var L = window.MatchLogic;
-  var companies = L.attachMetrics(window.COMPANIES, window.COMPANY_METRICS || {});
+  var companies = L.attachFinancials(
+    L.attachDeadlines(
+      L.attachMetrics(window.COMPANIES, window.COMPANY_METRICS || {}),
+      window.COMPANY_DEADLINES || {}),
+    window.COMPANY_FINANCIALS || {});
   var meta = window.COMPANY_DATA_META;
   var qualifications = window.QUALIFICATIONS;
   // 保存キーの接頭辞。通常は本番キー（company-match-finder-*）。
@@ -567,6 +571,33 @@
   // ---------- カード描画 ----------
   var STATUS_MARK = { pass: ["◎", "st-pass"], partial: ["△", "st-partial"], fail: ["×", "st-fail"], unknown: ["？", "st-unknown"] };
 
+  // 業績サマリー（フェーズ2）: 妥当性チェックを通った企業だけ js/financials.js に入る。
+  // 値は百万円単位。売上ラベルは会社ごとに異なるため、そのまま表示して単純比較しない。
+  function formatMillionYen(v) {
+    if (v == null) return "未確認";
+    if (Math.abs(v) >= 100000) return (v / 100000).toLocaleString(undefined, { maximumFractionDigits: 2 }) + "兆円";
+    if (Math.abs(v) >= 100) return (v / 100).toLocaleString(undefined, { maximumFractionDigits: 1 }) + "億円";
+    return v.toLocaleString() + "百万円";
+  }
+  function financialSummaryHTML(c) {
+    var fin = c.financials;
+    if (!fin) return "未確認（業績データは段階的に整備中です）";
+    var rows = fin.periods.map(function (p) {
+      return esc(p.label) + " " + esc(fin.salesLabel) + " " + formatMillionYen(p.sales) +
+        (p.operatingProfit == null ? "" : "／営業利益 " + formatMillionYen(p.operatingProfit)) +
+        (p.operatingMargin == null ? "" : "／営業利益率 " + p.operatingMargin + "%");
+    }).join("、");
+    var rel = L.financialRelativePosition(companies, c);
+    var relText = rel
+      ? "／同業種・同ラベル・同連結／単体で業績データのある収録企業" + rel.total +
+        "社中、決算期は会社ごとに異なる直近期同士で" + esc(rel.salesLabel) + "は" + rel.rank +
+        "位（収録企業内の相対位置で、市場シェアではありません）"
+      : "";
+    return (fin.basis ? esc(fin.basis) + "／" : "") + rows + relText +
+      (fin.sourceNote ? "（" + esc(fin.sourceNote) + "）" : "") +
+      (fin.checkedAt ? "／確認日 " + esc(fin.checkedAt) : "");
+  }
+
   function detailGrid(c) {
     var salary = c.salary == null ? "未確認" : "全社員平均 " + c.salary.toLocaleString() + "万円";
     var overtime = c.overtime == null ? "未確認" : "月平均 " + c.overtime + "時間";
@@ -580,12 +611,21 @@
       "／平均勤続 " + (c.avgTenureYears == null ? "未確認" : c.avgTenureYears + "年") +
       "（平均年収と同じ対象）";
     var deadlines = L.normalizeDeadlines(c);
-    var deadlineText = deadlines.length ? deadlines.map(function (d) {
+    var recruitInfo = c.recruitInfo || null;
+    var deadlineHTML = deadlines.length ? deadlines.map(function (d) {
         var st = L.deadlineStatus(d, todayString());
         var label = st.state === "ended" ? "終了" : st.state === "today" ? "本日締切" : "あと" + st.daysLeft + "日";
-        return d.type + " " + d.date + "（" + label + (st.stale ? "・要再確認" : "") + "）" +
+        var text = d.type + " " + d.date + "（" + label + (st.stale ? "・要再確認" : "") + "）" +
           (d.target ? "／" + d.target : "") + (d.confirmedAt ? "／確認日 " + d.confirmedAt : "");
-      }).join("、") : "未確認（公式採用ページで確認してください）";
+        return esc(text) + (d.sourceUrl
+          ? ' <a href="' + esc(d.sourceUrl) + '" target="_blank" rel="noopener noreferrer">公式出典</a>' : "");
+      }).join("、")
+      : esc(recruitInfo && recruitInfo.status
+          ? recruitInfo.status + "（確認日 " + (recruitInfo.confirmedAt || "未確認") + "）"
+          : "未確認（公式採用ページで確認してください）") +
+        (recruitInfo && recruitInfo.recruitPageUrl
+          ? ' <a href="' + esc(recruitInfo.recruitPageUrl) + '" target="_blank" rel="noopener noreferrer">公式採用ページ</a>' : "");
+    var financialHTML = financialSummaryHTML(c);
     var hqRow = c.hq ? "<dt>本社</dt><dd>" + esc(c.hq) + (c.listed ? "／" + esc(c.listed) : "") + "</dd>" : "";
     return '<dl class="detail-grid">' + hqRow +
       "<dt>勤務地</dt><dd>" + esc(c.locationLabel) + "</dd>" +
@@ -596,7 +636,8 @@
       "<dt>裁量・成長</dt><dd>" + esc(c.discretion.note) + "</dd>" +
       "<dt>従業員・年齢・勤続</dt><dd>" + esc(metricsText) + "</dd>" +
       "<dt>29卒要項</dt><dd>" + esc(r29Text) + "</dd>" +
-      "<dt>締切（本選考・インターン）</dt><dd>" + esc(deadlineText) + "</dd>" +
+      "<dt>締切（本選考・インターン）</dt><dd>" + deadlineHTML + "</dd>" +
+      "<dt>業績推移</dt><dd>" + financialHTML + "</dd>" +
       "</dl>";
   }
 
@@ -770,6 +811,7 @@
         ? "結果一覧ではまず" + L.RESULTS_PAGE_SIZE + "社を表示し、「もっと見る」で追加表示できます。"
         : "");
     renderSavedConditions();
+    renderGuide();
     renderFavorites();
     renderCompare();
     renderDetail();
@@ -845,6 +887,38 @@
     syncUI(); renderQualList();
     setMode(snap.mode); // 保存と再描画を含む
     $("savedConditionMsg").textContent = "保存した条件「" + entry.name + "」を適用しました。";
+  }
+
+  // ---------- 業界基礎知識（フェーズ2） ----------
+  function renderGuide() {
+    var box = $("guideBody");
+    if (!box) return;
+    var guide = window.INDUSTRY_GUIDE || [];
+    if (!guide.length) {
+      box.innerHTML = '<p class="empty">業界基礎知識は整備中です。</p>';
+      return;
+    }
+    box.innerHTML = guide.map(function (g) {
+      var count = companies.filter(function (c) { return c.jobAxes.indexOf(g.axis) !== -1; }).length;
+      return '<section class="panel guide-panel"><h3>' + esc(g.title || g.axis) +
+        ' <span class="chip">収録' + count + "社</span></h3>" +
+        "<p>" + esc(g.summary) + "</p>" +
+        (g.sections || []).map(function (s) {
+          return "<h4>" + esc(s.heading) + "</h4><p>" + esc(s.body) + "</p>";
+        }).join("") +
+        ((g.checkPoints && g.checkPoints.length)
+          ? "<h4>入社前に確認すること</h4><ul>" +
+            g.checkPoints.map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") + "</ul>"
+          : "") +
+        ((g.sources && g.sources.length)
+          ? '<p class="source">参考: ' + g.sources.map(function (s) {
+              return /^https?:\/\//.test(s.url || "")
+                ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.label) + "</a>"
+                : esc(s.label);
+            }).join("／") + (g.checkedAt ? "（確認日 " + esc(g.checkedAt) + "）" : "") + "</p>"
+          : "") +
+        "</section>";
+    }).join("");
   }
 
   // ---------- お気に入り・詳細・プロフィール画面 ----------
@@ -938,12 +1012,19 @@
       ["平均勤続年数", function (c) { return c.avgTenureYears == null ? "未確認" : c.avgTenureYears + "年"; }],
       ["締切（本選考・インターン）", function (c) {
         var ds = L.normalizeDeadlines(c);
-        if (!ds.length) return "未確認";
+        if (!ds.length) {
+          var ri = c.recruitInfo;
+          return esc(ri && ri.status ? ri.status : "未確認") +
+            (ri && ri.recruitPageUrl
+              ? '<br><a href="' + esc(ri.recruitPageUrl) + '" target="_blank" rel="noopener noreferrer">公式採用ページ</a>' : "");
+        }
         return ds.map(function (d) {
           var st = L.deadlineStatus(d, todayString());
-          return esc(d.type + " " + d.date + (st.state === "ended" ? "（終了）" : st.state === "today" ? "（本日締切）" : "（あと" + st.daysLeft + "日）") + (st.stale ? "・要再確認" : ""));
+          return esc(d.type + " " + d.date + (st.state === "ended" ? "（終了）" : st.state === "today" ? "（本日締切）" : "（あと" + st.daysLeft + "日）") + (st.stale ? "・要再確認" : "")) +
+            (d.sourceUrl ? ' <a href="' + esc(d.sourceUrl) + '" target="_blank" rel="noopener noreferrer">公式出典</a>' : "");
         }).join("<br>");
       }],
+      ["業績推移", function (c) { return financialSummaryHTML(c); }],
       ["業種", function (c) { return esc(c.industry); }],
       ["職種軸", function (c) { return esc(c.jobAxes.join("／")); }],
       ["本社所在地", function (c) { return c.hq ? esc(c.hq) : "未確認"; }],

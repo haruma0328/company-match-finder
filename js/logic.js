@@ -450,6 +450,67 @@
     return list.length ? list[0] : null;
   }
 
+  // ---------- 締切・業績データの分離ファイル読み込み（フェーズ2） ----------
+  // js/deadlines.js: {companyId: {status, recruitPageUrl, deadlines[], confirmedAt, note}}
+  // data.js の企業レコードは変更せず、表示・書き出し用に付ける。
+  function attachDeadlines(companies, deadlineData) {
+    return (companies || []).map(function (c) {
+      var d = (deadlineData || {})[c.id];
+      if (!d) return Object.assign({}, c, { recruitInfo: null });
+      return Object.assign({}, c, {
+        deadlines: Array.isArray(d.deadlines) ? d.deadlines : [],
+        recruitInfo: {
+          status: d.status || null,
+          recruitPageUrl: /^https?:\/\//.test(d.recruitPageUrl || "") ? d.recruitPageUrl : null,
+          confirmedAt: parseDateOnly(d.confirmedAt) == null ? null : String(d.confirmedAt).slice(0, 10),
+          note: d.note || null,
+        },
+      });
+    });
+  }
+
+  // js/financials.js: {companyId: {salesLabel, periods:[{label, sales,
+  //   operatingProfit, operatingMargin}], sourceNote, checkedAt}}
+  // 値は百万円単位。妥当性チェックを通った企業だけが入る前提で、
+  // ここでも数値でない項目は null に落として誤表示を防ぐ。
+  function normalizeFinancials(fin) {
+    if (!fin || !Array.isArray(fin.periods) || !fin.periods.length) return null;
+    var periods = fin.periods.filter(function (p) { return p && p.label; }).map(function (p) {
+      var num = function (v) { return typeof v === "number" && isFinite(v) ? v : null; };
+      return { label: String(p.label), sales: num(p.sales),
+        operatingProfit: num(p.operatingProfit), operatingMargin: num(p.operatingMargin) };
+    });
+    if (!periods.length || periods.every(function (p) { return p.sales == null; })) return null;
+    return { salesLabel: fin.salesLabel || "売上高", basis: fin.basis || null, periods: periods,
+      sourceNote: fin.sourceNote || null, checkedAt: fin.checkedAt || null };
+  }
+  function attachFinancials(companies, financialData) {
+    return (companies || []).map(function (c) {
+      return Object.assign({}, c, {
+        financials: normalizeFinancials((financialData || {})[c.id]),
+      });
+    });
+  }
+  // 同業種・同売上ラベル・同連結／単体で業績データのある収録企業内での、決算期が会社ごとに異なる直近期同士の売上規模の相対位置。
+  // 市場シェアではなく「収録企業内」の順位であることを表示側で明示する。
+  function financialRelativePosition(companies, company) {
+    var fin = company && company.financials;
+    if (!fin) return null;
+    var latest = fin.periods[fin.periods.length - 1];
+    if (!latest || latest.sales == null) return null;
+    var peers = (companies || []).filter(function (c) {
+      return c.industry === company.industry && c.financials &&
+        c.financials.salesLabel === fin.salesLabel && c.financials.basis === fin.basis &&
+        c.financials.periods.length &&
+        c.financials.periods[c.financials.periods.length - 1].sales != null;
+    });
+    if (peers.length < 2) return null;
+    var rank = 1 + peers.filter(function (c) {
+      return c.financials.periods[c.financials.periods.length - 1].sales > latest.sales;
+    }).length;
+    return { rank: rank, total: peers.length, salesLabel: fin.salesLabel };
+  }
+
   // B→A連携エクスポート（company-search-suite/INTEGRATION.md, schemaVersion 1）
   // 既存データに無い hq / listed / officialUrl は推測せず null。confidence は
   // B側の浅い情報として "shallow"（A側の深い検証済み項目を上書きしないため）。
@@ -487,7 +548,7 @@
 
   // ---------- 大衆向け化（v0.17.0）: 画面ルーティングとお気に入り ----------
   // ハッシュルーティング: #view/home|filter|results|compare|favorites|profile、#view/company/<id>
-  var VIEW_NAMES = ["home", "filter", "results", "compare", "favorites", "profile"];
+  var VIEW_NAMES = ["home", "filter", "results", "compare", "favorites", "profile", "guide"];
   function parseViewHash(hash) {
     var m = String(hash || "").match(/^#view\/([a-z]+)(?:\/(.+))?$/);
     if (!m) return { view: "home", id: null };
@@ -878,6 +939,9 @@
     DEADLINE_TYPES: DEADLINE_TYPES, DEADLINE_STALE_DAYS: DEADLINE_STALE_DAYS,
     normalizeDeadlines: normalizeDeadlines, deadlineStatus: deadlineStatus,
     nearestDeadline: nearestDeadline,
+    attachDeadlines: attachDeadlines, attachFinancials: attachFinancials,
+    normalizeFinancials: normalizeFinancials,
+    financialRelativePosition: financialRelativePosition,
     toExportCompany: toExportCompany, buildExportPayload: buildExportPayload,
     parseViewHash: parseViewHash, toggleFavoriteId: toggleFavoriteId,
     COMPARE_LIMIT: COMPARE_LIMIT, normalizeCompareIds: normalizeCompareIds,

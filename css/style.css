@@ -219,3 +219,7 @@ img, table { max-width: 100%; }
 .results-more .summary { margin: 0; }
 .results-more-btn { width: auto; min-width: min(320px, 100%); padding: 12px 24px; font-weight: 700; color: var(--accent-dark); border-color: var(--accent); }
 .pdl-note { margin: 12px 0 4px; }
+.guide-panel { position: static; margin: 14px 0; }
+.guide-panel h3 { margin-top: 0; }
+.guide-panel h4 { margin: 14px 0 4px; }
+.guide-panel p { margin: 6px 0; }

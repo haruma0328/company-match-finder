@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>条件・資格マッチ企業検索｜広域カバー企業情報ツール v0.66.0</title>
+<title>条件・資格マッチ企業検索｜広域カバー企業情報ツール v0.67.0</title>
 <meta name="description" content="平均年収450万円以上の企業2100社を収録し、希望条件と保有資格・スキルから知らない企業を発掘できる検索ツール。平均年収は全社員平均で、出典・確認日・未確認項目を明示します。合否・適性は断定しません。">
 <meta name="theme-color" content="#0e7c86">
 <link rel="canonical" href="https://haruma0328.github.io/company-match-finder/">
@@ -23,7 +23,7 @@
   <div class="header-top">
     <div class="header-title">
       <h1>条件・資格マッチ企業検索</h1>
-      <p class="subtitle">浅い情報を広く持ち、希望条件と保有資格・スキルから「行けそうな企業」を発掘するツール（v0.66.0）</p>
+      <p class="subtitle">浅い情報を広く持ち、希望条件と保有資格・スキルから「行けそうな企業」を発掘するツール（v0.67.0）</p>
     </div>
     <a class="profile-button" href="#view/profile" data-nav="profile">
       <span class="profile-avatar" id="activeProfileInitial" aria-hidden="true">標</span>
@@ -40,6 +40,7 @@
     <a href="#view/results" data-nav="results">結果一覧</a>
     <a href="#view/compare" data-nav="compare">比較 <span id="navCompareCount" class="nav-badge" hidden></span></a>
     <a href="#view/favorites" data-nav="favorites">お気に入り <span id="navFavCount" class="nav-badge" hidden></span></a>
+    <a href="#view/guide" data-nav="guide">業界知識</a>
   </nav>
   <p class="notice" id="dataNotice"></p>
   <div id="saveWarning" class="save-warning" role="alert" hidden>
@@ -340,7 +341,7 @@
   <div class="export-bar" role="group" aria-label="お気に入りの書き出し">
     <div>
       <strong>お気に入りを個人用ツールへ送る</strong>
-      <span class="export-status">現在のプロフィールのお気に入りだけを連携JSONで書き出します。</span>
+      <span class="export-status">現在のプロフィールのお気に入りだけを連携JSONで書き出します。深い情報（締切の公式裏取り・離職率・分析文章など）は全社には入れておらず、お気に入りを個人用ツールへ送って深掘りを依頼した企業だけに、出典・確認日付きで後から反映されます（お気に入り登録の瞬間に自動で深掘りされるわけではありません）。</span>
     </div>
     <div class="export-actions">
       <button type="button" id="exportFavoritesBtn" class="export-main-btn">お気に入りを書き出し</button>
@@ -348,6 +349,13 @@
   </div>
   <div id="favoriteCards" class="cards"></div>
   <p id="favoritesEmpty" class="empty" hidden>まだお気に入りがありません。結果一覧や企業詳細の「お気に入り」ボタンから追加できます。</p>
+</main>
+
+<!-- 業界基礎知識 -->
+<main class="page page-narrow" id="view-guide" data-view="guide" hidden>
+  <h2 class="page-title">業界基礎知識</h2>
+  <p class="summary">職種軸10種について、仕事の中身・収益構造・入社前に確認すべきことを整理しています。将来性は断定せず、見通しの材料として需要要因とリスク要因の両面を書いています。特定企業の優劣や合否を断定するものではありません。</p>
+  <div id="guideBody"></div>
 </main>
 
 <!-- プロフィール -->
@@ -402,6 +410,9 @@
 
 <script src="js/data.js"></script>
 <script src="js/metrics.js"></script>
+<script src="js/deadlines.js"></script>
+<script src="js/financials.js"></script>
+<script src="js/industry-guide.js"></script>
 <script src="js/logic.js"></script>
 <script src="js/app.js"></script>
 </body>
