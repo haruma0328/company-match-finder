@@ -8,7 +8,7 @@ const path = require('path');
 const root = path.join(__dirname, '..');
 const input = process.argv[2]
   ? path.resolve(process.argv[2])
-  : path.join(root, 'tools', 'deadline-research-2026-12-28.json');
+  : path.join(root, 'tools', 'deadline-research-2026-12-30.json');
 const research = JSON.parse(fs.readFileSync(input, 'utf8'));
 const checkedAt = research.researchedAt || null;
 

@@ -1,0 +1,573 @@
+{
+ "researchedAt": "2026-12-30",
+ "cautions": [
+  "2026-12-27時点で各社の公式採用ページは28卒（2028年入社）向けが現行で、29卒（2029年入社）向けの本選考・インターン・説明会締切を公式に公表している社は確認できなかった（0件）。",
+  "第三者締切カレンダー等に29卒向けとされる日付があっても、公式採用ページで裏取りできないものは記録していない。",
+  "学年不問・全学年対象のイベント（例: 東京センチュリー ビギナー編）は、29卒向けと明示されておらず締切日時も公表されていないため deadlines に入れていない。",
+  "締切詳細がマイページ内のみで案内される社が多く、ログイン必須ページは確認していない。29卒向けマイページが開設された時点で再調査が必要。",
+  "KDDI・NTTドコモは法人部門単独の新卒採用ページではなく全社新卒採用ページを確認した。",
+  "2026-12-28に優先対象275社拡大の第1弾として24社を追加確認した。29卒向け締切日を公式公表していたのは富士通の29-30卒向けイベント申込1件のみで、本選考締切の公表は確認できなかった。",
+  "三井住友FGは29卒インターン公開済みだが申込締切日は公式ページで未確認のため deadlines には入れていない。",
+  "ホールディングス会社はグループ各社採用が中心の場合があり、その旨をstatus/noteに明記した。",
+  "第2弾（2026-12-30）: 新規24社は29卒締切公表0件、未公表2社・未確認22社。"
+ ],
+ "companies": [
+  {
+   "deadlines": [],
+   "id": "nri",
+   "name": "NRI（野村総合研究所）",
+   "note": "公式新卒向け総合案内サイトを確認。最新情報は「2026.12.1 2028年卒採用サイト内で募集要項を公開しました」で、29卒向けの本選考・インターン・説明会締切の公表は確認できなかった。",
+   "recruitPageUrl": "https://working.nri.co.jp/recruit/",
+   "status": "29卒未公表（28卒情報のみ）",
+   "confirmedAt": "2026-12-27"
+  },
+  {
+   "deadlines": [],
+   "id": "nttdata",
+   "name": "NTTデータ",
+   "note": "公式NTT DATA新卒採用サイト（nttdata-recruit.com）を確認。現行は28卒向けで、29卒向け締切の公表は確認できなかった。recruitPageUrlは取得確認できた公式採用サイト内ページ。",
+   "recruitPageUrl": "https://nttdata-recruit.com/introduction/achieve.html",
+   "status": "29卒未公表（28卒情報のみ）",
+   "confirmedAt": "2026-12-27"
+  },
+  {
+   "deadlines": [],
+   "id": "kddi",
+   "name": "KDDI（法人部門）",
+   "note": "公式新卒採用サイトの採用情報は「※2028年度新卒採用向けの内容となります」、応募資格は2028年3月までに卒業・修了見込み。29卒向け締切の公表は確認できなかった。法人部門単独の採用ページではなく全社新卒採用。",
+   "recruitPageUrl": "https://career.kddi.com/freshers/information/",
+   "status": "29卒未公表（28卒情報のみ）",
+   "confirmedAt": "2026-12-27"
+  },
+  {
+   "deadlines": [],
+   "id": "orix",
+   "name": "オリックス",
+   "note": "公式募集要項・選考フローを確認。「2028年4月入社のスタッフ職採用は実施いたしません」との記載があり現行は2028年入社向け。29卒向け締切の公表は確認できなかった。スケジュールは画像掲載で、テキスト取得では日付を確認できていない（いずれも29卒向けではない）。",
+   "recruitPageUrl": "https://www.orix.co.jp/recruit/recruiting/requirement/",
+   "status": "29卒未公表（28卒情報のみ）",
+   "confirmedAt": "2026-12-27"
+  },
+  {
+   "deadlines": [],
+   "id": "nssol",
+   "name": "日鉄ソリューションズ",
+   "note": "公式新卒・キャリア採用サイトTOPを確認（最新情報は2026.12.21付）。現行は28年卒向けで、29卒向け締切の公表は確認できなかった。",
+   "recruitPageUrl": "https://www.nssol.nipponsteel.com/saiyo/",
+   "status": "29卒未公表（28卒情報のみ）",
+   "confirmedAt": "2026-12-27"
+  },
+  {
+   "deadlines": [],
+   "id": "nomura",
+   "name": "野村證券",
+   "note": "公式新卒採用募集要項を確認。応募資格は2027年9月末までに卒業・修了見込みで、「2028年度新卒採用のエントリー受付は2027年3月1日より開始いたします」と案内。29卒（2029年度）向け締切の公表は確認できなかった。",
+   "recruitPageUrl": "https://www.nomura-recruit.jp/newgraduate/requirements/",
+   "status": "29卒未公表（28卒情報のみ）",
+   "confirmedAt": "2026-12-27"
+  },
+  {
+   "deadlines": [],
+   "id": "dbj",
+   "name": "DBJ（日本政策投資銀行）",
+   "note": "公式新卒採用情報TOPを確認。最新情報は「2026.3 2028年度新卒採用向けマイページがオープンしました」。29卒向け締切の公表は確認できなかった。",
+   "recruitPageUrl": "https://www.dbj.jp/recruit/new/#recruit",
+   "status": "29卒未公表（28卒情報のみ）",
+   "confirmedAt": "2026-12-27"
+  },
+  {
+   "deadlines": [],
+   "id": "sojitz",
+   "name": "双日",
+   "note": "公式募集要項を確認。「2028年度新卒採用 総合職 インテンシブプログラム選考・通年選考」で、募集対象は2028年12月末までに学位取得見込み等。29卒向け締切の公表は確認できなかった。",
+   "recruitPageUrl": "https://www.sojitz.com/jp/recruit/career/",
+   "status": "29卒未公表（28卒情報のみ）",
+   "confirmedAt": "2026-12-27"
+  },
+  {
+   "deadlines": [],
+   "id": "tokyocentury",
+   "name": "東京センチュリー",
+   "note": "公式インターンシップ情報を確認。ベーシック編・チャレンジ編の応募対象者は2028年3月までに卒業見込み等で、開催日時はマイページ案内。ビギナー編は全学年対象だが開催は2026年6〜7月頃で締切日時の公表なし。29卒向け締切は確認できなかった。",
+   "recruitPageUrl": "https://www.tokyocentury.co.jp/recruit/information/internship/",
+   "status": "29卒未公表（28卒情報のみ）",
+   "confirmedAt": "2026-12-27"
+  },
+  {
+   "deadlines": [],
+   "id": "mri",
+   "name": "MRI（三菱総合研究所）",
+   "note": "公式インターンシップページを確認。「2028卒 マイページ登録」と案内され、掲載プログラム実施期間は2026年11月30日〜12月11日。29卒向け締切の公表は確認できなかった。",
+   "recruitPageUrl": "https://www.mri.co.jp/company/recruit/information/internship.html",
+   "status": "29卒未公表（28卒情報のみ）",
+   "confirmedAt": "2026-12-27"
+  },
+  {
+   "deadlines": [],
+   "id": "docomo",
+   "name": "NTTドコモ（法人部門）",
+   "note": "公式新卒採用スケジュールを確認。「2028年卒業予定者（28卒）向けの情報は順次公開予定です」と案内。29卒向け締切の公表は確認できなかった。法人部門単独ではなく全社新卒採用。",
+   "recruitPageUrl": "https://information.nttdocomo-fresh.jp/fresh/recruit/schedule/",
+   "status": "29卒未公表（28卒情報のみ）",
+   "confirmedAt": "2026-12-27"
+  },
+  {
+   "deadlines": [],
+   "id": "abeam",
+   "name": "アビームコンサルティング",
+   "note": "公式新卒採用ページを確認。「新卒採用 2028年卒 Summer Internship 内定直結型」で応募条件は2028年3月までに卒業予定等、エントリー受付終了。29卒向け締切の公表は確認できなかった。",
+   "recruitPageUrl": "https://www.abeam.com/jp/ja/recruit/newgrad/internship/summer/",
+   "status": "29卒未公表（28卒情報のみ）",
+   "confirmedAt": "2026-12-27"
+  },
+  {
+   "deadlines": [],
+   "id": "sansan",
+   "name": "Sansan",
+   "note": "公式新卒採用募集要項（28卒ソフトウェアエンジニア）を確認。募集対象は2028年3月末までに修了・卒業見込み。29卒向け締切の公表は確認できなかった。",
+   "recruitPageUrl": "https://jp.corp-sansan.com/recruit/newgrads/jobs/software-2028/",
+   "status": "29卒未公表（28卒情報のみ）",
+   "confirmedAt": "2026-12-27"
+  },
+  {
+   "status": "29卒未公表（現行は2027年実施選考のみ）",
+   "recruitPageUrl": "https://www.career-mc.com/newgraduate/recruit/process.html",
+   "deadlines": [],
+   "note": "公式新卒採用の選考プロセスページを確認。総合職は3月選考（受付2027年1月7日〜2月10日正午、ES締切2月4日正午等）と6月選考、バックオフィス職は2027年2月上旬〜3月上旬受付と、2027年実施（28卒相当）の日程のみで、29卒（2029年入社）向け本選考・インターン・説明会締切の記載は確認できなかった。",
+   "id": "mitsubishi-corp",
+   "name": "三菱商事",
+   "confirmedAt": "2026-12-28"
+  },
+  {
+   "status": "29卒未公表（28卒情報のみ）",
+   "recruitPageUrl": "https://career.mitsui.com/recruit/internship/",
+   "deadlines": [],
+   "note": "公式採用ポータルの「28卒 選考情報」ページを確認。第1クール応募締切2027年1月5日23:59、第2クール応募締切2027年3月23日23:59など28卒向け日程のみで、29卒向け締切の記載は確認できなかった。",
+   "id": "mitsui-co",
+   "name": "三井物産",
+   "confirmedAt": "2026-12-28"
+  },
+  {
+   "status": "29卒未公表（28卒情報のみ）",
+   "recruitPageUrl": "https://sumitomocorp-recruiting.com/recruit/new-graduate/",
+   "deadlines": [],
+   "note": "公式新卒採用ページ「2028年度入社 新卒採用について」を確認。WILL選考（3月選考、エントリー開始2027年1月26日）とOPEN選考（3月・6月選考）など28卒向け情報のみで、29卒向け締切の記載は確認できなかった。",
+   "id": "sumitomo-corp",
+   "name": "住友商事",
+   "confirmedAt": "2026-12-28"
+  },
+  {
+   "status": "29卒未公表（現行募集要項は27卒向け、28卒はプレエントリー案内）",
+   "recruitPageUrl": "https://www.marubeni-recruit.com/new-graduate/career-vision/nextgen-social-infrastructure",
+   "deadlines": [],
+   "note": "公式新卒採用サイトを確認。Career Vision採用の募集要項は2027年7月末までに卒業・修了見込み（27卒向け）が対象で、選考スケジュールはマイページで連絡とされている。エントリーページでは2027年度入社と2028年度入社の案内があり、29卒向け締切の記載は確認できなかった。",
+   "id": "marubeni",
+   "name": "丸紅",
+   "confirmedAt": "2026-12-28"
+  },
+  {
+   "status": "29卒未公表（募集要項は27卒向け）",
+   "recruitPageUrl": "https://www.daiwa-grp-recruit.jp/recruit/requirements.html",
+   "deadlines": [],
+   "note": "公式新卒採用の募集要項ページを確認。対象は2027年3月卒業・修了見込み（総合コース／コンタクトセンター）および2027年9月修了見込み（部門別コース）で、28卒要項・29卒向け締切の記載は確認できなかった。",
+   "id": "daiwa-securities-group",
+   "name": "大和証券グループ本社",
+   "confirmedAt": "2026-12-28"
+  },
+  {
+   "status": "29卒未公表（HDは経営管理機能のみ、グループ会社の新卒採用が中心）",
+   "recruitPageUrl": "https://www.tokiomarinehd.com/careers/",
+   "deadlines": [],
+   "note": "公式キャリアページを確認。ホールディングス自体の採用はガバナンス・経営管理機能が中心で、その他はグループ会社での採用と案内されている。東京海上日動の公式採用ページでも2027・2028 MY PAGEの案内までで、29卒向け締切の記載は確認できなかった。",
+   "id": "tokio-marine-hd",
+   "name": "東京海上ホールディングス",
+   "confirmedAt": "2026-12-28"
+  },
+  {
+   "status": "29卒未公表（28卒情報のみ）",
+   "recruitPageUrl": "https://www.baycurrent.co.jp/careers/newgraduate/newgraduate28/",
+   "deadlines": [],
+   "note": "公式新卒募集要項は2028年卒向けで、コンサルタント職・システムコンサルタント職・システムコンサルタント職（サイバーセキュリティ領域）・ビジネスサポート職のエントリーを受け付けていると掲載。採用トップでも2028年度新卒向け案内を確認し、29卒向け本選考・インターン・説明会締切は確認できなかった。",
+   "id": "baycurrent",
+   "name": "ベイカレント",
+   "confirmedAt": "2026-12-28"
+  },
+  {
+   "status": "29卒インターン公開済み（締切日は公式ページで未確認）",
+   "recruitPageUrl": "https://www.smbc-freshers.com/internship",
+   "deadlines": [],
+   "note": "三井住友銀行公式新卒採用サイトで2026-12-24に2029卒インターンシップ公開が告知され、公式インターンページに大企業営業・グループリテール・IT・デジタル・グローバルマーケッツ・ガバナンス・不動産ソリューション・クオンツ・データサイエンス・サイバーセキュリティ・リスクアナリスト等のプログラムと開催日程・募集予定人数が掲載されているが、申込締切日は確認できなかった。本選考募集要項は2028年9月末まで（一部コースは2028年3月末まで）に学位取得・取得見込みの28卒向けである。",
+   "id": "smfg",
+   "name": "三井住友フィナンシャルグループ",
+   "confirmedAt": "2026-12-28"
+  },
+  {
+   "status": "29卒未公表（28卒情報のみ）",
+   "recruitPageUrl": "https://www.saiyo.bk.mufg.jp/qa/",
+   "deadlines": [],
+   "note": "三菱UFJ銀行公式新卒採用FAQは2028年度入行（28卒）向け情報を掲載しており、29卒向け本選考・インターン・説明会締切は確認できなかった。対象卒年が29卒と確認できない説明会締切は採用していない。",
+   "id": "mufg",
+   "name": "三菱UFJフィナンシャル・グループ",
+   "confirmedAt": "2026-12-28"
+  },
+  {
+   "status": "29卒締切は未確認（公式ページの一部を確認できず）",
+   "recruitPageUrl": "https://www.mizuho-fg.co.jp/saiyou/group/recruit/index.html",
+   "deadlines": [],
+   "note": "公式4社合同新卒採用ページは2027年度の募集コース・募集要項、選考の流れ、イベント情報を案内しており、29卒向け本選考・インターン・説明会締切は確認できなかった。公式インターンシップサイトは取得制限（429）で開けず未確認の範囲が残る。",
+   "id": "mizuho-fg",
+   "name": "みずほフィナンシャルグループ",
+   "confirmedAt": "2026-12-28"
+  },
+  {
+   "status": "29卒本選考締切は未公表（インターンは2028年3月以降卒業見込対象・締切日未掲載）",
+   "recruitPageUrl": "https://www.obic.co.jp/recruit/internship/",
+   "deadlines": [],
+   "note": "公式インターンシップページの参加資格は2028年3月以降に四年制大学卒業・大学院修了見込の方で、夏期・秋期・冬期の開催予定が掲載されているが申込締切日は確認できなかった。29卒本選考締切も確認できなかった。",
+   "id": "obic",
+   "name": "オービック",
+   "confirmedAt": "2026-12-28"
+  },
+  {
+   "status": "29卒向けイベント締切公表あり（本選考締切は未確認）",
+   "recruitPageUrl": "https://fujitsu.recruiting.jp.fujitsu.com/recruit/entry/",
+   "deadlines": [
+    {
+     "type": "イベント申込",
+     "date": "2027-01-20",
+     "target": "29-30卒向け Step to Engineer",
+     "sourceUrl": "https://fujitsu.recruiting.jp.fujitsu.com/event/stoe/",
+     "confirmedAt": "2026-12-28"
+    }
+   ],
+   "note": "富士通グループ合同採用の2Daysイベント「Step to Engineer」（インターンシップではないと明記）は2027年2月15日〜16日と2027年3月11日〜12日開催で、申込期間はいずれも2026年12月21日〜2027年1月20日23:59。2029年卒プレエントリー導線はあるが本選考締切は確認できなかった。",
+   "id": "fujitsu",
+   "name": "富士通",
+   "confirmedAt": "2026-12-28"
+  },
+  {
+   "status": "29卒未公表（27卒情報のみ）",
+   "recruitPageUrl": "https://jpn.nec.com/recruit/newgraduate/matching/department/",
+   "deadlines": [],
+   "note": "公式新卒採用マッチングガイドは2025年12月時点で2027新卒採用の募集部門を掲載と明記。29卒向け本選考・インターン・説明会締切は確認できなかった。",
+   "id": "nec",
+   "name": "日本電気（NEC）",
+   "confirmedAt": "2026-12-28"
+  },
+  {
+   "status": "29卒未公表（27卒相当の入社時期情報のみ）",
+   "recruitPageUrl": "https://www.sbigroup.co.jp/company/recruit/fresh/guideline.html",
+   "deadlines": [],
+   "note": "公式募集要項の入社時期は2026年10月1日〜2027年9月1日に入社可能な方で、卒業時期等に応じて調整と記載。29卒向け締切は確認できなかった。",
+   "id": "sbi-holdings",
+   "name": "SBIホールディングス",
+   "confirmedAt": "2026-12-28"
+  },
+  {
+   "status": "29卒未公表（28卒情報のみ）",
+   "recruitPageUrl": "https://www.jpx-recruit.jp/recruit/requirements/",
+   "deadlines": [],
+   "note": "公式募集要項の応募資格は2028年3月までに卒業/修了見込みの方、または2025年3月以降に卒業/修了された方。29卒向け締切は確認できなかった。",
+   "id": "jpx",
+   "name": "日本取引所グループ",
+   "confirmedAt": "2026-12-28"
+  },
+  {
+   "status": "29卒未公表（28卒情報のみ）",
+   "recruitPageUrl": "https://hakusuku.jp/recruit/",
+   "deadlines": [],
+   "note": "事業会社・博報堂の公式新卒採用サイトで確認できたのは2028年度採用（2028年3月までに学位取得見込み等）に関する情報。29卒向け締切は公式ページで確認できなかった。",
+   "id": "hakuhodo-dy-holdings",
+   "name": "博報堂DYホールディングス",
+   "confirmedAt": "2026-12-28"
+  },
+  {
+   "status": "29卒未公表（28卒情報のみ）",
+   "recruitPageUrl": "https://www.career.dentsu.jp/recruit/2028/recruit/entry.html",
+   "deadlines": [],
+   "note": "事業会社・電通の公式新卒採用サイトは2028年卒向け情報と明記し、総合職冬・春選考等の日程を掲載。29卒向け締切は確認できなかった。28卒締切は流用しない。",
+   "id": "sec-4324",
+   "name": "電通グループ",
+   "confirmedAt": "2026-12-28"
+  },
+  {
+   "status": "29卒未公表（27卒情報のみ）",
+   "recruitPageUrl": "https://www.nagase.co.jp/recruit/recruit-info/guideline.html",
+   "deadlines": [],
+   "note": "公式募集要項の応募資格は2027年3月末までに4年制大学または大学院を卒業・修了予定の方等。29卒向け締切は確認できなかった。",
+   "id": "nagase",
+   "name": "長瀬産業",
+   "confirmedAt": "2026-12-28"
+  },
+  {
+   "deadlines": [],
+   "note": "公式採用サイトで新卒採用情報への導線を確認したが、29卒向け締切の公表は確認できなかった。確認できた範囲が限られるため、未公表とは断定せず未確認として扱う。",
+   "recruitPageUrl": "https://www.chori.co.jp/saiyo/recruit.html",
+   "status": "29卒締切は未確認（公式ページの一部のみ確認）",
+   "id": "chori",
+   "name": "蝶理",
+   "confirmedAt": "2026-12-28"
+  },
+  {
+   "deadlines": [],
+   "note": "公式新卒採用募集要項で総合・事務・研究所・エンジニアの各コースと応募条件を確認したが、29卒向け締切の公表は確認できなかった。エントリーはマイページ内と案内されている。",
+   "recruitPageUrl": "https://www.iwatani.co.jp/jpn/recruit/new-graduate/recruitment/index.html",
+   "status": "29卒未公表（現行募集要項のみ確認）",
+   "id": "iwatani",
+   "name": "岩谷産業",
+   "confirmedAt": "2026-12-28"
+  },
+  {
+   "deadlines": [],
+   "note": "公式新卒採用サイトのナビゲーションで2027卒・2028卒のマイページ案内を確認したが、29卒向け締切の公表は確認できなかった。",
+   "recruitPageUrl": "https://www.mhcrecruit.com/person/persons-05/",
+   "status": "29卒未公表（2027卒・2028卒マイページ案内のみ確認）",
+   "id": "mitsubishi-hc-capital",
+   "name": "三菱HCキャピタル",
+   "confirmedAt": "2026-12-28"
+  },
+  {
+   "deadlines": [],
+   "note": "公式情報では傘下損保2社の2027年4月入社新卒採用共同実施などが確認できたが、29卒向け本選考・インターン・説明会締切の公表は確認できなかった。公式PDFの再取得がレート制限でできなかったため、締切は未確認として扱い推測で補わない。",
+   "recruitPageUrl": null,
+   "status": "29卒締切は未確認（公式ページの一部を確認できず）",
+   "id": "ms-ad-hd",
+   "name": "MS&ADインシュアランスグループホールディングス",
+   "confirmedAt": "2026-12-28"
+  },
+  {
+   "deadlines": [],
+   "note": "公式新卒採用ページで職種別採用の募集要項等を確認したが、29卒（2029年入社）向け本選考・インターン・説明会の締切公表は確認できなかった。確認できた公式ページの範囲では29卒向け締切を確認できなかったため、未公表とは断定せず未確認として扱い、28卒締切は流用しない。",
+   "recruitPageUrl": "https://jinzai.otsuka-shokai.co.jp/shinsotsu/recruit/",
+   "status": "29卒締切は未確認（公式ページの一部のみ確認）",
+   "id": "otsuka-shokai",
+   "name": "大塚商会",
+   "confirmedAt": "2026-12-28"
+  },
+  {
+   "deadlines": [],
+   "note": "公式採用情報ページは国内損害保険・国内生命保険・介護・シニア等のグループ各社採用ホームページへの案内が中心で、募集内容はグループ各社ごとに異なると明記。ホールディングスとして29卒締切の公表は確認できなかった。",
+   "recruitPageUrl": "https://www.sompo-hd.com/recruit/",
+   "status": "29卒未公表（グループ各社採用ページへの案内のみ）",
+   "id": "sompo-hd",
+   "name": "SOMPOホールディングス",
+   "confirmedAt": "2026-12-28"
+  },
+  {
+   "confirmedAt": "2026-12-30",
+   "deadlines": [],
+   "id": "scsk",
+   "name": "SCSK",
+   "note": "公式新卒採用ページを開いて到達を確認したが、取得できた本文に対象卒業年や29卒締切の明示がなく、現行が28卒向けのみかも確定できなかったため未確認。第三者情報は採用していない。",
+   "recruitPageUrl": "https://www.scsk.jp/recruit/saiyo/index.html",
+   "status": "29卒締切は未確認（公式ページの一部のみ確認）"
+  },
+  {
+   "confirmedAt": "2026-12-30",
+   "deadlines": [],
+   "id": "tisi",
+   "name": "TISI",
+   "note": "公式新卒採用TOPを開いて到達を確認したが、取得できた本文に対象卒業年・締切の明示がなく、現行が28卒向けのみか確定できなかったため未確認。",
+   "recruitPageUrl": "https://www.tisi.jp/recruit/",
+   "status": "29卒締切は未確認（公式ページの一部のみ確認）"
+  },
+  {
+   "confirmedAt": "2026-12-30",
+   "deadlines": [],
+   "id": "biprogy",
+   "name": "BIPROGY",
+   "note": "公式募集要項ページで2027年4月入社（27卒・募集終了）と2028年4月入社（28卒）向け情報のみを確認。29卒の本選考・インターン・イベント締切の明示はなかった。",
+   "recruitPageUrl": "https://www.biprogy.com/recruit/recruiting/#sec2",
+   "status": "29卒未公表（28卒情報のみ）"
+  },
+  {
+   "confirmedAt": "2026-12-30",
+   "deadlines": [],
+   "id": "nsd",
+   "name": "NSD",
+   "note": "公式新卒採用募集要項ページを確認したが、対象卒業年や締切日の明示がなかったため、28卒向けのみとは断定せず未確認とした。",
+   "recruitPageUrl": "https://recruit.nsd.co.jp/guide/index.html",
+   "status": "29卒締切は未確認（公式ページの一部のみ確認）"
+  },
+  {
+   "confirmedAt": "2026-12-30",
+   "deadlines": [],
+   "id": "sigmaxyz",
+   "name": "シグマクシス",
+   "note": "公式募集要項の応募資格は2028年3月以前に大学・大学院を卒業（予定）の方と明示されており28卒向け。29卒締切の明示はなかった。",
+   "recruitPageUrl": "https://www.sigmaxyz.com/recruit/recruitment/entry-process.html",
+   "status": "29卒未公表（28卒情報のみ）"
+  },
+  {
+   "confirmedAt": "2026-12-30",
+   "deadlines": [],
+   "id": "dream-incubator",
+   "name": "ドリームインキュベータ",
+   "note": "公式ページは2028卒向けDI冬選考の案内で、応募資格も2028年4月または10月就職予定者。29卒締切の明示はなかった。28卒締切は流用していない。 確認範囲が公式ページの一部のみのため、未公表とは断定せず未確認として扱う（監査修正2026-12-30）。",
+   "recruitPageUrl": "https://www.dreamincubator.co.jp/careers/entry/newgraduates/new2028/winter/",
+   "status": "29卒締切は未確認（公式ページの一部のみ確認）"
+  },
+  {
+   "confirmedAt": "2026-12-30",
+   "deadlines": [],
+   "id": "softbank-corp",
+   "name": "ソフトバンク",
+   "note": "公式新卒採用「募集職種・選考フロー」を確認。確認できた範囲では2027年度総合職各コースのエントリー受付終了の記載が中心で、28卒向けか29卒向けかを断定できる記載や29卒締切日は確認できなかったため未確認表記とした。",
+   "recruitPageUrl": "https://www.softbank.jp/recruit/graduate/recruit/flow/",
+   "status": "29卒締切は未確認（公式ページの一部のみ確認）"
+  },
+  {
+   "confirmedAt": "2026-12-30",
+   "deadlines": [],
+   "id": "cyberagent",
+   "name": "サイバーエージェント",
+   "note": "公式新卒採用ページを実際に開いて内容を確認できなかった（アクセス拒否等）ため、recruitPageUrlはnullとし、29卒締切は未確認とした。第三者情報では補わない。",
+   "recruitPageUrl": null,
+   "status": "29卒締切は未確認（公式ページの一部のみ確認）"
+  },
+  {
+   "confirmedAt": "2026-12-30",
+   "deadlines": [],
+   "id": "persol-holdings",
+   "name": "パーソルホールディングス",
+   "note": "公式パーソルホールディングス採用サイトを確認したが、確認できた範囲では対象卒年度や29卒締切日を明示する記載を確認できなかったため未確認表記とした。",
+   "recruitPageUrl": "https://www.persol-group.co.jp/recruit/holdings/",
+   "status": "29卒締切は未確認（公式ページの一部のみ確認）"
+  },
+  {
+   "confirmedAt": "2026-12-30",
+   "deadlines": [],
+   "id": "freee",
+   "name": "freee",
+   "note": "公式採用情報「募集要項（新卒）」を確認したが、テキスト取得で確認できたのは2027卒エンジニア職アドバンスコース（募集終了）の記載のみで、28卒・29卒向け締切は確認できなかったため未確認表記とした。",
+   "recruitPageUrl": "https://jobs.freee.co.jp/entry/newgrads/",
+   "status": "29卒締切は未確認（公式ページの一部のみ確認）"
+  },
+  {
+   "confirmedAt": "2026-12-30",
+   "deadlines": [],
+   "id": "moneyforward",
+   "name": "マネーフォワード",
+   "note": "公式新卒採用サイト「2028年新卒採用 ソフトウェアエンジニア職｜本選考」を確認。応募要件は2028年3月卒業見込み等で現行は28卒向けであり、29卒向け締切の公表は確認できなかった。28卒締切は流用しない。 確認範囲が公式ページの一部のみのため、未公表とは断定せず未確認として扱う（監査修正2026-12-30）。",
+   "recruitPageUrl": "https://recruit.moneyforward.com/students/event/bjmpwW-i",
+   "status": "29卒締切は未確認（公式ページの一部のみ確認）"
+  },
+  {
+   "confirmedAt": "2026-12-30",
+   "deadlines": [],
+   "id": "tkc",
+   "name": "TKC",
+   "note": "公式新卒採用サイトを確認したが、確認できた範囲では対象卒年度や29卒締切日を明示する記載を確認できなかったため未確認表記とした。",
+   "recruitPageUrl": "https://www.tkc.jp/recruit/",
+   "status": "29卒締切は未確認（公式ページの一部のみ確認）"
+  },
+  {
+   "confirmedAt": "2026-12-30",
+   "deadlines": [],
+   "id": "resona-holdings",
+   "name": "りそなホールディングス",
+   "note": "公式新卒採用ページで募集要項を確認したが、応募要件は2024年4月～2027年3月卒業・卒業見込、初任給は2027年4月予定と2027年度入社向けの内容だった。29卒締切の明示は確認できなかった。入社先はりそな銀行・埼玉りそな銀行と記載。",
+   "recruitPageUrl": "https://www.resona-saiyo.com/recruit/info/graduate/",
+   "status": "29卒締切は未確認（公式ページの一部のみ確認）"
+  },
+  {
+   "confirmedAt": "2026-12-30",
+   "deadlines": [],
+   "id": "daiichi-life-group",
+   "name": "第一ライフグループ",
+   "note": "公式採用サイトの「第一生命 入社案内2028」を確認し、現行案内が2028年入社（28卒）向けであることを確認した。29卒締切の明示は確認できなかった。 確認範囲が公式ページの一部のみのため、未公表とは断定せず未確認として扱う（監査修正2026-12-30）。",
+   "recruitPageUrl": null,
+   "status": "29卒締切は未確認（公式ページの一部のみ確認）"
+  },
+  {
+   "confirmedAt": "2026-12-30",
+   "deadlines": [],
+   "id": "td-holdings",
+   "name": "T&Dホールディングス",
+   "note": "持株会社公式サイトで新卒採用ページを確認できなかったため、採用ページURLは未確認とした。グループ各社（太陽生命・大同生命等）の採用と混同しないよう、第三者情報で補っていない。",
+   "recruitPageUrl": null,
+   "status": "29卒締切は未確認（公式ページの一部のみ確認）"
+  },
+  {
+   "confirmedAt": "2026-12-30",
+   "deadlines": [],
+   "id": "nomura-holdings",
+   "name": "野村ホールディングス",
+   "note": "公式新卒採用ページを実際に開いて29卒対象年度と締切を確認できなかったため、採用ページURLは未確認とした。第三者情報で補っていない。",
+   "recruitPageUrl": null,
+   "status": "29卒締切は未確認（公式ページの一部のみ確認）"
+  },
+  {
+   "confirmedAt": "2026-12-30",
+   "deadlines": [],
+   "id": "fuyo-lease",
+   "name": "芙蓉総合リース",
+   "note": "公式新卒採用サイトと募集要項・FAQページを確認したが、確認できた本文に対象卒業年度と29卒締切の明示がなかった。",
+   "recruitPageUrl": "https://www.fgl.co.jp/saiyou/newgraduate/",
+   "status": "29卒締切は未確認（公式ページの一部のみ確認）"
+  },
+  {
+   "confirmedAt": "2026-12-30",
+   "deadlines": [],
+   "id": "ma-capital-partners",
+   "name": "M&Aキャピタルパートナーズ",
+   "note": "公式新卒採用スペシャルページを確認したが、確認できた本文に対象卒業年度と29卒締切の明示がなかった。",
+   "recruitPageUrl": "https://www.ma-cp.com/recruit/newgraduates/",
+   "status": "29卒締切は未確認（公式ページの一部のみ確認）"
+  },
+  {
+   "confirmedAt": "2026-12-30",
+   "deadlines": [],
+   "id": "macnica",
+   "name": "マクニカ",
+   "note": "公式新卒採用インターンシップ（営業）ページを確認。応募条件は2028年3月卒業・修了予定者（28卒対象）で、応募締切2026年10月18日・開催2026年11〜12月は28卒向けのため流用しない。29卒向け締切の公表は確認できなかった。 確認範囲が公式ページの一部のみのため、未公表とは断定せず未確認として扱う（監査修正2026-12-30）。",
+   "recruitPageUrl": "https://www.macnica.co.jp/en/recruit/recruiting_shinsotsu/internship/sales.html",
+   "status": "29卒締切は未確認（公式ページの一部のみ確認）"
+  },
+  {
+   "confirmedAt": "2026-12-30",
+   "deadlines": [],
+   "id": "hanwa",
+   "name": "阪和興業",
+   "note": "公式新卒募集要項を確認。応募資格は2026年4月〜2027年3月卒業・修了予定者（27卒向け要項）で、エントリー期間等はマイページ案内とされている。28卒向け・29卒向けの締切はこのページでは確認できなかった。",
+   "recruitPageUrl": "https://recruit.hanwa.co.jp/professional/recruit/jd.html",
+   "status": "29卒締切は未確認（公式ページの一部のみ確認）"
+  },
+  {
+   "confirmedAt": "2026-12-30",
+   "deadlines": [],
+   "id": "okaya",
+   "name": "岡谷鋼機",
+   "note": "公式新卒採用情報（募集要項）を確認。応募資格は2024年3月〜2027年3月卒業・修了（予定）かつ就業経験なし（27卒向け要項）。28卒向け・29卒向けの締切はこのページでは確認できなかった。",
+   "recruitPageUrl": "https://www.recruit.okaya.co.jp/graduate/information/",
+   "status": "29卒締切は未確認（公式ページの一部のみ確認）"
+  },
+  {
+   "confirmedAt": "2026-12-30",
+   "deadlines": [],
+   "id": "shimadzu",
+   "name": "島津製作所",
+   "note": "公式技術系インターンシップ募集テーマ一覧（全30テーマ、2026年8月31日〜9月18日の日程）を確認したが、このページでは対象卒業年次の明記を確認できなかった。29卒向け締切の公表は確認できていない。",
+   "recruitPageUrl": "https://www.shimadzu.co.jp/aboutus/internship/tech/theme.html",
+   "status": "29卒締切は未確認（公式ページの一部のみ確認）"
+  },
+  {
+   "confirmedAt": "2026-12-30",
+   "deadlines": [],
+   "id": "shin-etsu-chemical",
+   "name": "信越化学工業",
+   "note": "公式新卒採用情報トップを確認したが、トップ本文では対象卒業年次の明記を確認できなかった。募集要項ページで卒年を裏取るには至らず、29卒向け締切の公表は確認できていない。第三者情報では判定しない。",
+   "recruitPageUrl": "https://www.shinetsu.co.jp/jp/recruit/",
+   "status": "29卒締切は未確認（公式ページの一部のみ確認）"
+  },
+  {
+   "confirmedAt": "2026-12-30",
+   "deadlines": [],
+   "id": "shionogi",
+   "name": "塩野義製薬",
+   "note": "公式採用サイト（SHIONOGI RECRUITMENT SITE）を確認したが、本文では対象卒業年次・締切の明記を確認できなかった。29卒向け締切の公表は確認できていない。",
+   "recruitPageUrl": "https://www.shionogi.com/jp/ja/recruit.html",
+   "status": "29卒締切は未確認（公式ページの一部のみ確認）"
+  }
+ ]
+}

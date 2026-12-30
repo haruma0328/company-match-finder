@@ -412,8 +412,8 @@ ok("v0.6.2: 監査指摘修正（NTTデータ原文照合・注記中新値の�
     { exportedAt: "2026-12-21", checkedAt: meta.confirmedAt });
   for (const e of payload.companies) assert.strictEqual(e.sourceUrls.length, e.id === "docomo" ? 1 : 2, e.id);
   assert.strictEqual(meta.changelog[0].version, meta.dataVersion, "バージョン整合");
-  assert.strictEqual(meta.changelog[57].version, "0.16.1");
-  assert.strictEqual(meta.changelog[58].version, "0.16.0");
+  assert.strictEqual(meta.changelog[58].version, "0.16.1");
+  assert.strictEqual(meta.changelog[59].version, "0.16.0");
 });
 
 ok("第5バッチ: 20社追加で120社・450〜700万円帯10社・出典はEDINET原文PDF・未評価・新規軸メーカー", () => {
@@ -540,7 +540,7 @@ ok("v0.8.1: 監査指摘修正（ENEOS商号変更・味の素本社移転の出
     { exportedAt: "2026-12-21", checkedAt: meta.confirmedAt });
   for (const e of payload.companies) assert.strictEqual(e.sourceUrls.length, e.id === "docomo" ? 1 : 2, e.id);
   assert.ok(meta.dataVersion && meta.changelog[0].version === meta.dataVersion, "バージョン整合");
-  assert.strictEqual(meta.changelog[57].version, "0.16.1");
+  assert.strictEqual(meta.changelog[58].version, "0.16.1");
 });
 
 ok("第7バッチ: 20社追加で160社・450〜700万円帯10社・出典はEDINET原文PDF・未評価", () => {
@@ -666,7 +666,7 @@ ok("第8バッチ: 20社追加で180社・450〜700万円帯10社・全国バラ
     assert.ok(e.sourceUrls[0].startsWith("https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/"), e.id);
   }
   assert.ok(meta.dataVersion && meta.changelog[0].version === meta.dataVersion, "バージョン整合");
-  assert.strictEqual(meta.changelog[57].version, "0.16.1");
+  assert.strictEqual(meta.changelog[58].version, "0.16.1");
 });
 
 
@@ -740,7 +740,7 @@ ok("第9バッチ: 20社追加で200社・450〜700万円帯10社・全国バラ
     assert.ok(e.sourceUrls[0].startsWith("https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/"), e.id);
   }
   assert.ok(meta.dataVersion && meta.changelog[0].version === meta.dataVersion, "バージョン整合");
-  assert.strictEqual(meta.changelog[57].version, "0.16.1");
+  assert.strictEqual(meta.changelog[58].version, "0.16.1");
 });
 
 
@@ -810,7 +810,7 @@ ok("第10バッチ: 20社追加で220社・450〜700万円帯10社・全国バ�
     assert.ok(e.sourceUrls[0].startsWith("https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/"), e.id);
   }
   assert.ok(meta.dataVersion && meta.changelog[0].version === meta.dataVersion, "バージョン整合");
-  assert.strictEqual(meta.changelog[57].version, "0.16.1");
+  assert.strictEqual(meta.changelog[58].version, "0.16.1");
 });
 
 ok("v0.12.1: 監査指摘修正（JR東海の二本社制注記に公式出典URL追加）", () => {
@@ -834,7 +834,7 @@ ok("v0.12.1: 監査指摘修正（JR東海の二本社制注記に公式出典UR
   assert.strictEqual(L.filterCompanies(companies, { salaryMin: L.INITIAL_SALARY_MIN, includeUnknown: true }).length, 1047);
   assert.strictEqual(L.filterCompanies(companies, { salaryMin: 450, includeUnknown: true }).length, 2200);
   assert.ok(meta.dataVersion && meta.changelog[0].version === meta.dataVersion, "バージョン整合");
-  assert.strictEqual(meta.changelog[57].version, "0.16.1");
+  assert.strictEqual(meta.changelog[58].version, "0.16.1");
 });
 
 
@@ -911,7 +911,7 @@ ok("第11バッチ: 20社追加で240社・450〜700万円帯10社・全国バ�
     assert.ok(e.sourceUrls[0].startsWith("https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/"), e.id);
   }
   assert.ok(meta.dataVersion && meta.changelog[0].version === meta.dataVersion, "バージョン整合");
-  assert.strictEqual(meta.changelog[57].version, "0.16.1");
+  assert.strictEqual(meta.changelog[58].version, "0.16.1");
 });
 
 ok("第12バッチ: 20社追加で260社・450〜700万円帯10社・全国バランス・薄い軸補強・出典は有報原文・未評価", () => {
@@ -1003,7 +1003,7 @@ ok("第12バッチ: 20社追加で260社・450〜700万円帯10社・全国バ�
     assert.ok(/\.pdf$/.test(e.sourceUrls[0]), e.id + " 出典1件目は有報PDF");
   }
   assert.ok(meta.dataVersion && meta.changelog[0].version === meta.dataVersion, "バージョン整合");
-  assert.strictEqual(meta.changelog[57].version, "0.16.1");
+  assert.strictEqual(meta.changelog[58].version, "0.16.1");
 });
 
 ok("v0.13.0: 375px横はみ出し修正（出典URL等の長い文字列を折るCSS）", () => {
@@ -1022,8 +1022,8 @@ ok("v0.14.1: 監査指摘修正（井村屋グループ出典URL・東邦瓦斯�
     "https://www.imuraya-group.com/common_files/media/2026/06/89houkokusyo.pdf");
   assert.strictEqual(byId("toho-gas").officialUrl, "https://www.tohogas.co.jp/");
   // changelogの旧記述が実態に合わせて修正されている
-  assert.ok(!meta.changelog[61].change.includes("httpsで開通せずhttpへ戻る"));
-  assert.ok(meta.changelog[60].change.includes("https化"));
+  assert.ok(!meta.changelog[62].change.includes("httpsで開通せずhttpへ戻る"));
+  assert.ok(meta.changelog[61].change.includes("https化"));
   // 帯域分布・初期表示は不変
   assert.strictEqual(companies.length, 2200);
   assert.strictEqual(companies.filter((c) => c.salary >= 450 && c.salary < 700).length, 1153);
@@ -1039,7 +1039,7 @@ ok("v0.14.1: 監査指摘修正（井村屋グループ出典URL・東邦瓦斯�
     "https://www.imuraya-group.com/common_files/media/2026/06/89houkokusyo.pdf");
   assert.strictEqual(payload.companies[1].officialUrl, "https://www.tohogas.co.jp/");
   assert.ok(meta.dataVersion && meta.changelog[0].version === meta.dataVersion, "バージョン整合");
-  assert.strictEqual(meta.changelog[57].version, "0.16.1");
+  assert.strictEqual(meta.changelog[58].version, "0.16.1");
 });
 
 ok("第13バッチ: 20社追加（当時280社）・450〜700万円帯10社・全国バランス・薄い軸補強・出典は有報原文・未評価", () => {
@@ -1123,7 +1123,7 @@ ok("第13バッチ: 20社追加（当時280社）・450〜700万円帯10社・�
   assert.strictEqual(payload.companies.length, 20);
   assert.ok(payload.companies.every((c) => c.salaryNote && c.sourceUrls.length >= 1));
   assert.ok(meta.dataVersion && meta.changelog[0].version === meta.dataVersion, "バージョン整合");
-  assert.strictEqual(meta.changelog[57].version, "0.16.1");
+  assert.strictEqual(meta.changelog[58].version, "0.16.1");
 });
 
 
@@ -1202,9 +1202,9 @@ ok("第14バッチ: 20社追加で目標300社到達・450〜700万円帯10社�
   assert.strictEqual(payload.companies.length, 20);
   assert.ok(payload.companies.every((c) => c.salaryNote && c.sourceUrls.length >= 1 && c.checkedAt === "2026-12-22"));
   assert.strictEqual(meta.changelog[0].version, meta.dataVersion, "バージョン整合");
-  assert.strictEqual(meta.changelog[57].version, "0.16.1");
-  assert.strictEqual(meta.changelog[58].version, "0.16.0");
-  assert.ok(meta.changelog[58].change.includes("目標300社に到達"));
+  assert.strictEqual(meta.changelog[58].version, "0.16.1");
+  assert.strictEqual(meta.changelog[59].version, "0.16.0");
+  assert.ok(meta.changelog[59].change.includes("目標300社に到達"));
 });
 
 ok("v0.16.1: 監査指摘修正（表記誤り・上場区分補完・出典URL差し替え・注記補完、数値不変）", () => {
@@ -1220,7 +1220,7 @@ ok("v0.16.1: 監査指摘修正（表記誤り・上場区分補完・出典URL�
   assert.ok(byId("frontier-management").salaryNote.includes("重要な不確実性は認められないと会社は判断"));
   assert.ok(byId("fujikyu").salaryNote.includes("全社（共通）90名は提出会社ベース（連結は91名）"));
   assert.ok(meta.dataVersion && meta.changelog[0].version === meta.dataVersion, "バージョン整合");
-  assert.strictEqual(meta.changelog[57].version, "0.16.1");
+  assert.strictEqual(meta.changelog[58].version, "0.16.1");
 });
 
 ok("v0.17.0: 大衆向け化（画面ルーティング・お気に入り・初期表示と書き出し不変）", () => {
@@ -1251,9 +1251,9 @@ ok("v0.17.0: 大衆向け化（画面ルーティング・お気に入り・初�
   assert.strictEqual(payload.source, "company-match-finder");
   assert.ok(!("profile" in payload) && !("favorites" in payload));
   assert.ok(meta.dataVersion && meta.changelog[0].version === meta.dataVersion, "バージョン整合");
-  assert.strictEqual(meta.changelog[53].version, "0.18.1");
-  assert.ok(meta.changelog[53].change.includes("軸を全て外す"));
-  assert.ok(meta.changelog[54].change.includes("軸連動の業種チップ"));
+  assert.strictEqual(meta.changelog[54].version, "0.18.1");
+  assert.ok(meta.changelog[54].change.includes("軸を全て外す"));
+  assert.ok(meta.changelog[55].change.includes("軸連動の業種チップ"));
 });
 
 ok("v0.17.1: 標準プロフィール中立化（資格初期値・文言・プリセット隔離、数値不変）", () => {
@@ -1304,7 +1304,7 @@ ok("v0.17.1: 標準プロフィール中立化（資格初期値・文言・プ�
   assert.strictEqual(payload.source, "company-match-finder");
   assert.ok(payload.companies.every((c) => c.salaryNote !== undefined && Array.isArray(c.sourceUrls)));
   assert.ok(meta.dataVersion && meta.changelog[0].version === meta.dataVersion, "バージョン整合");
-  assert.strictEqual(meta.changelog[53].version, "0.18.1");
+  assert.strictEqual(meta.changelog[54].version, "0.18.1");
 });
 
 ok("v0.18.0: 軸連動の業種チップ（軸内業種・件数・AND/OR・軸変更時の自動解除・旧保存互換）", () => {
@@ -1824,8 +1824,8 @@ ok("v0.22.0: 公開準備パック（低推奨修正・鮮度バッジ・利用�
   assert.strictEqual(
     L.filterCompanies(companies, { ...L.defaultConditionPrefs(), ...L.HARUMA_PRESET }).length, 277);
   assert.strictEqual(L.qualificationPickup(companies, "tocfl").length, 7);
-  assert.strictEqual(meta.dataVersion, "0.71.0");
-  assert.strictEqual(meta.changelog[13].version, "0.54.0");
+  assert.strictEqual(meta.dataVersion, "0.72.0");
+  assert.strictEqual(meta.changelog[14].version, "0.54.0");
 });
 
 
@@ -1891,9 +1891,9 @@ ok("第15バッチ: 20社追加（当時320社）・450〜700万円帯10社・�
   // はるまプロフィール（第16バッチ追加後の現在値）
   assert.strictEqual(
     L.filterCompanies(companies, { ...L.defaultConditionPrefs(), ...L.HARUMA_PRESET }).length, 277);
-  assert.strictEqual(meta.dataVersion, "0.71.0");
-  assert.strictEqual(meta.changelog[13].version, "0.54.0");
-  assert.ok(meta.changelog[46].change.includes("第15バッチ"));
+  assert.strictEqual(meta.dataVersion, "0.72.0");
+  assert.strictEqual(meta.changelog[14].version, "0.54.0");
+  assert.ok(meta.changelog[47].change.includes("第15バッチ"));
 });
 
 ok("第16バッチ: 20社追加（当時340社）・450〜700万円帯10社・全国バランス・薄い軸補強・出典はEDINET原文・未評価", () => {
@@ -1957,9 +1957,9 @@ ok("第16バッチ: 20社追加（当時340社）・450〜700万円帯10社・�
   // はるまプロフィールはコンサル・法人営業・ITコンサル軸の700万円超4社の追加で86社
   assert.strictEqual(
     L.filterCompanies(companies, { ...L.defaultConditionPrefs(), ...L.HARUMA_PRESET }).length, 277);
-  assert.strictEqual(meta.dataVersion, "0.71.0");
-  assert.strictEqual(meta.changelog[13].version, "0.54.0");
-  assert.ok(meta.changelog[45].change.includes("第16バッチ"));
+  assert.strictEqual(meta.dataVersion, "0.72.0");
+  assert.strictEqual(meta.changelog[14].version, "0.54.0");
+  assert.ok(meta.changelog[46].change.includes("第16バッチ"));
 });
 
 ok("第17バッチ: 20社追加（当時360社）・450〜700万円帯10社・全国バランス・薄い軸補強・出典はEDINET原文・未評価", () => {
@@ -2016,9 +2016,9 @@ ok("第17バッチ: 20社追加（当時360社）・450〜700万円帯10社・�
   // はるまプロフィールは金融・ITコンサル・コンサル軸の700万円超4社の追加で90社
   assert.strictEqual(
     L.filterCompanies(companies, { ...L.defaultConditionPrefs(), ...L.HARUMA_PRESET }).length, 277);
-  assert.strictEqual(meta.dataVersion, "0.71.0");
-  assert.strictEqual(meta.changelog[13].version, "0.54.0");
-  assert.ok(meta.changelog[37].change.includes("第24バッチ"));
+  assert.strictEqual(meta.dataVersion, "0.72.0");
+  assert.strictEqual(meta.changelog[14].version, "0.54.0");
+  assert.ok(meta.changelog[38].change.includes("第24バッチ"));
 });
 
 ok("第18バッチ: 20社追加で380社・450〜700万円帯10社・47都道府県・薄い軸補強・出典はEDINET原文・未評価", () => {
@@ -2077,9 +2077,9 @@ ok("第18バッチ: 20社追加で380社・450〜700万円帯10社・47都道府
   // はるまプロフィールは第21バッチで98社
   assert.strictEqual(
     L.filterCompanies(companies, { ...L.defaultConditionPrefs(), ...L.HARUMA_PRESET }).length, 277);
-  assert.strictEqual(meta.dataVersion, "0.71.0");
-  assert.strictEqual(meta.changelog[13].version, "0.54.0");
-  assert.ok(meta.changelog[37].change.includes("第24バッチ"));
+  assert.strictEqual(meta.dataVersion, "0.72.0");
+  assert.strictEqual(meta.changelog[14].version, "0.54.0");
+  assert.ok(meta.changelog[38].change.includes("第24バッチ"));
 });
 
 ok("第19バッチ: 20社追加で400社・450〜700万円帯10社・東京比率低下・薄い軸補強・出典はEDINET原文・未評価", () => {
@@ -2139,9 +2139,9 @@ ok("第19バッチ: 20社追加で400社・450〜700万円帯10社・東京比�
   // はるまプロフィールは第21バッチで98社
   assert.strictEqual(
     L.filterCompanies(companies, { ...L.defaultConditionPrefs(), ...L.HARUMA_PRESET }).length, 277);
-  assert.strictEqual(meta.dataVersion, "0.71.0");
-  assert.strictEqual(meta.changelog[13].version, "0.54.0");
-  assert.ok(meta.changelog[37].change.includes("第24バッチ"));
+  assert.strictEqual(meta.dataVersion, "0.72.0");
+  assert.strictEqual(meta.changelog[14].version, "0.54.0");
+  assert.ok(meta.changelog[38].change.includes("第24バッチ"));
 });
 
 
@@ -2196,9 +2196,9 @@ ok("第20バッチ: 20社追加で420社・450〜700万円帯10社・東京比�
   // はるまプロフィールはITコンサル・コンサル軸の700万円超2社の追加で98社
   assert.strictEqual(
     L.filterCompanies(companies, { ...L.defaultConditionPrefs(), ...L.HARUMA_PRESET }).length, 277);
-  assert.strictEqual(meta.dataVersion, "0.71.0");
-  assert.strictEqual(meta.changelog[13].version, "0.54.0");
-  assert.ok(meta.changelog[37].change.includes("第24バッチ"));
+  assert.strictEqual(meta.dataVersion, "0.72.0");
+  assert.strictEqual(meta.changelog[14].version, "0.54.0");
+  assert.ok(meta.changelog[38].change.includes("第24バッチ"));
 });
 
 
@@ -2252,9 +2252,9 @@ ok("第21バッチ: 20社追加で440社・450〜700万円帯10社・東京比�
   // はるまプロフィールはコンサル・ITコンサル軸の700万円超2社の追加で98社
   assert.strictEqual(
     L.filterCompanies(companies, { ...L.defaultConditionPrefs(), ...L.HARUMA_PRESET }).length, 277);
-  assert.strictEqual(meta.dataVersion, "0.71.0");
-  assert.strictEqual(meta.changelog[13].version, "0.54.0");
-  assert.ok(meta.changelog[37].change.includes("第24バッチ"));
+  assert.strictEqual(meta.dataVersion, "0.72.0");
+  assert.strictEqual(meta.changelog[14].version, "0.54.0");
+  assert.ok(meta.changelog[38].change.includes("第24バッチ"));
 });
 
 ok("第22バッチ: 20社追加で460社・450〜700万円帯10社・東京比率低下・薄い軸補強・出典はEDINET原文・未評価", () => {
@@ -2306,9 +2306,9 @@ ok("第22バッチ: 20社追加で460社・450〜700万円帯10社・東京比�
   // はるまプロフィールは現在255社（第23バッチで金融・ITコンサル・コンサル軸の700万円超2社追加）
   assert.strictEqual(
     L.filterCompanies(companies, { ...L.defaultConditionPrefs(), ...L.HARUMA_PRESET }).length, 277);
-  assert.strictEqual(meta.dataVersion, "0.71.0");
-  assert.strictEqual(meta.changelog[13].version, "0.54.0");
-  assert.ok(meta.changelog[37].change.includes("第24バッチ"));
+  assert.strictEqual(meta.dataVersion, "0.72.0");
+  assert.strictEqual(meta.changelog[14].version, "0.54.0");
+  assert.ok(meta.changelog[38].change.includes("第24バッチ"));
 });
 
 ok("第23バッチ: 20社追加（当時480社）・450〜700万円帯10社・東京比率低下・薄い軸補強・出典はEDINET原文・未評価", () => {
@@ -2363,10 +2363,10 @@ ok("第23バッチ: 20社追加（当時480社）・450〜700万円帯10社・�
   // はるまプロフィールは金融・ITコンサル・コンサル軸の700万円超2社の追加で255社
   assert.strictEqual(
     L.filterCompanies(companies, { ...L.defaultConditionPrefs(), ...L.HARUMA_PRESET }).length, 277);
-  assert.strictEqual(meta.dataVersion, "0.71.0");
-  assert.strictEqual(meta.changelog[13].version, "0.54.0");
-  assert.ok(meta.changelog[37].change.includes("第24バッチ"));
-  assert.ok(meta.changelog[37].change.includes("監査条件2件を修正"));
+  assert.strictEqual(meta.dataVersion, "0.72.0");
+  assert.strictEqual(meta.changelog[14].version, "0.54.0");
+  assert.ok(meta.changelog[38].change.includes("第24バッチ"));
+  assert.ok(meta.changelog[38].change.includes("監査条件2件を修正"));
 });
 
 ok("第24バッチ: 20社追加で500社・450〜700万円帯10社・東京比率低下・出典はEDINET原文・未評価", () => {
@@ -2430,20 +2430,20 @@ ok("第24バッチ: 20社追加で500社・450〜700万円帯10社・東京比�
   // はるまプロフィールは金融軸の700万円超2社の追加で255社
   assert.strictEqual(
     L.filterCompanies(companies, { ...L.defaultConditionPrefs(), ...L.HARUMA_PRESET }).length, 277);
-  assert.strictEqual(meta.dataVersion, "0.71.0");
-  assert.strictEqual(meta.changelog[13].version, "0.54.0");
-  assert.ok(meta.changelog[37].change.includes("第24バッチ"));
-  assert.ok(meta.changelog[37].change.includes("監査条件2件を修正"));
-  assert.ok(meta.changelog[37].change.includes("OGP画像を500社表記へ差し替え"));
+  assert.strictEqual(meta.dataVersion, "0.72.0");
+  assert.strictEqual(meta.changelog[14].version, "0.54.0");
+  assert.ok(meta.changelog[38].change.includes("第24バッチ"));
+  assert.ok(meta.changelog[38].change.includes("監査条件2件を修正"));
+  assert.ok(meta.changelog[38].change.includes("OGP画像を500社表記へ差し替え"));
   // v0.32.2: 更新履歴は画面に表示しない（changelog自体は履歴として保持）
-  assert.ok(meta.changelog[35].change.includes("更新履歴（changelog）の表示を外した"));
+  assert.ok(meta.changelog[36].change.includes("更新履歴（changelog）の表示を外した"));
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
   const appJs = fs.readFileSync(path.join(__dirname, "../js/app.js"), "utf8");
   const styleCss = fs.readFileSync(path.join(__dirname, "../css/style.css"), "utf8");
   assert.ok(!indexHtml.includes("changelogBody") && !indexHtml.includes("更新履歴"), "indexに更新履歴表示なし");
   assert.ok(!appJs.includes("changelogBody") && !appJs.includes("meta.changelog"), "app.jsに更新履歴描画なし");
   assert.ok(!styleCss.includes(".changelog"), "cssに更新履歴用スタイルなし");
-  assert.ok(indexHtml.includes("v0.71.0") && indexHtml.includes('id="sourceLine"'), "バージョン表記と出典行は維持");
+  assert.ok(indexHtml.includes("v0.72.0") && indexHtml.includes('id="sourceLine"'), "バージョン表記と出典行は維持");
 });
 
 
@@ -2503,11 +2503,11 @@ ok("v0.33.0: 結果一覧の描画上限（初期100件＋もっと見る）とP
   assert.ok(appJs.includes("prepareResultsPage(results)"), "条件・資格の両モードで描画上限を適用");
   assert.ok(appJs.includes("state.visibleIds = results.map"), "書き出し対象は全件のまま");
   assert.ok(appJs.includes("対象の全"), "書き出し文言は対象全件と明示");
-  assert.strictEqual(meta.dataVersion, "0.71.0");
-  assert.strictEqual(meta.changelog[13].version, "0.54.0");
-  assert.ok(meta.changelog[34].change.includes("完全網羅"));
-  assert.ok(meta.changelog[34].change.includes("50社バッチ"));
-  assert.ok(meta.changelog[34].change.includes("描画上限"));
+  assert.strictEqual(meta.dataVersion, "0.72.0");
+  assert.strictEqual(meta.changelog[14].version, "0.54.0");
+  assert.ok(meta.changelog[35].change.includes("完全網羅"));
+  assert.ok(meta.changelog[35].change.includes("50社バッチ"));
+  assert.ok(meta.changelog[35].change.includes("描画上限"));
   assert.strictEqual(companies.length, 2200, "企業データは変更なし");
 });
 
@@ -2562,12 +2562,12 @@ ok("v0.34.0完全網羅初回50社バッチ: 機械生成50社追加で550社・
     assert.strictEqual(e.confidence, "shallow", e.id);
     assert.strictEqual(e.checkedAt, "2026-12-24", e.id);
   }
-  assert.strictEqual(meta.dataVersion, "0.71.0");
-  assert.strictEqual(meta.changelog[13].version, "0.54.0");
-  assert.ok(meta.changelog[33].change.includes("初回50社バッチ"));
-  assert.ok(meta.changelog[33].change.includes("450〜700万円帯27社／700万円以上23社"));
+  assert.strictEqual(meta.dataVersion, "0.72.0");
+  assert.strictEqual(meta.changelog[14].version, "0.54.0");
+  assert.ok(meta.changelog[34].change.includes("初回50社バッチ"));
+  assert.ok(meta.changelog[34].change.includes("450〜700万円帯27社／700万円以上23社"));
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.71.0") && indexHtml.includes("企業2200社を収録"));
+  assert.ok(indexHtml.includes("v0.72.0") && indexHtml.includes("企業2200社を収録"));
   assert.ok(!indexHtml.includes("更新履歴"), "更新履歴は表示しない");
   assert.ok(indexHtml.includes("機械生成バッチ分（業種が「○○（EDINET業種）」表記の企業）は、職種軸をEDINET業種から粗く割り当てており、事業実態と異なる場合があります"),
     "職種軸フィルター欄に機械割当の粗さを明記");
@@ -2626,13 +2626,13 @@ ok("v0.35.0完全網羅第2回50社バッチ: 機械生成50社追加で600社�
   assert.deepStrictEqual(axisOf("sec-5253"), ["小売・サービス"], "カバーは小売・サービス軸");
   assert.deepStrictEqual(axisOf("sec-4772"), ["小売・サービス"], "SM ENTERTAINMENT JAPANは小売・サービス軸");
   assert.deepStrictEqual(axisOf("sec-9612"), ["建設・不動産"], "ラックランドは建設・不動産軸");
-  assert.strictEqual(meta.dataVersion, "0.71.0");
-  assert.strictEqual(meta.changelog[13].version, "0.54.0");
-  assert.ok(meta.changelog[15].change.includes("第19回50社バッチ"));
-  assert.ok(meta.changelog[15].change.includes("450〜700万円帯25社:"));
-  assert.strictEqual(meta.changelog[31].version, "0.36.0");
+  assert.strictEqual(meta.dataVersion, "0.72.0");
+  assert.strictEqual(meta.changelog[14].version, "0.54.0");
+  assert.ok(meta.changelog[16].change.includes("第19回50社バッチ"));
+  assert.ok(meta.changelog[16].change.includes("450〜700万円帯25社:"));
+  assert.strictEqual(meta.changelog[32].version, "0.36.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.71.0") && indexHtml.includes("企業2200社を収録"));
+  assert.ok(indexHtml.includes("v0.72.0") && indexHtml.includes("企業2200社を収録"));
 });
 
 ok("v0.36.0完全網羅第3回50社バッチ: 要確認層目視処理を経て50社追加で650社・帯域27/23・補正値・未評価", () => {
@@ -2663,12 +2663,12 @@ ok("v0.36.0完全網羅第3回50社バッチ: 要確認層目視処理を経て5
     assert.strictEqual(c.rank, null, c.id);
     assert.ok(Object.values(c.scores).every((v) => v === null), c.id);
   }
-  assert.strictEqual(meta.dataVersion, "0.71.0");
-  assert.strictEqual(meta.changelog[13].version, "0.54.0");
-  assert.ok(meta.changelog[15].change.includes("第19回50社バッチ"));
-  assert.strictEqual(meta.changelog[31].version, "0.36.0");
+  assert.strictEqual(meta.dataVersion, "0.72.0");
+  assert.strictEqual(meta.changelog[14].version, "0.54.0");
+  assert.ok(meta.changelog[16].change.includes("第19回50社バッチ"));
+  assert.strictEqual(meta.changelog[32].version, "0.36.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.71.0") && indexHtml.includes("企業2200社を収録"));
+  assert.ok(indexHtml.includes("v0.72.0") && indexHtml.includes("企業2200社を収録"));
 });
 
 ok("v0.37.0完全網羅第4回50社バッチ: APIなし手作業選定38社＋プール残候補12社で700社・帯域25/25・未評価", () => {
@@ -2689,12 +2689,12 @@ ok("v0.37.0完全網羅第4回50社バッチ: APIなし手作業選定38社＋�
     assert.ok(Object.values(c.scores).every((v) => v === null), c.id);
     assert.ok(c.unconfirmed.includes("29卒要項"), c.id);
   }
-  assert.strictEqual(meta.dataVersion, "0.71.0");
-  assert.strictEqual(meta.changelog[13].version, "0.54.0");
-  assert.ok(meta.changelog[15].change.includes("第19回50社バッチ"));
-  assert.strictEqual(meta.changelog[31].version, "0.36.0");
+  assert.strictEqual(meta.dataVersion, "0.72.0");
+  assert.strictEqual(meta.changelog[14].version, "0.54.0");
+  assert.ok(meta.changelog[16].change.includes("第19回50社バッチ"));
+  assert.strictEqual(meta.changelog[32].version, "0.36.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.71.0") && indexHtml.includes("企業2200社を収録"));
+  assert.ok(indexHtml.includes("v0.72.0") && indexHtml.includes("企業2200社を収録"));
 });
 
 ok("v0.38.0完全網羅第5回50社バッチ: APIなし手作業選定50社で750社・帯域25/25・未評価", () => {
@@ -2718,12 +2718,12 @@ ok("v0.38.0完全網羅第5回50社バッチ: APIなし手作業選定50社で75
     assert.ok(c.unconfirmed.includes("29卒要項"), c.id);
     assert.ok(c.locationLabel.includes("勤務地・配属は未確認"), c.id);
   }
-  assert.strictEqual(meta.dataVersion, "0.71.0");
-  assert.strictEqual(meta.changelog[13].version, "0.54.0");
-  assert.ok(meta.changelog[15].change.includes("第19回50社バッチ"));
-  assert.strictEqual(meta.changelog[30].version, "0.37.0");
+  assert.strictEqual(meta.dataVersion, "0.72.0");
+  assert.strictEqual(meta.changelog[14].version, "0.54.0");
+  assert.ok(meta.changelog[16].change.includes("第19回50社バッチ"));
+  assert.strictEqual(meta.changelog[31].version, "0.37.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.71.0") && indexHtml.includes("企業2200社を収録"));
+  assert.ok(indexHtml.includes("v0.72.0") && indexHtml.includes("企業2200社を収録"));
 });
 
 ok("v0.39.0完全網羅第6回50社バッチ: APIなし手作業選定50社で800社・帯域25/25・未評価", () => {
@@ -2746,12 +2746,12 @@ ok("v0.39.0完全網羅第6回50社バッチ: APIなし手作業選定50社で80
     assert.ok(c.unconfirmed.includes("29卒要項"), c.id);
     assert.ok(c.locationLabel.includes("勤務地・配属は未確認"), c.id);
   }
-  assert.strictEqual(meta.dataVersion, "0.71.0");
-  assert.strictEqual(meta.changelog[13].version, "0.54.0");
-  assert.ok(meta.changelog[15].change.includes("第19回50社バッチ"));
-  assert.strictEqual(meta.changelog[28].version, "0.39.0");
+  assert.strictEqual(meta.dataVersion, "0.72.0");
+  assert.strictEqual(meta.changelog[14].version, "0.54.0");
+  assert.ok(meta.changelog[16].change.includes("第19回50社バッチ"));
+  assert.strictEqual(meta.changelog[29].version, "0.39.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.71.0") && indexHtml.includes("企業2200社を収録"));
+  assert.ok(indexHtml.includes("v0.72.0") && indexHtml.includes("企業2200社を収録"));
 });
 
 ok("完全網羅工程第7回50社バッチ（v0.40.0）", () => {
@@ -2774,12 +2774,12 @@ ok("完全網羅工程第7回50社バッチ（v0.40.0）", () => {
     assert.ok(c.unconfirmed.includes("29卒要項"), c.id);
     assert.ok(c.locationLabel.includes("勤務地・配属は未確認"), c.id);
   }
-  assert.strictEqual(meta.dataVersion, "0.71.0");
-  assert.strictEqual(meta.changelog[13].version, "0.54.0");
-  assert.ok(meta.changelog[15].change.includes("第19回50社バッチ"));
-  assert.strictEqual(meta.changelog[28].version, "0.39.0");
+  assert.strictEqual(meta.dataVersion, "0.72.0");
+  assert.strictEqual(meta.changelog[14].version, "0.54.0");
+  assert.ok(meta.changelog[16].change.includes("第19回50社バッチ"));
+  assert.strictEqual(meta.changelog[29].version, "0.39.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.71.0") && indexHtml.includes("企業2200社を収録"));
+  assert.ok(indexHtml.includes("v0.72.0") && indexHtml.includes("企業2200社を収録"));
 });
 
 ok("完全網羅工程第8回50社バッチ（v0.41.0）", () => {
@@ -2801,12 +2801,12 @@ ok("完全網羅工程第8回50社バッチ（v0.41.0）", () => {
     assert.ok(c.unconfirmed.includes("29卒要項"), c.id);
     assert.ok(c.locationLabel.includes("勤務地・配属は未確認"), c.id);
   }
-  assert.strictEqual(meta.dataVersion, "0.71.0");
-  assert.strictEqual(meta.changelog[13].version, "0.54.0");
-  assert.ok(meta.changelog[15].change.includes("第19回50社バッチ"));
-  assert.strictEqual(meta.changelog[27].version, "0.40.0");
+  assert.strictEqual(meta.dataVersion, "0.72.0");
+  assert.strictEqual(meta.changelog[14].version, "0.54.0");
+  assert.ok(meta.changelog[16].change.includes("第19回50社バッチ"));
+  assert.strictEqual(meta.changelog[28].version, "0.40.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.71.0") && indexHtml.includes("企業2200社を収録"));
+  assert.ok(indexHtml.includes("v0.72.0") && indexHtml.includes("企業2200社を収録"));
 });
 
 ok("完全網羅工程第9回50社バッチ（v0.42.0）", () => {
@@ -2828,12 +2828,12 @@ ok("完全網羅工程第9回50社バッチ（v0.42.0）", () => {
     assert.ok(c.unconfirmed.includes("29卒要項"), c.id);
     assert.ok(c.locationLabel.includes("勤務地・配属は未確認"), c.id);
   }
-  assert.strictEqual(meta.dataVersion, "0.71.0");
-  assert.strictEqual(meta.changelog[13].version, "0.54.0");
-  assert.ok(meta.changelog[15].change.includes("第19回50社バッチ"));
-  assert.strictEqual(meta.changelog[26].version, "0.41.0");
+  assert.strictEqual(meta.dataVersion, "0.72.0");
+  assert.strictEqual(meta.changelog[14].version, "0.54.0");
+  assert.ok(meta.changelog[16].change.includes("第19回50社バッチ"));
+  assert.strictEqual(meta.changelog[27].version, "0.41.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.71.0") && indexHtml.includes("企業2200社を収録"));
+  assert.ok(indexHtml.includes("v0.72.0") && indexHtml.includes("企業2200社を収録"));
 });
 
 ok("完全網羅工程第10回50社バッチ（v0.43.0）", () => {
@@ -2858,12 +2858,12 @@ ok("完全網羅工程第10回50社バッチ（v0.43.0）", () => {
     assert.ok(c.unconfirmed.includes("29卒要項"), c.id);
     assert.ok(c.locationLabel.includes("勤務地・配属は未確認"), c.id);
   }
-  assert.strictEqual(meta.dataVersion, "0.71.0");
-  assert.strictEqual(meta.changelog[13].version, "0.54.0");
-  assert.ok(meta.changelog[15].change.includes("第19回50社バッチ"));
-  assert.strictEqual(meta.changelog[25].version, "0.42.0");
+  assert.strictEqual(meta.dataVersion, "0.72.0");
+  assert.strictEqual(meta.changelog[14].version, "0.54.0");
+  assert.ok(meta.changelog[16].change.includes("第19回50社バッチ"));
+  assert.strictEqual(meta.changelog[26].version, "0.42.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.71.0") && indexHtml.includes("企業2200社を収録"));
+  assert.ok(indexHtml.includes("v0.72.0") && indexHtml.includes("企業2200社を収録"));
 });
 
 ok("完全網羅工程第11回50社バッチ（v0.44.0）", () => {
@@ -2883,12 +2883,12 @@ ok("完全網羅工程第11回50社バッチ（v0.44.0）", () => {
     assert.ok(c.unconfirmed.includes("29卒要項"), c.id);
     assert.ok(c.locationLabel.includes("勤務地・配属は未確認"), c.id);
   }
-  assert.strictEqual(meta.dataVersion, "0.71.0");
-  assert.strictEqual(meta.changelog[13].version, "0.54.0");
-  assert.ok(meta.changelog[15].change.includes("第19回50社バッチ"));
-  assert.strictEqual(meta.changelog[24].version, "0.43.0");
+  assert.strictEqual(meta.dataVersion, "0.72.0");
+  assert.strictEqual(meta.changelog[14].version, "0.54.0");
+  assert.ok(meta.changelog[16].change.includes("第19回50社バッチ"));
+  assert.strictEqual(meta.changelog[25].version, "0.43.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.71.0") && indexHtml.includes("企業2200社を収録"));
+  assert.ok(indexHtml.includes("v0.72.0") && indexHtml.includes("企業2200社を収録"));
 });
 
 ok("完全網羅工程第12回50社バッチ（v0.45.0）", () => {
@@ -2921,12 +2921,12 @@ ok("完全網羅工程第12回50社バッチ（v0.45.0）", () => {
     assert.ok(c.unconfirmed.includes("29卒要項"), c.id);
     assert.ok(c.locationLabel.includes("勤務地・配属は未確認"), c.id);
   }
-  assert.strictEqual(meta.dataVersion, "0.71.0");
-  assert.strictEqual(meta.changelog[13].version, "0.54.0");
-  assert.ok(meta.changelog[15].change.includes("第19回50社バッチ"));
-  assert.strictEqual(meta.changelog[23].version, "0.44.0");
+  assert.strictEqual(meta.dataVersion, "0.72.0");
+  assert.strictEqual(meta.changelog[14].version, "0.54.0");
+  assert.ok(meta.changelog[16].change.includes("第19回50社バッチ"));
+  assert.strictEqual(meta.changelog[24].version, "0.44.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.71.0") && indexHtml.includes("企業2200社を収録"));
+  assert.ok(indexHtml.includes("v0.72.0") && indexHtml.includes("企業2200社を収録"));
 });
 
 ok("完全網羅工程第13回50社バッチ（v0.46.0）", () => {
@@ -2949,12 +2949,12 @@ ok("完全網羅工程第13回50社バッチ（v0.46.0）", () => {
     assert.ok(c.unconfirmed.includes("29卒要項"), c.id);
     assert.ok(c.locationLabel.includes("勤務地・配属は未確認"), c.id);
   }
-  assert.strictEqual(meta.dataVersion, "0.71.0");
-  assert.strictEqual(meta.changelog[13].version, "0.54.0");
-  assert.ok(meta.changelog[15].change.includes("第19回50社バッチ"));
-  assert.strictEqual(meta.changelog[22].version, "0.45.0");
+  assert.strictEqual(meta.dataVersion, "0.72.0");
+  assert.strictEqual(meta.changelog[14].version, "0.54.0");
+  assert.ok(meta.changelog[16].change.includes("第19回50社バッチ"));
+  assert.strictEqual(meta.changelog[23].version, "0.45.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.71.0") && indexHtml.includes("企業2200社を収録"));
+  assert.ok(indexHtml.includes("v0.72.0") && indexHtml.includes("企業2200社を収録"));
 });
 
 ok("完全網羅工程第14回50社バッチ（v0.47.0）", () => {
@@ -2978,12 +2978,12 @@ ok("完全網羅工程第14回50社バッチ（v0.47.0）", () => {
     assert.ok(c.unconfirmed.includes("29卒要項"), c.id);
     assert.ok(c.locationLabel.includes("勤務地・配属は未確認"), c.id);
   }
-  assert.strictEqual(meta.dataVersion, "0.71.0");
-  assert.strictEqual(meta.changelog[13].version, "0.54.0");
-  assert.ok(meta.changelog[15].change.includes("第19回50社バッチ"));
-  assert.strictEqual(meta.changelog[21].version, "0.46.0");
+  assert.strictEqual(meta.dataVersion, "0.72.0");
+  assert.strictEqual(meta.changelog[14].version, "0.54.0");
+  assert.ok(meta.changelog[16].change.includes("第19回50社バッチ"));
+  assert.strictEqual(meta.changelog[22].version, "0.46.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.71.0") && indexHtml.includes("企業2200社を収録"));
+  assert.ok(indexHtml.includes("v0.72.0") && indexHtml.includes("企業2200社を収録"));
 });
 
 ok("完全網羅工程第15回50社バッチ（v0.48.0）", () => {
@@ -3006,12 +3006,12 @@ ok("完全網羅工程第15回50社バッチ（v0.48.0）", () => {
     assert.ok(c.unconfirmed.includes("29卒要項"), c.id);
     assert.ok(c.locationLabel.includes("勤務地・配属は未確認"), c.id);
   }
-  assert.strictEqual(meta.dataVersion, "0.71.0");
-  assert.strictEqual(meta.changelog[13].version, "0.54.0");
-  assert.ok(meta.changelog[15].change.includes("第19回50社バッチ"));
-  assert.strictEqual(meta.changelog[17].version, "0.50.0");
+  assert.strictEqual(meta.dataVersion, "0.72.0");
+  assert.strictEqual(meta.changelog[14].version, "0.54.0");
+  assert.ok(meta.changelog[16].change.includes("第19回50社バッチ"));
+  assert.strictEqual(meta.changelog[18].version, "0.50.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.71.0") && indexHtml.includes("企業2200社を収録"));
+  assert.ok(indexHtml.includes("v0.72.0") && indexHtml.includes("企業2200社を収録"));
 });
 
 ok("完全網羅工程第16回50社バッチ（v0.49.0）", () => {
@@ -3044,12 +3044,12 @@ ok("完全網羅工程第16回50社バッチ（v0.49.0）", () => {
     assert.ok(c.unconfirmed.includes("29卒要項"), c.id);
     assert.ok(c.locationLabel.includes("勤務地・配属は未確認"), c.id);
   }
-  assert.strictEqual(meta.dataVersion, "0.71.0");
-  assert.strictEqual(meta.changelog[13].version, "0.54.0");
-  assert.ok(meta.changelog[15].change.includes("第19回50社バッチ"));
-  assert.strictEqual(meta.changelog[17].version, "0.50.0");
+  assert.strictEqual(meta.dataVersion, "0.72.0");
+  assert.strictEqual(meta.changelog[14].version, "0.54.0");
+  assert.ok(meta.changelog[16].change.includes("第19回50社バッチ"));
+  assert.strictEqual(meta.changelog[18].version, "0.50.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.71.0") && indexHtml.includes("企業2200社を収録"));
+  assert.ok(indexHtml.includes("v0.72.0") && indexHtml.includes("企業2200社を収録"));
 });
 
 
@@ -3078,12 +3078,12 @@ ok("完全網羅工程第17回50社バッチ（v0.50.0）", () => {
     assert.ok(c.unconfirmed.includes("29卒要項"), c.id);
     assert.ok(c.locationLabel.includes("勤務地・配属は未確認"), c.id);
   }
-  assert.strictEqual(meta.dataVersion, "0.71.0");
-  assert.strictEqual(meta.changelog[13].version, "0.54.0");
-  assert.ok(meta.changelog[15].change.includes("第19回50社バッチ"));
-  assert.strictEqual(meta.changelog[15].version, "0.52.0");
+  assert.strictEqual(meta.dataVersion, "0.72.0");
+  assert.strictEqual(meta.changelog[14].version, "0.54.0");
+  assert.ok(meta.changelog[16].change.includes("第19回50社バッチ"));
+  assert.strictEqual(meta.changelog[16].version, "0.52.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.71.0") && indexHtml.includes("企業2200社を収録"));
+  assert.ok(indexHtml.includes("v0.72.0") && indexHtml.includes("企業2200社を収録"));
 });
 
 ok("完全網羅工程第18回50社バッチ（v0.51.0）", () => {
@@ -3112,12 +3112,12 @@ ok("完全網羅工程第18回50社バッチ（v0.51.0）", () => {
     assert.ok(c.unconfirmed.includes("29卒要項"), c.id);
     assert.ok(c.locationLabel.includes("勤務地・配属は未確認"), c.id);
   }
-  assert.strictEqual(meta.dataVersion, "0.71.0");
-  assert.strictEqual(meta.changelog[13].version, "0.54.0");
-  assert.ok(meta.changelog[15].change.includes("第19回50社バッチ"));
-  assert.strictEqual(meta.changelog[15].version, "0.52.0");
+  assert.strictEqual(meta.dataVersion, "0.72.0");
+  assert.strictEqual(meta.changelog[14].version, "0.54.0");
+  assert.ok(meta.changelog[16].change.includes("第19回50社バッチ"));
+  assert.strictEqual(meta.changelog[16].version, "0.52.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.71.0") && indexHtml.includes("企業2200社を収録"));
+  assert.ok(indexHtml.includes("v0.72.0") && indexHtml.includes("企業2200社を収録"));
 });
 
 ok("完全網羅工程第19回50社バッチ（v0.52.0）", () => {
@@ -3156,12 +3156,12 @@ ok("完全網羅工程第19回50社バッチ（v0.52.0）", () => {
     assert.ok(c.unconfirmed.includes("29卒要項"), c.id);
     assert.ok(c.locationLabel.includes("勤務地・配属は未確認"), c.id);
   }
-  assert.strictEqual(meta.dataVersion, "0.71.0");
-  assert.strictEqual(meta.changelog[13].version, "0.54.0");
-  assert.ok(meta.changelog[15].change.includes("第19回50社バッチ"));
-  assert.strictEqual(meta.changelog[15].version, "0.52.0");
+  assert.strictEqual(meta.dataVersion, "0.72.0");
+  assert.strictEqual(meta.changelog[14].version, "0.54.0");
+  assert.ok(meta.changelog[16].change.includes("第19回50社バッチ"));
+  assert.strictEqual(meta.changelog[16].version, "0.52.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.71.0") && indexHtml.includes("企業2200社を収録"));
+  assert.ok(indexHtml.includes("v0.72.0") && indexHtml.includes("企業2200社を収録"));
 });
 
 ok("完全網羅工程第20回50社バッチ（v0.53.0）", () => {
@@ -3219,12 +3219,12 @@ ok("完全網羅工程第20回50社バッチ（v0.53.0）", () => {
     assert.ok(c.unconfirmed.includes("29卒要項"), c.id);
     assert.ok(c.locationLabel.includes("勤務地・配属は未確認"), c.id);
   }
-  assert.strictEqual(meta.dataVersion, "0.71.0");
-  assert.strictEqual(meta.changelog[13].version, "0.54.0");
-  assert.ok(meta.changelog[14].change.includes("第20回50社バッチ"));
-  assert.strictEqual(meta.changelog[15].version, "0.52.0");
+  assert.strictEqual(meta.dataVersion, "0.72.0");
+  assert.strictEqual(meta.changelog[14].version, "0.54.0");
+  assert.ok(meta.changelog[15].change.includes("第20回50社バッチ"));
+  assert.strictEqual(meta.changelog[16].version, "0.52.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.71.0") && indexHtml.includes("企業2200社を収録"));
+  assert.ok(indexHtml.includes("v0.72.0") && indexHtml.includes("企業2200社を収録"));
 });
 
 
@@ -3254,12 +3254,12 @@ ok("完全網羅工程第21回50社バッチ（v0.54.0）", () => {
     assert.ok(c.unconfirmed.includes("29卒要項"), c.id);
     assert.ok(c.locationLabel.includes("勤務地・配属は未確認"), c.id);
   }
-  assert.strictEqual(meta.dataVersion, "0.71.0");
-  assert.strictEqual(meta.changelog[13].version, "0.54.0");
-  assert.ok(meta.changelog[13].change.includes("第21回50社バッチ"));
-  assert.strictEqual(meta.changelog[14].version, "0.53.0");
+  assert.strictEqual(meta.dataVersion, "0.72.0");
+  assert.strictEqual(meta.changelog[14].version, "0.54.0");
+  assert.ok(meta.changelog[14].change.includes("第21回50社バッチ"));
+  assert.strictEqual(meta.changelog[15].version, "0.53.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.71.0") && indexHtml.includes("企業2200社を収録"));
+  assert.ok(indexHtml.includes("v0.72.0") && indexHtml.includes("企業2200社を収録"));
 });
 
 
@@ -3293,12 +3293,12 @@ ok("完全網羅工程第22回50社バッチ（v0.55.0）", () => {
     assert.ok(c.unconfirmed.includes("29卒要項"), c.id);
     assert.ok(c.locationLabel.includes("勤務地・配属は未確認"), c.id);
   }
-  assert.strictEqual(meta.dataVersion, "0.71.0");
-  assert.strictEqual(meta.changelog[12].version, "0.55.0");
-  assert.ok(meta.changelog[12].change.includes("第22回50社バッチ"));
-  assert.strictEqual(meta.changelog[13].version, "0.54.0");
+  assert.strictEqual(meta.dataVersion, "0.72.0");
+  assert.strictEqual(meta.changelog[13].version, "0.55.0");
+  assert.ok(meta.changelog[13].change.includes("第22回50社バッチ"));
+  assert.strictEqual(meta.changelog[14].version, "0.54.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.71.0") && indexHtml.includes("企業2200社を収録"));
+  assert.ok(indexHtml.includes("v0.72.0") && indexHtml.includes("企業2200社を収録"));
 });
 
 
@@ -3355,12 +3355,12 @@ ok("完全網羅工程第23回50社バッチ（v0.56.0）", () => {
   assert.ok(byId23("sec-5184").locationLabel.includes("登記上の本店所在地") && byId23("sec-5184").locationLabel.includes("姫路市別所町佐土1118番地"), "ニチリン 登記本店・連絡場所併記");
   assert.ok(byId23("sec-9708").note.includes("流通株式比率は26.11%"), "帝国ホテル 流通株式比率note");
   assert.ok(byId23("sec-2445").note.includes("2026年3月30日付で東証プライム市場からスタンダード市場へ"), "タカミヤ 市場区分変更note");
-  assert.strictEqual(meta.dataVersion, "0.71.0");
-  assert.strictEqual(meta.changelog[11].version, "0.56.0");
-  assert.ok(meta.changelog[11].change.includes("第23回50社バッチ"));
-  assert.strictEqual(meta.changelog[12].version, "0.55.0");
+  assert.strictEqual(meta.dataVersion, "0.72.0");
+  assert.strictEqual(meta.changelog[12].version, "0.56.0");
+  assert.ok(meta.changelog[12].change.includes("第23回50社バッチ"));
+  assert.strictEqual(meta.changelog[13].version, "0.55.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.71.0") && indexHtml.includes("企業2200社を収録"));
+  assert.ok(indexHtml.includes("v0.72.0") && indexHtml.includes("企業2200社を収録"));
 });
 
 ok("完全網羅工程第24回50社バッチ（v0.57.0）", () => {
@@ -3421,12 +3421,12 @@ ok("完全網羅工程第24回50社バッチ（v0.57.0）", () => {
     assert.ok(c.unconfirmed.includes("29卒要項"), c.id);
     assert.ok(c.locationLabel.includes("勤務地・配属は未確認"), c.id);
   }
-  assert.strictEqual(meta.dataVersion, "0.71.0");
-  assert.strictEqual(meta.changelog[10].version, "0.57.0");
-  assert.ok(meta.changelog[10].change.includes("第24回50社バッチ"));
-  assert.strictEqual(meta.changelog[11].version, "0.56.0");
+  assert.strictEqual(meta.dataVersion, "0.72.0");
+  assert.strictEqual(meta.changelog[11].version, "0.57.0");
+  assert.ok(meta.changelog[11].change.includes("第24回50社バッチ"));
+  assert.strictEqual(meta.changelog[12].version, "0.56.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.71.0") && indexHtml.includes("企業2200社を収録"));
+  assert.ok(indexHtml.includes("v0.72.0") && indexHtml.includes("企業2200社を収録"));
 });
 
 ok("完全網羅工程第25回50社バッチ（v0.58.0）", () => {
@@ -3522,12 +3522,12 @@ ok("完全網羅工程第25回50社バッチ（v0.58.0）", () => {
     assert.ok(c.unconfirmed.includes("29卒要項"), c.id);
     assert.ok(c.locationLabel.includes("勤務地・配属は未確認"), c.id);
   }
-  assert.strictEqual(meta.dataVersion, "0.71.0");
-  assert.strictEqual(meta.changelog[9].version, "0.58.0");
-  assert.ok(meta.changelog[9].change.includes("第25回50社バッチ"));
-  assert.strictEqual(meta.changelog[10].version, "0.57.0");
+  assert.strictEqual(meta.dataVersion, "0.72.0");
+  assert.strictEqual(meta.changelog[10].version, "0.58.0");
+  assert.ok(meta.changelog[10].change.includes("第25回50社バッチ"));
+  assert.strictEqual(meta.changelog[11].version, "0.57.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.71.0") && indexHtml.includes("企業2200社を収録"));
+  assert.ok(indexHtml.includes("v0.72.0") && indexHtml.includes("企業2200社を収録"));
 });
 
 
@@ -3598,12 +3598,12 @@ ok("完全網羅工程第26回50社バッチ（v0.59.0）", () => {
     assert.ok(c.unconfirmed.includes("29卒要項"), c.id);
     assert.ok(c.locationLabel.includes("勤務地・配属は未確認"), c.id);
   }
-  assert.strictEqual(meta.dataVersion, "0.71.0");
-  assert.strictEqual(meta.changelog[7].version, "0.60.0");
-  assert.ok(meta.changelog[7].change.includes("第27回50社バッチ"));
-  assert.strictEqual(meta.changelog[9].version, "0.58.0");
+  assert.strictEqual(meta.dataVersion, "0.72.0");
+  assert.strictEqual(meta.changelog[8].version, "0.60.0");
+  assert.ok(meta.changelog[8].change.includes("第27回50社バッチ"));
+  assert.strictEqual(meta.changelog[10].version, "0.58.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.71.0") && indexHtml.includes("企業2200社を収録"));
+  assert.ok(indexHtml.includes("v0.72.0") && indexHtml.includes("企業2200社を収録"));
 });
 
 ok("完全網羅工程第27回50社バッチ（v0.60.0）", () => {
@@ -3677,13 +3677,13 @@ ok("完全網羅工程第27回50社バッチ（v0.60.0）", () => {
     assert.ok(c.unconfirmed.includes("29卒要項"), c.id);
     assert.ok(c.locationLabel.includes("勤務地・配属は未確認"), c.id);
   }
-  assert.strictEqual(meta.dataVersion, "0.71.0");
-  assert.strictEqual(meta.tool, "company-match-finder v0.71.0");
-  assert.strictEqual(meta.changelog[6].version, "0.61.0");
-  assert.ok(meta.changelog[6].change.includes("第28回50社バッチ"));
-  assert.strictEqual(meta.changelog[7].version, "0.60.0");
+  assert.strictEqual(meta.dataVersion, "0.72.0");
+  assert.strictEqual(meta.tool, "company-match-finder v0.72.0");
+  assert.strictEqual(meta.changelog[7].version, "0.61.0");
+  assert.ok(meta.changelog[7].change.includes("第28回50社バッチ"));
+  assert.strictEqual(meta.changelog[8].version, "0.60.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.71.0") && indexHtml.includes("企業2200社を収録"));
+  assert.ok(indexHtml.includes("v0.72.0") && indexHtml.includes("企業2200社を収録"));
 });
 
 
@@ -3751,12 +3751,12 @@ ok("完全網羅工程第28回50社バッチ（v0.61.0）", () => {
     assert.ok(c.unconfirmed.includes("29卒要項"), c.id);
     assert.ok(c.locationLabel.includes("勤務地・配属は未確認"), c.id);
   }
-  assert.strictEqual(meta.dataVersion, "0.71.0");
-  assert.strictEqual(meta.tool, "company-match-finder v0.71.0");
-  assert.strictEqual(meta.changelog[6].version, "0.61.0");
-  assert.ok(meta.changelog[6].change.includes("第28回50社バッチ"));
-  assert.ok(meta.changelog[6].change.includes("監査条件付きPASSの必須修正2件"));
-  assert.ok(meta.changelog[6].change.includes("公式URLは48社"));
+  assert.strictEqual(meta.dataVersion, "0.72.0");
+  assert.strictEqual(meta.tool, "company-match-finder v0.72.0");
+  assert.strictEqual(meta.changelog[7].version, "0.61.0");
+  assert.ok(meta.changelog[7].change.includes("第28回50社バッチ"));
+  assert.ok(meta.changelog[7].change.includes("監査条件付きPASSの必須修正2件"));
+  assert.ok(meta.changelog[7].change.includes("公式URLは48社"));
   // 監査必須修正・低指摘の反映
   for (const id of ["sec-9896", "sec-9929"]) {
     assert.ok(byId28(id).salaryNote.includes("公式URLは監査時・2026-12-27再確認時とも直接到達できず未確認"), id);
@@ -3770,9 +3770,9 @@ ok("完全網羅工程第28回50社バッチ（v0.61.0）", () => {
   assert.ok(byId28("sec-5707").sourceUrls.includes("https://www.toho-zinc.co.jp/eng/company/"));
   assert.ok(byId28("sec-4448").sourceUrls.some((u) => u.includes("houjin-bangou.nta.go.jp")));
   assert.ok(byId28("sec-2737").sourceUrls.some((u) => u.includes("houjin-bangou.nta.go.jp")));
-  assert.strictEqual(meta.changelog[7].version, "0.60.0");
+  assert.strictEqual(meta.changelog[8].version, "0.60.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.71.0") && indexHtml.includes("企業2200社を収録"));
+  assert.ok(indexHtml.includes("v0.72.0") && indexHtml.includes("企業2200社を収録"));
 });
 
 ok("完全網羅工程第29回50社バッチ（v0.62.0）", () => {
@@ -3855,14 +3855,14 @@ ok("完全網羅工程第29回50社バッチ（v0.62.0）", () => {
     assert.ok(c.unconfirmed.includes("29卒要項"), c.id);
     assert.ok(c.locationLabel.includes("勤務地・配属は未確認"), c.id);
   }
-  assert.strictEqual(meta.dataVersion, "0.71.0");
-  assert.strictEqual(meta.tool, "company-match-finder v0.71.0");
-  assert.strictEqual(meta.changelog[5].version, "0.62.0");
-  assert.ok(meta.changelog[5].change.includes("第29回50社バッチ"));
-  assert.ok(meta.changelog[5].change.includes("公式URLは監査実測で48社"));
-  assert.strictEqual(meta.changelog[6].version, "0.61.0");
+  assert.strictEqual(meta.dataVersion, "0.72.0");
+  assert.strictEqual(meta.tool, "company-match-finder v0.72.0");
+  assert.strictEqual(meta.changelog[6].version, "0.62.0");
+  assert.ok(meta.changelog[6].change.includes("第29回50社バッチ"));
+  assert.ok(meta.changelog[6].change.includes("公式URLは監査実測で48社"));
+  assert.strictEqual(meta.changelog[7].version, "0.61.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.71.0") && indexHtml.includes("企業2200社を収録"));
+  assert.ok(indexHtml.includes("v0.72.0") && indexHtml.includes("企業2200社を収録"));
 });
 
 ok("完全網羅工程第30回50社バッチ（v0.63.0）", () => {
@@ -3901,8 +3901,8 @@ ok("完全網羅工程第30回50社バッチ（v0.63.0）", () => {
     assert.ok(c.locationLabel.includes("勤務地・配属は未確認"), c.id);
     assert.ok(c.salaryNote.includes("機械生成バッチ"), c.id);
   }
-  assert.strictEqual(meta.changelog[4].version, "0.63.0");
-  assert.ok(meta.changelog[4].change.includes("第30回50社バッチ"));
+  assert.strictEqual(meta.changelog[5].version, "0.63.0");
+  assert.ok(meta.changelog[5].change.includes("第30回50社バッチ"));
 });
 
 ok("完全網羅工程第31回50社バッチ（v0.64.0）", () => {
@@ -3946,14 +3946,14 @@ ok("完全網羅工程第31回50社バッチ（v0.64.0）", () => {
     assert.ok(c.locationLabel.includes("勤務地・配属は未確認"), c.id);
     assert.ok(c.salaryNote.includes("機械生成バッチ"), c.id);
   }
-  assert.strictEqual(meta.dataVersion, "0.71.0");
-  assert.strictEqual(meta.tool, "company-match-finder v0.71.0");
-  assert.strictEqual(meta.changelog[3].version, "0.64.0");
-  assert.ok(meta.changelog[3].change.includes("第31回50社バッチ"));
-  assert.strictEqual(meta.changelog[4].version, "0.63.0");
-  assert.strictEqual(meta.changelog[5].version, "0.62.0");
+  assert.strictEqual(meta.dataVersion, "0.72.0");
+  assert.strictEqual(meta.tool, "company-match-finder v0.72.0");
+  assert.strictEqual(meta.changelog[4].version, "0.64.0");
+  assert.ok(meta.changelog[4].change.includes("第31回50社バッチ"));
+  assert.strictEqual(meta.changelog[5].version, "0.63.0");
+  assert.strictEqual(meta.changelog[6].version, "0.62.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.71.0") && indexHtml.includes("企業2200社を収録"));
+  assert.ok(indexHtml.includes("v0.72.0") && indexHtml.includes("企業2200社を収録"));
 });
 
 ok("完全網羅工程第32回50社バッチ（v0.65.0）", () => {
@@ -4002,13 +4002,13 @@ ok("完全網羅工程第32回50社バッチ（v0.65.0）", () => {
     assert.ok(c.locationLabel.includes("勤務地・配属は未確認"), c.id);
     assert.ok(c.salaryNote.includes("手作業バッチ"), c.id);
   }
-  assert.strictEqual(meta.dataVersion, "0.71.0");
-  assert.strictEqual(meta.tool, "company-match-finder v0.71.0");
-  assert.strictEqual(meta.changelog[2].version, "0.65.0");
-  assert.ok(meta.changelog[2].change.includes("第32回50社バッチ"));
-  assert.strictEqual(meta.changelog[3].version, "0.64.0");
+  assert.strictEqual(meta.dataVersion, "0.72.0");
+  assert.strictEqual(meta.tool, "company-match-finder v0.72.0");
+  assert.strictEqual(meta.changelog[3].version, "0.65.0");
+  assert.ok(meta.changelog[3].change.includes("第32回50社バッチ"));
+  assert.strictEqual(meta.changelog[4].version, "0.64.0");
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(indexHtml.includes("v0.71.0") && indexHtml.includes("企業2200社を収録"));
+  assert.ok(indexHtml.includes("v0.72.0") && indexHtml.includes("企業2200社を収録"));
 });
 
 ok("フェーズ1: 指標構造化（metrics.js）と絞り込み・並び替え", () => {
@@ -4106,10 +4106,10 @@ ok("フェーズ2: 締切・業績の分離データ読み込みと相対位置"
   assert.deepStrictEqual([rel.rank, rel.total], [2, 2], "同業種・同ラベル内の相対位置");
   assert.strictEqual(L.normalizeFinancials({ periods: [{ label: "x", sales: null }] }), null);
   assert.strictEqual(L.parseViewHash("#view/guide").view, "guide", "業界知識ルート");
-  // 優先275社拡大第1弾: 締切分離データは37社、公表締切は富士通イベント申込1件のみ
+  // 優先275社拡大第1弾: 締切分離データは61社、公表締切は富士通イベント申込1件のみ
   vm.runInContext(fs.readFileSync(path.join(__dirname, "../js/deadlines.js"), "utf8"), sandbox);
   const dlData = sandbox.window.COMPANY_DEADLINES;
-  assert.strictEqual(Object.keys(dlData).length, 37, "締切確認37社");
+  assert.strictEqual(Object.keys(dlData).length, 61, "締切確認61社");
   assert.strictEqual(sandbox.window.COMPANY_DEADLINES_META.confirmedDeadlines, 1);
   const withDL = L.attachDeadlines(companies, dlData);
   const fujitsu = withDL.find((c) => c.id === "fujitsu");
@@ -4127,7 +4127,7 @@ ok("フェーズ2: 締切・業績の分離データ読み込みと相対位置"
   const appJs = fs.readFileSync(path.join(__dirname, "../js/app.js"), "utf8");
   assert.strictEqual((appJs.match(/締切（本選考・インターン・イベント等）/g) || []).length, 2,
     "締切見出しは詳細・比較ともイベント等を含む");
-  assert.ok(appJs.includes("深掘り13社＋優先275社拡大第1弾24社の37社"), "深掘り案内は37社現状に合わせる");
+  assert.ok(appJs.includes("深掘り13社＋優先275社拡大第1・2弾48社の61社"), "深掘り案内は37社現状に合わせる");
 });
 
 ok("フェーズ3: 深掘り情報の分離データ読み込みと未確認・URL検証", () => {
@@ -4135,16 +4135,16 @@ ok("フェーズ3: 深掘り情報の分離データ読み込みと未確認・U
   const ddData = sandbox.window.COMPANY_DEEP_DIVE;
   const ddMeta = sandbox.window.COMPANY_DEEP_DIVE_META;
   const ids = Object.keys(ddData);
-  assert.strictEqual(ids.length, 37, "深掘り13社＋優先拡大第1弾24社");
-  assert.strictEqual(ddMeta.coverage.total, 37);
-  assert.strictEqual(ddMeta.coverage.retentionConfirmed, 27, "離職率確認27社");
-  assert.strictEqual(ddMeta.coverage.schoolsConfirmed, 1, "採用実績校は公式公開1社のみ");
+  assert.strictEqual(ids.length, 61, "深掘り13社＋優先拡大第1・2弾48社");
+  assert.strictEqual(ddMeta.coverage.total, 61);
+  assert.strictEqual(ddMeta.coverage.retentionConfirmed, 40, "離職率確認40社");
+  assert.strictEqual(ddMeta.coverage.schoolsConfirmed, 2, "採用実績校は公式公開2社のみ");
   const withDD = L.attachDeepDive(companies, ddData);
   assert.ok(!("deepDive" in companies[0]), "元の企業レコードは変更しない");
   for (const id of ids) {
     const c = withDD.find((x) => x.id === id);
     assert.ok(c && c.deepDive, id);
-    assert.strictEqual(c.deepDive.checkedAt, "2026-12-28", id);
+    assert.ok(["2026-12-28","2026-12-30"].includes(c.deepDive.checkedAt), id);
     const ret = c.deepDive.retention;
     if (ret.status === "confirmed") {
       assert.ok(ret.value && ret.definition && ret.scope && ret.period && ret.sourceUrl, id + " 離職率は定義・対象・期間・出典必須");
@@ -4160,7 +4160,7 @@ ok("フェーズ3: 深掘り情報の分離データ読み込みと未確認・U
     for (const n of c.deepDive.reportNotes) assert.ok(n.text && n.sourceUrl, id + " 特質メモは出典必須");
     assert.ok(c.deepDive.analysis.text, id + " 編集分析あり");
   }
-  assert.strictEqual(withDD.filter((c) => c.deepDive).length, 37, "それ以外は遅延深掘り対象で未投入");
+  assert.strictEqual(withDD.filter((c) => c.deepDive).length, 61, "それ以外は遅延深掘り対象で未投入");
   // 不正URL・値なしconfirmedは未確認へ落とす
   const bad = L.normalizeDeepDive({ checkedAt: "2026-12-28",
     retention: { status: "confirmed", value: null, sourceUrl: "javascript:alert(1)" },
